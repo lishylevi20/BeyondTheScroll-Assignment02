@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Incident ID | BIDI-001 |
-| Status | **OPEN** |
+| Status | **CLOSED** (2026-11-30, detector, CLS 0.6.1; see "Verification (by Detector)") |
 | Severity | High (factual corruption of numbers; silent) |
 | Detection stage | Phase 01 toolchain smoke test (2026-11-30) |
 | Detected by | Visual page render + zoomed crop (human-style inspection), confirmed by glyph-position analysis |
@@ -121,3 +121,25 @@ L05-production, 2026-11-30, CLS 0.6.0. Not independently verified.
 **Self-check:** `tests/bidi/check_bidi.py --stress`: 89 pass, 1 fail. The failure, `c1-17p` (`seen ['2:', '14:30']`), appears to be the checker's clip taking in the following heading "c2: …"; the render and the glyph positions show 14:30. Evidence: `evidence/bidi/BIDI-fix-stress-0.6.0.pdf`, `BIDI-fix-stress-p1.png`. Captions, table cells, running head, contents and cover: `release/bidi-validation.pdf`.
 
 **Limits:** left-to-right page structure only; the `--` ligature does not form the one-unit range (use a literal en dash).
+
+## Verification (by Detector)
+L05-detector, 2026-11-30, CLS 0.6.1. Independent build of `tests/bidi-stress-test.tex` (detector-owned; not modified by others since 18:15) in `build/L05-detector/bidi/`.
+
+| Check | Before (legacy preamble = original BIDI-001 configuration) | After (CLS 0.6.1, option `bidi`) |
+|---|---|---|
+| qa-bidi `--stress` (c1 17 cases × inline/paragraph, c2) | FAIL: 42 failing checks. Every bare number reversed ("0.1", "41.3", "%54", "6202/11/03", "81–31") | **PASS 90/90** |
+| G2 on the original `evidence/bidi/BIDI-001-output.pdf` | FAIL: "0.1" seen for logical "1.0" | n/a (frozen evidence) |
+| `release/bidi-validation.pdf` (RC3, sha256 9d0bac9c…) G1–G3 | — | **PASS** |
+| Render inspection, both pages at 100 dpi | reversed, see `evidence/bidi/stress-legacy-p1.png` | correct: decimals, %, dates, ranges (whole LTR range, accepted order), ₪, $, thousands, parentheses, ratio, version, time; paragraph cases right-aligned (`stress-cls-0.6.1-p1.png`, `-p2.png`) |
+
+**Hypothesis H2 refuted:** in the legacy build, paragraph-level `hebrew` text is reversed as well, not only inline text.
+
+**Detector checker corrections made during verification, reported by the Fixer:**
+- c1 paragraph region: the last case of a group no longer includes the following heading.
+- G2: edge separators are stripped from tokens, because RTL sentence punctuation correctly sits beside a number.
+- Brackets: checked by rendered glyph shape, because mirrored glyphs keep their logical code points. The legacy brackets were in fact correct (`stress-legacy-brackets-c1-12i.png`).
+- Regression cases: qa-bidi `--selftest` passes 13/13.
+
+Evidence: `evidence/bidi/qa-bidi-legacy-FAIL-report.md`, `qa-bidi-cls-0.6.1-PASS-report.md`, `qa-bidi-validation-RC3-PASS-report.md`, `stress-legacy-FAIL.pdf`, `stress-cls-0.6.1-PASS.pdf`.
+
+**Status: CLOSED** (CLS 0.6.1).

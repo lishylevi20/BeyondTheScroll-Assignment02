@@ -31,7 +31,7 @@ Prove that the repository is a complete, reproducible, privacy-clean LaTeX softw
 | I4 | No tracked file matches `.gitignore` (`git ls-files -ci --exclude-standard`) | MAJOR |
 | I5 | Nothing tracked under `lecturer-docs/`, `.venv/` or `build/`, and no `settings.local.json`, `.env` or key files | BLOCKING |
 | I6 | `evidence/qa/*.png` stays trackable. Release mode: `release/*.pdf` is tracked | MAJOR / BLOCKING |
-| I7 | Tracked and untracked-non-ignored text files contain no `_TOKEN=` value other than `<redacted>`, no GitHub token, no `sk-ant-` key, no private-key block, and no e-mail outside the allowlist. Values are never printed; e-mails are masked | BLOCKING |
+| I7 | Tracked and untracked-non-ignored text files contain no `_TOKEN=` value other than `<redacted>`, no GitHub token, no `sk-ant-` key, no private-key block, and no e-mail outside the allowlist. Values are never printed; e-mails are masked. D-047: `tests/infra/email_allowlist_scoped.txt` allows an address, stored only as its SHA-256 hash, in the listed globs only. An entry prefixed `pending` is inactive | BLOCKING |
 | I8 | `\bsPlaceholder{…}` is still used in `config/metadata.tex` or tracked `.tex`/`.cls`/`.sty` files (D-036) | INFO / BLOCKING |
 | I9 | Every package that any MiKTeX log records as "installing package X" is listed in `config/tex-packages.txt` (D-032, D-038). This covers kpsewhich auto-installs and explicit or package-manager installs; the "triggered by" form is no longer required (QA-I9-01). Release mode: no install after the manifest's last commit. AutoInstall is reported only (D-028 withdrawn) | manifest missing: INFO before the CLS exists, MAJOR after, BLOCKING in release · unlisted install: MAJOR / BLOCKING |
 
@@ -53,7 +53,7 @@ BLOCKING means it breaks an [M] requirement, an iron law (privacy, copyright) or
 - Unlisted package: add it to `config/tex-packages.txt` through a logged `mpm --install`, never by editing the MiKTeX tree.
 
 ## Regression
-`.venv\Scripts\python.exe -I tests/infra/check_infra.py --selftest` builds throw-away git fixtures in `build/L05-detector/selftest-infra/`. It must print `selftest: PASS (12/12)`. The 12th case is an unlisted package-manager install (QA-I9-01):
+`.venv\Scripts\python.exe -I tests/infra/check_infra.py --selftest` builds throw-away git fixtures in `build/L05-detector/selftest-infra/`. It must print `selftest: PASS (17/17)`. Cases 13–17 cover D-047: the scoped address passes in `prompts/` and in `docs/PUBLICATION_STEPS.md`, and fails in `README.md`, in a chapter, and when the entry is pending. The 12th case is an unlisted package-manager install (QA-I9-01):
 - 2 clean fixtures (dev and release) must pass.
 - 9 planted defects must each fail: missing PRD, tracked ignored file, token, private e-mail, placeholder in release, unlisted auto-install, invalid Skill frontmatter, release without a tracked PDF. The placeholder case also has a dev variant, which must pass.
 

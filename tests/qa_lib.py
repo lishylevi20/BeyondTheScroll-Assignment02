@@ -158,6 +158,87 @@ def miktex_log_dir() -> pathlib.Path:
     return pathlib.Path(os.environ.get("LOCALAPPDATA", "")) / "MiKTeX" / "miktex" / "log"
 
 
+def strip_tex_comments(text: str) -> str:
+    """Remove TeX comments (unescaped %) line by line, keeping line count."""
+    return "\n".join(re.split(r"(?<!\\)%", l, 1)[0] for l in text.splitlines())
+
+
+def tex_args(text: str, pos: int, n: int) -> tuple[list[str], int] | None:
+    """Read n brace-delimited arguments starting at text[pos] (skipping whitespace and one optional [..]).
+    Returns (args, end position) or None if malformed."""
+    args = []
+    i = pos
+    while len(args) < n:
+        while i < len(text) and text[i] in " \t\n":
+            i += 1
+        if i < len(text) and text[i] == "[" and not args:
+            depth = 0
+            while i < len(text):
+                depth += text[i] == "["
+                depth -= text[i] == "]"
+                i += 1
+                if depth == 0:
+                    break
+            continue
+        if i >= len(text) or text[i] != "{":
+            return None
+        depth, start = 0, i
+        while i < len(text):
+            if text[i] == "\\":
+                i += 2
+                continue
+            depth += text[i] == "{"
+            depth -= text[i] == "}"
+            i += 1
+            if depth == 0:
+                break
+        args.append(text[start + 1:i - 1])
+    return args, i
+
+
+def find_cmd(text: str, name: str, n: int) -> list[tuple[int, list[str], int]]:
+    """All occurrences of \\name (or \\begin{name}) with n args: [(line, args, end)]."""
+    out = []
+    rx = re.compile(r"\\begin\{" + re.escape(name) + r"\}" if not name.startswith("\\") else re.escape(name) + r"(?![A-Za-z@])")
+    for m in rx.finditer(text):
+        got = tex_args(text, m.end(), n)
+        line = text.count("\n", 0, m.start()) + 1
+        out.append((line, got[0] if got else None, got[1] if got else m.end()))
+    return out
+
+
+def tex_sources(root: pathlib.Path, dirs=("chapters", "frontmatter"), extra=("main.tex",)) -> list[pathlib.Path]:
+    files = [root / e for e in extra if (root / e).is_file()]
+    for d in dirs:
+        files += sorted((root / d).glob("*.tex"))
+    return files
+
+
+def included_tex(root: pathlib.Path, main: str = "main.tex") -> list[pathlib.Path]:
+    """main.tex plus every file it \\input/\\include/\\subfile's, recursively (comments ignored)."""
+    seen, order = set(), []
+
+    def visit(p: pathlib.Path):
+        if p in seen or not p.is_file():
+            return
+        seen.add(p)
+        order.append(p)
+        for m in re.finditer(r"\\(?:input|include|subfile)\{([^}]+)\}", strip_tex_comments(p.read_text(encoding="utf-8", errors="replace"))):
+            name = m.group(1).strip()
+            cand = root / name
+            visit(cand if cand.suffix == ".tex" else cand.with_suffix(".tex"))
+    visit(root / main)
+    return order
+
+
+def referenced_labels(texts: list[str]) -> set[str]:
+    refs = set()
+    for t in texts:
+        for m in re.finditer(r"\\(?:ref|autoref|cref|Cref|pageref|nameref|eqref)\*?\{([^}]+)\}", t):
+            refs.update(x.strip() for x in m.group(1).split(","))
+    return refs
+
+
 # Matches every MiKTeX install record, whatever the logger: "kpsewhich - installing package X triggered by …",
 # "miktex.packagemanager - installing package X" (explicit `miktex packages install`, mpm, console) and
 # "<engine>.packagemanager - installing package X". The capitalised "Installing package X..." progress line

@@ -48,6 +48,39 @@ def load_allowlist(root: pathlib.Path) -> set[str]:
             if l.split("#")[0].strip()}
 
 
+def load_scoped(root: pathlib.Path) -> list[tuple[str, list[str], bool]]:
+    """D-047 scoped allowlist: "[pending ]sha256:<hex> <glob> [<glob> ...]  # reason".
+
+    Only the SHA-256 of the lower-cased address is stored, so no address is copied into another tracked
+    file. An entry allows the address ONLY in paths matching its globs; "pending" entries are inactive.
+    """
+    p = root / "tests" / "infra" / "email_allowlist_scoped.txt"
+    if not p.exists():
+        p = ROOT / "tests" / "infra" / "email_allowlist_scoped.txt"
+    out = []
+    if p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            parts = line.split("#", 1)[0].split()
+            if not parts:
+                continue
+            active = parts[0] != "pending"
+            if not active:
+                parts = parts[1:]
+            if parts and parts[0].startswith("sha256:") and len(parts) > 1:
+                out.append((parts[0][7:].lower(), parts[1:], active))
+    return out
+
+
+def scoped_status(addr: str, rel: str, scoped) -> str | None:
+    import fnmatch
+    import hashlib
+    h = hashlib.sha256(addr.encode()).hexdigest()
+    for hx, globs, active in scoped:
+        if hx == h and any(fnmatch.fnmatch(rel, g) for g in globs):
+            return "allowed" if active else "pending"
+    return None
+
+
 def check_structure(rep: Report, root: pathlib.Path, release: bool) -> None:
     for rel in ALWAYS:
         p = root / rel
@@ -110,6 +143,7 @@ def check_tracking(rep: Report, root: pathlib.Path, release: bool) -> list[str]:
 
 def check_privacy(rep: Report, root: pathlib.Path, tracked: list[str]) -> None:
     allow = load_allowlist(root)
+    scoped = load_scoped(root)
     rc, out = run(["git", "-c", "core.quotepath=off", "ls-files", "--others", "--exclude-standard"], cwd=root)
     candidates = sorted(set(tracked) | set(l for l in out.splitlines() if l.strip()))
     hits = 0
@@ -131,12 +165,16 @@ def check_privacy(rep: Report, root: pathlib.Path, tracked: list[str]) -> None:
             addr = m.group(0).lower()
             if addr in allow:
                 continue
+            st = scoped_status(addr, rel.replace("\\", "/"), scoped)
+            if st == "allowed":
+                continue
             line = text.count("\n", 0, m.start()) + 1
             hits += 1
             masked = addr[0] + "***@" + addr.split("@", 1)[1]
             rep.add("I7-privacy-email", "BLOCKING", False,
-                    f"e-mail address not on the allowlist: {masked}", location=f"{rel}:{line}",
-                    rule="iron law 7, PRD §21")
+                    f"e-mail address not on the allowlist: {masked}"
+                    + (" (matches a PENDING scoped entry: awaits human confirmation)" if st == "pending" else ""),
+                    location=f"{rel}:{line}", rule="iron law 7, PRD §21, D-047")
     if not hits:
         rep.ok("I7-privacy", f"0 secrets / non-allowlisted e-mails in {scanned} text files")
 
@@ -326,6 +364,26 @@ def run_selftest() -> int:
         "2026-11-30 16:16:52,194+0200 INFO  miktex.packagemanager - installing package lipsum\n"
         "2026-11-30 16:16:52,202+0200 INFO  miktex - Installing package lipsum...\n", encoding="utf-8")
     case("unlisted package-manager install fails", r, "dev", 1)
+
+    # D-047: a scoped address is allowed only under prompts/** and docs/PUBLICATION_STEPS.md
+    import hashlib
+    lect = "lecturer.fixture" + "@" + "example.org"
+    hx = hashlib.sha256(lect.encode()).hexdigest()
+    for nm, path, expect, pend in (("scoped-ok", "prompts/archive.md", 0, False),
+                                   ("scoped-ok-doc", "docs/PUBLICATION_STEPS.md", 0, False),
+                                   ("scoped-readme", "README.md", 1, False),
+                                   ("scoped-chapter", "chapters/ch1.tex", 1, False),
+                                   ("scoped-pending", "prompts/archive.md", 1, True)):
+        r = _make_repo(base, nm)
+        (r / path).parent.mkdir(parents=True, exist_ok=True)
+        (r / path).write_text(f"contact {lect}\n", encoding="utf-8")
+        (r / "tests" / "infra").mkdir(parents=True, exist_ok=True)
+        (r / "tests" / "infra" / "email_allowlist_scoped.txt").write_text(
+            f"{'pending ' if pend else ''}sha256:{hx} prompts/** docs/PUBLICATION_STEPS.md  # fixture\n",
+            encoding="utf-8")
+        run(["git", "add", "-A"], cwd=r)
+        case(f"scoped address {'(pending) ' if pend else ''}in {path} {'passes' if expect == 0 else 'fails'}",
+             r, "dev", expect)
 
     r = _make_repo(base, "skill-frontmatter")
     (r / ".claude" / "skills" / "qa-table" / "SKILL.md").write_text("# no frontmatter\n", encoding="utf-8")

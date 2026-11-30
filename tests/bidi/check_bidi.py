@@ -106,6 +106,10 @@ def visual_tokens(chars: list[dict]) -> list[str]:
             last = None
     if cur:
         toks.append(cur)
+    # Separators belong to a number only BETWEEN digits; at a token edge they are sentence punctuation or a
+    # list-label dot, which in RTL correctly sits beside the number (".14:30", ",13"). %, $ and ₪ stay
+    # attached: their side of the number is part of the order being tested.
+    toks = [t.strip(".,:/") for t in toks]
     return [t for t in toks if re.search(r"\d", t)]
 
 
@@ -193,6 +197,12 @@ def case_chars(doc, cases, cid) -> list[dict]:
         nxt = [rr.y0 for c, (pp, rr) in cases.items() if pp == pno and rr.y0 > r.y1 + 1]
         bottom = min(nxt) - 0.5 if nxt else page.rect.height - 60
         clip = pymupdf.Rect(0, r.y1 + 0.5, page.rect.width, bottom)
+        # Only the FIRST visual line containing Hebrew belongs to the case: a heading that follows the last
+        # case of a group (e.g. "c2: …" after c1-17p) must not leak into it.
+        for line in lines_by_y(chars_of(page, clip)):
+            if any(HEB.match(c["c"]) for c in line):
+                return line
+        return []
     else:
         clip = pymupdf.Rect(r.x1 + 0.5, r.y0 - 1, page.rect.width, r.y1 + 1)
     return chars_of(page, clip)
@@ -298,7 +308,8 @@ def build_legacy(out: pathlib.Path) -> pathlib.Path | None:
     return pdf if rc == 0 and pdf.is_file() else None
 
 
-def _synthetic(path: pathlib.Path, font: str, reverse_digits: bool, pua: bool, brackets: str = "") -> None:
+def _synthetic(path: pathlib.Path, font: str, reverse_digits: bool, pua: bool, brackets: str = "",
+               period: bool = False) -> None:
     """A one-line RTL fixture written glyph by glyph in LOGICAL stream order with VISUAL x positions:
     Hebrew right→left, the number left→right (correct) — or right→left when reverse_digits (BIDI-001)."""
     doc = pymupdf.open(); pg = doc.new_page()
@@ -315,6 +326,10 @@ def _synthetic(path: pathlib.Path, font: str, reverse_digits: bool, pua: bool, b
             cx = left
             for ch in w:                            # LTR inside the number
                 tw.append((cx, 200), ch, font=f, fontsize=14); cx += f.text_length(ch, fontsize=14)
+            if period:                              # logically after the number → visually LEFT of it in RTL
+                dw = f.text_length(".", fontsize=14)
+                tw.append((left - dw, 200), ".", font=f, fontsize=14)
+                left -= dw
         else:
             cx = x
             for ch in w:                            # RTL glyph progression
@@ -356,6 +371,13 @@ def run_selftest() -> int:
         cases.append(("synthetic PUA nun fails", ["--pdf", str(pua), "--out", str(base / "o6")], 1, "G1"))
         bok, bbad = base / "synthetic-brackets-ok.pdf", base / "synthetic-brackets-unmirrored.pdf"
         _synthetic(bok, font, False, False, "()"); _synthetic(bbad, font, False, False, ")(")
+        per = base / "synthetic-period.pdf"
+        _synthetic(per, font, False, False, period=True)
+        cases.append(("RTL sentence period left of a number passes (G2 edge punctuation)",
+                      ["--pdf", str(per), "--out", str(base / "o12")], 0))
+        perr = base / "synthetic-period-reversed.pdf"
+        _synthetic(perr, font, True, False, period=True)
+        cases.append(("reversed decimal with period still fails", ["--pdf", str(perr), "--out", str(base / "o13")], 1, "G2"))
         cases.append(("synthetic mirrored brackets pass", ["--pdf", str(bok), "--out", str(base / "o10")], 0))
         cases.append(("synthetic unmirrored brackets fail", ["--pdf", str(bbad), "--out", str(base / "o11")], 1, "G3"))
     # c5: the current primary report must pass; a planted Hebrew source line must fail.

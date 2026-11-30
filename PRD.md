@@ -207,7 +207,7 @@ DOC-P8 (population), **DOC-P9** (labelling rules L1–L7), **DOC-P10** (source-q
 - **c2, BIDI-002 closure:** all 27 letter forms, in every weight used, survive a text-extraction round trip.
   - AC: 0 code points in U+E000–F8FF or U+FB1D–FB4F (this range covers the ayin → U+FB20 case).
   - Negative control: the BIDI-001 PDF.
-- **c3, coverage:** handbook Tables 14.2–14.3, one test page per case, each with an expected-result note.
+- **c3, coverage:** handbook Tables 14.2–14.3, each case an unbreakable block (cases flow continuously; amended by D-048, previously "one test page per case"), each with an expected-result note.
 - **c4, caveat (PRD, README, matrix):** the supplementary PDF shows CLS *capability*. It does not make the submitted document bilingual. DOC-07 is reported as **PARTIAL**.
 - **Rule:** no manual reversal of Hebrew text, ever (iron law 5).
 

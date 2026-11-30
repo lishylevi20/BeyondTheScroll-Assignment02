@@ -1,0 +1,13 @@
+% H2 negative control (detector): headings spaced closer to the text ABOVE than below. qa-typeset H2 must FAIL.
+\documentclass{beyondscroll}
+\titlespacing*{\section}{0pt}{2pt}{24pt}
+\titlespacing*{\subsection}{0pt}{2pt}{20pt}
+\begin{document}
+\chapter{Fixture}
+\section{First}
+Prose paragraph one with enough words to make a full line of text across the measure of the page here.
+\section{Second}
+Prose paragraph two with enough words to make a full line of text across the measure of the page here.
+\subsection{Third}
+Prose paragraph three with enough words to make a full line of text across the measure of the page here.
+\end{document}

@@ -5,7 +5,7 @@ Nothing in this file has been executed. Each step requires explicit approval fro
 ## Preconditions
 1. The final release commit exists locally, and the detector's compliance report has no FAIL on an [M] item that could be fixed.
 2. The human has reviewed `release/Beyond_the_Scroll_Final_Report.pdf` and `release/bidi-validation.pdf`.
-3. The human confirms that keeping the lecturer's access address in the verbatim prompt archive is acceptable (D-043); otherwise publish a redacted prompt copy.
+3. The human confirms (a) that the lecturer's access address in the prompt archive is the one from the official assignment instructions, and (b) that keeping it in the public prompt archive is acceptable (D-043/D-047). Otherwise publish a redacted prompt copy.
 4. Genuine README screenshots are added (see below) or knowingly omitted.
 
 ## Steps (run by the human, or by master after explicit approval)
@@ -20,7 +20,7 @@ Access (pair submission, lecturer access):
 # Second contributor: the GitHub handle must come from Bar Aluma Savti; it is not known to the project
 gh api -X PUT repos/lishylevi20/beyond-the-scroll/collaborators/<HANDLE-OF-SECOND-CONTRIBUTOR> -f permission=push
 ```
-- **Lecturer:** the lecturer's stated access address is `rmisegal@gmail.com`. A public repository is readable without an invitation. If the lecturer must be a collaborator, invite the GitHub account linked to that address through Settings → Collaborators. GitHub accepts an e-mail there and sends the invitation.
+- **Lecturer:** use the lecturer's stated access address, as given verbatim in `prompts/FINAL-master-execution.md` §18 (not repeated here; D-043/D-047). A public repository is readable without an invitation. If the lecturer must be a collaborator, invite the GitHub account linked to that address through Settings → Collaborators. GitHub accepts an e-mail there and sends the invitation.
 - **Verification:** (1) open the repository URL in a signed-out browser window and confirm the README, both PDFs and the images load; (2) `gh api repos/lishylevi20/beyond-the-scroll/collaborators --jq '.[].login'` lists the second contributor after acceptance; (3) a fresh `git clone` followed by `pwsh scripts/build.ps1` reproduces the release hash (evidence/repro/).
 - Record the outcome in `docs/PROJECT_STATE.md`. Only then may access be described as verified.
 

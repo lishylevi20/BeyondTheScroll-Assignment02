@@ -100,3 +100,7 @@ SENT: [FINDING] INT-2, INT-3 (research) - [DONE] RC2 (detector, master) - [FIX] 
 ## T-705 and README images, summary of messages (full text in session transcripts)
 RECEIVED: L05-master [TASK] T-705 on 4df58f4 (note: detector paused by the user) - [TASK] README previews
 SENT: [DONE] T-705 (master) - [DONE] README images (master)
+
+## RC3, summary of messages (full text in session transcripts)
+RECEIVED: L05-master [TASK] AUTHORS - addendum (academic-year line)
+SENT: [DONE] RC3 (master, detector)
