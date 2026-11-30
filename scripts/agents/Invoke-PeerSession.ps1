@@ -10,15 +10,18 @@
   inherited CLAUDE_CODE_CHILD_SESSION marker", and it is not registered for discovery.
 
   AGENT-002 showed that a fixed denylist misses markers (CLAUDE_CODE_AGENT survived while
-  the guard printed OK). The wrapper therefore clears by PATTERN:
-      CLAUDECODE | CLAUDE_CODE_* | CLAUDE_PID | CLAUDE_EFFORT | AI_AGENT | TRACEPARENT
-  except variables the user set persistently (User/Machine scope). Those are deliberate
-  configuration, not inheritance. Process-local only; permissions are unchanged. It fails
-  closed if any inherited marker remains.
+  the guard printed OK). The wrapper therefore clears by PATTERN (widened by T-208, D-027):
+      ^(CLAUDE.* | AI_AGENT | TRACEPARENT)$
+  except legitimate user configuration: (a) variables set persistently at User/Machine scope,
+  and (b) the documented allowlist in $configAllowlist (CLAUDE_CONFIG_DIR,
+  CLAUDE_CODE_GIT_BASH_PATH, CLAUDE_CODE_USE_BEDROCK, CLAUDE_CODE_USE_VERTEX).
+  Process-local only; permissions are unchanged. It fails closed if any inherited marker remains.
 
 .PARAMETER DryRun    Clear and assert, but do not start claude.
-.PARAMETER SelfTest  Negative control: plant a fake marker, prove the guard detects it, then
-                     prove clearing removes it. Exit 1 on any failure.
+.PARAMETER SelfTest  Negative controls: a planted unknown marker is detected and makes the guard
+                     throw; T-208 probes CLAUDE_AGENT_PROBE/CLAUDE_SESSION_PROBE are detected;
+                     allowlisted CLAUDE_CONFIG_DIR is preserved. Exit 1 on any failure.
+                     Independent detector test: tests/agents/Test-PeerSessionGuard.ps1.
 #>
 param(
     [Parameter(Mandatory)][ValidatePattern('^L05-[a-z]+$')][string]$Name,

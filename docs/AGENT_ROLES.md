@@ -25,6 +25,9 @@ A file is written only by its owner. Anyone else sends the owner a request. Only
 | `evidence/agents/*.md` (matrices, logs, demo) | master | compiled from real transcripts |
 | `evidence/agents/logs/<session>.md` | that session | each session's own verbatim message log |
 | `evidence/agents/collab/<role>-*.md` | that role | collaboration inputs |
+| `evidence/sources/raw/` | research | raw Crossref/PubMed responses per source (DR-1); author e-mails stripped before tracking |
+| `evidence/sources/verify/` | detector | independent DOI re-resolution output (DR-1, DOC-P10) |
+| `evidence/repro/` | production (writes) · detector (verifies) | clean-clone build hashes (WF-06) |
 | `chapters/`, `frontmatter/` (text), `references.bib`, `data/` | research | |
 | `*.cls`, `CHANGELOG.md`, `main.tex`, `scripts/` (not `scripts/agents/`), `figures/`, `supplementary/` | production | |
 | `scripts/agents/` | master | connectivity tooling |

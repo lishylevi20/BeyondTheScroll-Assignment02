@@ -4,7 +4,7 @@
 |---|---|
 | Incident ID | AGENT-002 |
 | Severity | Medium (the AGENT-001 regression guard is incomplete. No functional failure has been observed: transcripts and registration work) |
-| Status | **CLOSED** (2026-11-30, VERIFY by L05-detector; residual risk V5 handed to L05-master) |
+| Status | **CLOSED** (2026-11-30, VERIFY by L05-detector; residual risk V5 resolved by T-208, verified the same day) |
 | Detected | 2026-11-30, by L05-detector during the independent VERIFY of AGENT-001 |
 | Area | Multi-agent infrastructure |
 | Responsible mechanism | `scripts/agents/Invoke-PeerSession.ps1` (hard-coded 14-name denylist plus a guard that checks only that list) |
@@ -57,3 +57,19 @@ Date 2026-11-30. All runs were made from the detector's tool shell, which holds 
 2. ~~Protocol deviation~~ **Withdrawn (2026-11-30):** the "Fix (by Fixer)" section that L05-master wrote in this file was allowed by `docs/AGENT_ROLES.md` line 32 and `.claude/skills/qa-fixer/SKILL.md` line 33. The detector checked only CLAUDE.md, which did not mention the exception at the time. CLAUDE.md now states it (D-024). Minor remaining point: the section was inserted before "Closure criteria", not appended at the end of the file. The rule's "append-only" wording does not say where in the file the section goes.
 
 **Verdict:** the registered defect is fixed at the responsible mechanism. `CLAUDE_CODE_AGENT` is cleared, the guard is computed from the same pattern, and a negative control proves that the throw branch fires. Status → **CLOSED**. Residual risk V5 is handed to L05-master to accept or widen the pattern to `^CLAUDE` (the User/Machine allowlist already protects deliberate configuration). Widening would need a new FIX and VERIFY.
+
+## Residual V5: T-208 verification (by L05-detector, 2026-11-30)
+The Fixer widened the pattern to `^(CLAUDE.*|AI_AGENT|TRACEPARENT)$` and added a documented name allowlist (`CLAUDE_CONFIG_DIR`, `CLAUDE_CODE_GIT_BASH_PATH`, `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`). Raw output: `evidence/agents/T-208-verify-detector.txt`.
+
+| # | Check | Result |
+|---|---|---|
+| T1 | Fixer `-SelfTest` | PASS: 6 × PASS, exit 0 (now includes the V5 probes and a preservation control) |
+| T2 | **Detector regression test** `tests/agents/Test-PeerSessionGuard.ps1 -NegativeControl` (independent of the Fixer's self-test). It plants 8 markers, including `CLAUDE_DETECTOR_T208`, checks the residual from outside, checks that `CLAUDE_CONFIG_DIR` is preserved, and checks that the assertion throws on a marker planted late | PASS on the real wrapper |
+| T3 | Negative control: the same test run on a **mutant** copy with the pre-T-208 narrow pattern (written to `%TEMP%` only) | PASS: the mutant is caught (3 probes survive; the assertion does not throw) |
+| T4 | Original reproduction | PASS: residual `[]` |
+
+**Low, open, not blocking:**
+- (a) ~~The `.DESCRIPTION` block in the script (line 14) still documents the old narrow pattern.~~ **Resolved 2026-11-30:** line 14 now reads `^(CLAUDE.* | AI_AGENT | TRACEPARENT)$`. The detector re-ran `tests/agents/Test-PeerSessionGuard.ps1 -NegativeControl` and it PASSED.
+- (b) The allowlist exempts by name regardless of where the value came from. If a future harness injected `CLAUDE_CONFIG_DIR`, it would pass. This is accepted as documented, because none of these names carries session lineage.
+
+Residual V5: **RESOLVED**.

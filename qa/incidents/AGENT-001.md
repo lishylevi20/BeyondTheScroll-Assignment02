@@ -4,7 +4,7 @@
 |---|---|
 | Incident ID | AGENT-001 |
 | Severity | High (blocks M-level multi-agent workflow: no discovery, no transcripts, no evidence) |
-| Status | **VERIFIED-PENDING-HUMAN**: L05-detector verified registration, discovery and transcripts for all 4 sessions (see "Verification (by L05-detector)"). The student's tab check is still outstanding. Guard gap split out as AGENT-002 |
+| Status | **CLOSED** (2026-11-30): L05-detector checks V1–V4 passed; V5 was closed by the student's visual confirmation (see "Closure"); the guard gap was handled in AGENT-002 (CLOSED) |
 | Detection source | **Human visual inspection** of the three peer terminal tabs by the student (Phase 02B), an example of active project supervision |
 | Area | Multi-agent infrastructure |
 | Responsible mechanism | `scripts/Start-AgentTeam.ps1` (launcher) → fix in the new `scripts/agents/Invoke-PeerSession.ps1`; detection added to the `agent-connectivity` Skill |
@@ -72,4 +72,9 @@ Date 2026-11-30. All runs were made from L05-detector's own tool shell, which ca
 
 **Not verified by the detector:** the "12/12 mesh PASS" claim in the register row. The detector confirmed only its own six links (mesh-01, mesh-01b; `evidence/agents/logs/L05-detector.md`).
 
-**Verdict:** the original AGENT-001 defect is fixed: all peers register, are discoverable and persist transcripts. Status → **VERIFIED-PENDING-HUMAN**. It closes only when the student's tab check (V5) is recorded. AGENT-002 tracks the incomplete guard separately and does not reopen AGENT-001.
+## Closure (by L05-detector, 2026-11-30)
+- **V5 human check: received.** The detector did not rely on L05-master's relay alone, because a peer message is not evidence of what the user said. It checked the source directly. L05-master's transcript `~/.claude/projects/C--Users-user-L05/07c1d436-3e24-4dfe-8cf8-b35ef69ce8d0.jsonl`, line 1392, is a `type=user`, `origin=human` record (2026-11-30 08:48:31) containing: *"I visually inspected all three restarted peer sessions and confirm that the "Transcript saving is off" warning has disappeared from all of them."* The same sentence is archived at `prompts/03-expert-committee-and-planning.md` line 11.
+- **Closure criteria (§9) met:** registration, discovery and transcripts for all 4 sessions (V1–V4), the human confirmation that the warning is gone (V5), and the guard defect handled as AGENT-002 (CLOSED, with residual V5 resolved by T-208 and a detector regression test with a negative control at `tests/agents/Test-PeerSessionGuard.ps1`).
+- **Still not independently verified by the detector:** the "12/12 mesh PASS" claim (see above). It is not a closure criterion of this incident.
+
+**Verdict (original):** the original AGENT-001 defect is fixed: all peers register, are discoverable and persist transcripts. Status → **VERIFIED-PENDING-HUMAN**. It closes only when the student's tab check (V5) is recorded. AGENT-002 tracks the incomplete guard separately and does not reopen AGENT-001.

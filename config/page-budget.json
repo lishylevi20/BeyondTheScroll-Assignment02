@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "source": "PRD.md v1.2 section 10",
+  "status": "PLANNED (rule BIB-FIT: provisional fit at G4, final at G6)",
+  "total": 25,
+  "parts": [
+    {
+      "id": "cover",
+      "title": "Cover",
+      "pages": 1,
+      "first": 1
+    },
+    {
+      "id": "summary",
+      "title": "Executive summary",
+      "pages": 1,
+      "first": 2
+    },
+    {
+      "id": "toc",
+      "title": "Contents",
+      "pages": 1,
+      "first": 3
+    },
+    {
+      "id": "lists",
+      "title": "Lists of figures, tables, abbreviations",
+      "pages": 1,
+      "first": 4
+    },
+    {
+      "id": "ch1",
+      "title": "Introduction",
+      "pages": 2,
+      "first": 5
+    },
+    {
+      "id": "ch2",
+      "title": "Literature review",
+      "pages": 4,
+      "first": 7
+    },
+    {
+      "id": "ch3",
+      "title": "Multidimensional impacts",
+      "pages": 4,
+      "first": 11
+    },
+    {
+      "id": "ch4",
+      "title": "Existing solutions and landscape",
+      "pages": 2,
+      "first": 15
+    },
+    {
+      "id": "ch5",
+      "title": "Design alternatives and decision analysis",
+      "pages": 2,
+      "first": 17
+    },
+    {
+      "id": "ch6",
+      "title": "Digital Balance Framework",
+      "pages": 2,
+      "first": 19
+    },
+    {
+      "id": "ch7",
+      "title": "Implementation roadmap",
+      "pages": 2,
+      "first": 21
+    },
+    {
+      "id": "ch8",
+      "title": "Conclusions",
+      "pages": 1,
+      "first": 23
+    },
+    {
+      "id": "bib",
+      "title": "Bibliography",
+      "pages": 2,
+      "first": 24
+    }
+  ]
+}
+
+

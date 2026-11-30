@@ -53,3 +53,22 @@ RECEIVED from L05-master:
 
 SENT to L05-master:
 `[DONE] T-205 | files: evidence/agents/collab/production-risks.md | 8 risks (PR-1..8); no builds or CLS code; BIDI-001/002 left OPEN; mitigations untested`
+
+## T-207, C-03
+
+RECEIVED from L05-master:
+`[DECISION] T-207: your PR list + detector challenge adjudicated — PR-1/2/3/5/7/8 ADOPTED, PR-4 & PR-6 adopted in part (D-006 is already decided = 25 total pages; Georgia old-style evidence exists), plus DR-3 (PTEX/metadata privacy, priority), DR-4 (figure manifest), "Illustrative" label = chart-module parameter. Fonts must be MiKTeX-portable (D-022) | files: evidence/agents/COLLABORATION_DEMO.md | needs: none now — apply from CLS stage 1 (Phase 03). No reply required.`
+
+RECEIVED from L05-master:
+`[TASK] C-03 Expert committee (Phase 03): your perspectives = editorial design, LuaLaTeX engineering, data visualisation, technical architecture, reproducible publishing. Work independently (don't read other members' papers first). Inputs: prompts/03-expert-committee-and-planning.md §6, §9, §12; docs/REQUIREMENTS_TRACEABILITY.md; evidence/agents/COLLABORATION_DEMO.md (adopted PR/DR rules); D-005, D-013, D-022 in docs/DECISION_LOG.md. Deliver: (a) font decision proposal meeting D-022 (MiKTeX-obtainable, lining figures, Latin + Hebrew coverage incl. nun round-trip) — check availability with kpsewhich/fc-list, report what you actually found; (b) CLS architecture: modules, versioning scheme (qa-cls-version), the component list from §6 (insight box, key finding, method note, risk box, recommendation, source note, tables, math, code listings) with no-split rules; (c) page geometry, type scale, header/footer/banner spec, colour use per palette role; (d) chart plan: chart types per §9 section, the shared style module, the "illustrative" label parameter, DR-4 figure manifest; (e) cover illustration approach (code-generated, original); (f) build pipeline + clean-build reproducibility check (PR-5, DR-3 metadata/path scan); (g) feasibility verdict on the §9 25-page allocation (words/page estimates, float budget). Every recommendation = measurable acceptance criterion + verification method. ≤ 2 pages. Do NOT implement the CLS yet; tiny probes in build/L05-production/ are fine. | files: evidence/agents/collab/production-committee.md | needs: [DONE] C-03 to L05-master | by: committee round 1`
+
+SENT to L05-master:
+`[DONE] C-03 production paper: Libertinus proposed; 25 pages FEASIBLE with conditions (pp.21-22 at risk) | files: evidence/agents/collab/production-committee.md | needs: note (1) font folders dated 2026-11-30 10:56-10:57, installer unknown, no install log (PR-3); (2) settle RR-5 "no numeric scores" vs the weighted decision matrix | by: committee round 1`
+
+## RV-PRD1-P
+
+RECEIVED from L05-master:
+`[TASK] RV-PRD1-P: review PRD v1.0 for your domain only: §10 (float plan, fitting rule, G4 bibliography rule), §11, §13, §14, §15 (CLS side), §16 (A1–A3 feasibility in the CLS), §17, §20, §24 items 1–2, 5–7. Note: your font auto-install (10:55–10:57) was traced by master to your kpsewhich probe via the MiKTeX log under AutoInstall=1; it is registered with the detector as ENV-001 (PR-3) — no action yet, fix comes at CLS stage 1 (REP-P3). | files: PRD.md, docs/EXPERT_COMMITTEE.md | needs: evidence/agents/collab/production-prd-review.md, rows: ID (RV-P-nn), PRD §, finding, severity (BLOCKING/MAJOR/MINOR), proposed fix; "none found" is acceptable. Then [DONE] RV-PRD1-P. ≤ 1 page. | by: PRD v1.1`
+
+SENT to L05-master:
+`[DONE] RV-PRD1-P: 13 findings, 1 BLOCKING (RV-P-01 bibliography G4/fill-rule gap), 6 MAJOR, 6 MINOR | files: evidence/agents/collab/production-prd-review.md | needs: adjudicate for PRD v1.1; also I corrected my C-03 font-provenance line (my probe did auto-install; ENV-001 acknowledged)`

@@ -1,0 +1,23 @@
+negative control: #767676/#FFFFFF = 4.54 (pass), #777777/#FFFFFF = 4.48 (fail): OK
+colour A      colour B       ratio  verdict
+MidnightNavy  DeepTeal        4.34  AA-large/graphics only
+MidnightNavy  BrightTeal      8.00  AAA
+MidnightNavy  WarmCoral       8.73  AAA
+MidnightNavy  Ivory          14.56  AAA
+MidnightNavy  Charcoal        1.26  FAIL
+MidnightNavy  White          16.27  AAA
+DeepTeal      BrightTeal      1.84  FAIL
+DeepTeal      WarmCoral       2.01  FAIL
+DeepTeal      Ivory           3.35  AA-large/graphics only
+DeepTeal      Charcoal        3.44  AA-large/graphics only
+DeepTeal      White           3.74  AA-large/graphics only
+BrightTeal    WarmCoral       1.09  FAIL
+BrightTeal    Ivory           1.82  FAIL
+BrightTeal    Charcoal        6.35  AA
+BrightTeal    White           2.03  FAIL
+WarmCoral     Ivory           1.67  FAIL
+WarmCoral     Charcoal        6.92  AA
+WarmCoral     White           1.86  FAIL
+Ivory         Charcoal       11.54  AAA
+Ivory         White           1.12  FAIL
+Charcoal      White          12.90  AAA
