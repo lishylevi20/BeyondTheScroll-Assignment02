@@ -244,7 +244,7 @@ def main() -> int:
         for name in missing:
             r = subprocess.run(["miktex", "packages", "install", name], capture_output=True, text=True,
                                stdin=subprocess.DEVNULL, timeout=600)
-            with record.open("a", encoding="utf-8") as fh:
+            with record.open("a", encoding="utf-8", newline="\n") as fh:
                 fh.write(f"{dt.datetime.now():%Y-%m-%d %H:%M:%S} explicit install {name}: exit {r.returncode}\n")
             if r.returncode:
                 errors.append(f"install failed: {name}")

@@ -1,7 +1,7 @@
 % bsc-floats.sty: figures, tables, captions and source notes. Chapters never set widths, rules,
 % fonts or colours for floats.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bsc-floats}[2026/11/30 v0.5.2 Beyond the Scroll floats]
+\ProvidesPackage{bsc-floats}[2026/11/30 v0.5.3 Beyond the Scroll floats]
 \RequirePackage{graphicx}
 \RequirePackage{tabularray}
 \RequirePackage{caption}
@@ -23,7 +23,7 @@
 \setlength\textfloatsep{14pt plus 3pt minus 2pt}
 \setlength\floatsep{10pt plus 2pt minus 2pt}
 \setlength\intextsep{14pt plus 3pt minus 2pt}% a heading after a float keeps more space above than below
-\g@addto@macro\@floatboxreset{\centering}
+\g@addto@macro\@floatboxreset{\centering\color{bsCharcoal}}% floats do not inherit the body colour
 
 % \bssource{...}: source or authorship note under a figure or table (required by PRD 13).
 \newcommand\bssource[1]{\par\vspace{3pt}%

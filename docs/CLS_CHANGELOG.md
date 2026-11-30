@@ -2,6 +2,11 @@
 
 All of `beyondscroll.cls` and the `bsc-*.sty` modules carry one version and date.
 
+## [0.5.3] - 2026-11-30
+Found by qa-typeset on the showcase. Not yet independently verified.
+- A box directly under a heading added its own space, leaving more space below the heading than above.
+- Floats now use the body colour instead of black.
+
 ## [0.5.2] - 2026-11-30
 Found by qa-typeset on the first full integration. Not yet independently verified.
 - A heading could land in the bottom quarter (p.15): the `titlesec` test ignores the space above the heading, so the threshold is now 0.28 of the text height.

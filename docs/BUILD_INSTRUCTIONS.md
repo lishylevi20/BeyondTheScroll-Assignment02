@@ -28,5 +28,10 @@ Builds run `lualatex --disable-installer`: a missing package fails the build and
 ## Bibliography resources (ENV-001 R1, D-041)
 Every `\addbibresource` must name a file inside the project by a relative path (not under `build/`, no wildcard, not remote); otherwise the build stops with exit 4 before Biber runs. Biber is run with `--configfile=config/biber.conf`. The reason: Biber calls plain `kpsewhich`, which can install packages, for files it cannot find and for its configuration. Other lookups Biber may make internally are not prevented; an install during the build is detected afterwards and fails it.
 
+## Figures
+`.venv\Scripts\python.exe scripts/charts/make_all.py` regenerates the charts, the cover art and `figures/manifest.json` from `data/`. `build.ps1` only checks them and stops if anything is stale.
+
 ## Reproducibility
-`config/source_date_epoch.txt` fixes all dates; `bsc-repro` suppresses PTEX keys and the trailer ID. Observed so far: a clean rebuild in the same folder is byte-identical. Builds from two fresh clones in different folders are **not yet tested** (`scripts/repro.ps1` is a later task).
+`config/source_date_epoch.txt` fixes all dates; `bsc-repro` suppresses PTEX keys and the trailer ID; `.gitattributes` fixes line endings. `pwsh -File scripts/repro.ps1 -Revision <commit>` builds a committed revision in two clean clones in different folders and records SHA-256, page, text, render, bibliography and figure comparisons.
+
+Observed: dry run on commit `b53d727`, identical (`evidence/repro/dryrun-b53d727.md`), same machine. **Not tested:** another machine, and the final release commit (to be run on it).

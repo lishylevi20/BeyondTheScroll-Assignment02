@@ -13,22 +13,13 @@ Eight criteria reflect the evidence and the ethical constraints of this project.
   S_j = \sum_{i=1}^{8} w_i\, s_{ij}, \qquad \sum_{i=1}^{8} w_i = 1 .
   \label{eq:score}
 \end{equation}
-Listing~\ref{lst:score} shows the computation.
+Listing~\ref{lst:score} shows the two functions from the project's analysis script that compute the scores and the ranks.
 
 \begin{bsmethod}{How the scores were assigned}\label{box:scoring}
 Scores are author assessments of design alternatives, not empirical measurements, and they never describe adolescents. Each score has a written rationale in \texttt{data/decision\_matrix\_rationale.csv}, and each score is submitted to the project's independent reviewer for challenge. Because the authors also propose A6, the criteria on which A6 does \emph{not} lead are reported explicitly.
 \end{bsmethod}
 
-\begin{bscode}{Weighted score and rank for each alternative (Equation~\ref{eq:score}).}{lst:score}
-import csv
-rows = list(csv.DictReader(open("data/decision_matrix.csv")))
-alts = ["A1", "A2", "A3", "A4", "A5", "A6"]
-w = [float(r["weight"]) for r in rows]
-S = {a: sum(wi * float(r[a]) for wi, r in zip(w, rows)) / sum(w)
-     for a in alts}
-for a in sorted(alts, key=lambda a: -S[a]):
-    print(a, round(S[a], 2))
-\end{bscode}
+\bscodefile{Weighted score (Equation~\ref{eq:score}, with weights renormalised to sum to one) and rank for each alternative; tied scores share a rank.}{lst:score}{scripts/analysis/decision_matrix.py}{18}{26}
 
 \section{Results and sensitivity}\label{sec:results}
 Table~\ref{tab:matrix} gives the full matrix. Digital literacy (A4) ranks first with 3.80, ahead of the Digital Balance Framework (A6, 3.60), regulation (A5, 3.30), usage tools (A1, 3.25), hard limits (A2, 2.65) and monitoring apps (A3, 2.05). A6 leads only on evidence alignment and shares the lead on age-appropriateness. It trails A4 on privacy and autonomy, A1 on feasibility and cost, and several alternatives on evaluability, because it has not been tested.
@@ -51,7 +42,7 @@ Weighted score $S_j$ & 1.00 & 3.25 & 2.65 & 2.05 & 3.80 & 3.30 & 3.60 \\
 
 \begin{figure}
   \includegraphics{decision-sensitivity.pdf}
-  \caption{Rank of each alternative across 18 weight sets: the chosen weights, 16 sets with one weight shifted by $\pm0.05$ (renormalised), and equal weights. Author assessment, not empirical measurement.}
+  \caption[Rank stability across 18 weight sets]{Rank of each alternative across 18 weight sets: the chosen weights, 16 sets with one weight shifted by $\pm0.05$ (renormalised), and equal weights. Author assessment, not empirical measurement.}
   \label{fig:sensitivity}
   \bssource{\texttt{data/decision\_matrix.csv}; computed with Listing~\ref{lst:score}.}
 \end{figure}

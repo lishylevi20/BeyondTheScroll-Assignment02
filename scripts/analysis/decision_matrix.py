@@ -16,18 +16,14 @@ SHIFT = 0.05
 
 
 def score(weights, ratings):
-    """S_j = sum over criteria i of w_i * s_ij, one value per alternative j."""
+    """S_j = sum over criteria i of w_i * s_ij, for each alternative j."""
     total = sum(weights.values())
-    return {
-        alternative: sum(weights[c] / total * ratings[c][alternative] for c in weights)
-        for alternative in next(iter(ratings.values()))
-    }
-
+    return {j: sum(weights[i] / total * ratings[i][j] for i in weights)
+            for j in next(iter(ratings.values()))}
 
 def ranks(scores):
     ordered = sorted(scores.values(), reverse=True)
-    return {name: ordered.index(value) + 1 for name, value in scores.items()}
-
+    return {j: ordered.index(s) + 1 for j, s in scores.items()}
 
 def load(path: Path = DATA):
     with path.open(encoding="utf-8-sig", newline="") as fh:

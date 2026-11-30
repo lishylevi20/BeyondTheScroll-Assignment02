@@ -81,7 +81,7 @@ print(json.dumps({"sha256": hashlib.sha256(open(sys.argv[1], "rb").read()).hexdi
     $lines += '', "Figure files equal between clones: $($figEqual ? 'yes' : '**NO**'). Tracked figure files changed by regeneration: $($results["changed|$($folders[0])"]) and $($results["changed|$($folders[1])"]).",
         '', "Result: $($same ? 'IDENTICAL' : 'DIFFERENT')."
     New-Item -ItemType Directory -Force (Split-Path -Parent $Record) | Out-Null
-    $lines | Set-Content $Record
+    [IO.File]::WriteAllText((Join-Path $root $Record), (($lines -join "`n") + "`n"))
     $lines | Select-Object -Last 8 | Write-Host
     Remove-Item $base -Recurse -Force
     exit ($same ? 0 : 2)

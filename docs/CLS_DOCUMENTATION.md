@@ -1,4 +1,4 @@
-# beyondscroll.cls: command reference (v0.5.2)
+# beyondscroll.cls: command reference (v0.5.3)
 
 `\documentclass[english]{beyondscroll}` (`bidi` is reserved and raises an error until stage 2).
 Files: `beyondscroll.cls`, `bsc-repro.sty`, `bsc-colors.sty`, `bsc-fonts.sty`, `bsc-layout.sty`, `bsc-floats.sty`, `bsc-boxes.sty`, `bsc-code.sty`, `bsc-cover.sty`, `config/metadata.tex`. Build with `scripts/build.ps1`.

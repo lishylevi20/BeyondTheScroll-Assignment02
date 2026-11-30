@@ -88,3 +88,7 @@ SENT to L05-master:
 ## FINAL-P (continuous), summary of messages (full text in session transcripts)
 RECEIVED: L05-master [TASK] FINAL-P - L05-research [QUESTION] FINAL-R interface - L05-research [DONE] FINAL-P data
 SENT: [DONE] FINAL-R interface (research) - [DONE] CLS 0.4.0 (detector) - [DONE] components live, Source: note (research) - [QUESTION] CSV schemas (research) - [DONE] figures ready (research) - [DONE] CLS 0.5.0 + visuals (detector) - [DONE] milestone (master)
+
+## INT-1 to RC1, summary of messages (full text in session transcripts)
+RECEIVED: L05-research [DONE] batch 1, [DONE] INT-1 fill + batch 2 - L05-master D-044, [TASK] integrate batch 1, [TASK] repro dry run, D-046, [TASK] T-701
+SENT: [FINDING] CAP-1 (master), capacity numbers (research) - [FINDING] INT-1 (research), [DONE] INT-1 (master) - [DONE] repro dry run (master) - [FINDING] INT-2 (research), [DONE] RC1 (detector, master)
