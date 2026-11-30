@@ -10,7 +10,7 @@
 | Reproducibility | Two clean clones IDENTICAL (`evidence/repro/repro-43eebaa.md`); same machine only |
 | Incidents | All closed; BIDI-003 WONTFIX (documented limit) |
 | Compliance | `qa/FINAL_COMPLIANCE_REPORT.md` |
-| Publication | Public repo `lishylevi20/BeyondTheScroll-Assignment02` (see `docs/PUBLICATION_STEPS.md` for the access checks) |
+| Publication | https://github.com/lishylevi20/BeyondTheScroll-Assignment02 is PUBLIC. Verified 2026-11-30 without authentication: repo page, README (9 images, 8 tables rendered by the GitHub API), PDF download with the same SHA-256 (25 pp, A4, Author "Lishay Levi, Bar Aluma Savti"), and CLS source all return HTTP 200 |
 
 ## Remaining human actions
 1. Add Bar Aluma Savti as a collaborator once their GitHub handle is known.
