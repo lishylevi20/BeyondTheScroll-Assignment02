@@ -61,9 +61,23 @@ def figure(height_in: float, width_in: float = TEXT_WIDTH_IN, **kwargs):
     return plt.subplots(figsize=(width_in, height_in), **kwargs)
 
 
+# The report is written in British English. Data files keep the wording of their sources, so every
+# label read from them is normalised here, once, for all charts. Stems only (never "size" and the like).
+BRITISH_STEMS = {"internaliz": "internalis", "externaliz": "externalis", "personaliz": "personalis",
+                 "organiz": "organis", "prioritiz": "prioritis", "summariz": "summaris", "minimiz": "minimis",
+                 "standardiz": "standardis", "behavior": "behaviour"}
+
+
+def british(text: str) -> str:
+    for american, own in BRITISH_STEMS.items():
+        text = re.sub(american, lambda m: own[0].upper() + own[1:] if m.group()[0].isupper() else own,
+                      text, flags=re.IGNORECASE)
+    return text
+
+
 def read_csv(relative: str) -> list[dict[str, str]]:
     with (ROOT / relative).open(encoding="utf-8-sig", newline="") as fh:
-        return list(csv.DictReader(fh))
+        return [{k: british(v) for k, v in row.items()} for row in csv.DictReader(fh)]
 
 
 def save(fig, name: str) -> Path:
