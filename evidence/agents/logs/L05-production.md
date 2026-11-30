@@ -96,3 +96,7 @@ SENT: [FINDING] CAP-1 (master), capacity numbers (research) - [FINDING] INT-1 (r
 ## RC2 and BiDi, summary of messages (full text in session transcripts)
 RECEIVED: L05-research [DONE] INT-2 fill, [DONE] INT-3
 SENT: [FINDING] INT-2, INT-3 (research) - [DONE] RC2 (detector, master) - [FIX] BIDI-001/002 (detector) - [DONE] BiDi + validation PDF (master)
+
+## T-705 and README images, summary of messages (full text in session transcripts)
+RECEIVED: L05-master [TASK] T-705 on 4df58f4 (note: detector paused by the user) - [TASK] README previews
+SENT: [DONE] T-705 (master) - [DONE] README images (master)

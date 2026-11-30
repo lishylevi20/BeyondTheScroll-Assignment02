@@ -2,6 +2,10 @@
 
 All of `beyondscroll.cls` and the `bsc-*.sty` modules carry one version and date.
 
+## [0.6.1] - 2026-11-30
+- Approved author names in `config/metadata.tex`, shown on the cover and written to the PDF Author field.
+- The cover no longer has an academic-year line (it repeated "BIU"); the year comes from `SOURCE_DATE_EPOCH`. `\bsAcademicYear` removed.
+
 ## [0.6.0] - 2026-11-30
 Stage 2 (BiDi), built after the content stages. Fixes BIDI-001 and BIDI-002; not yet independently verified.
 - New `bsc-bidi`, loaded only by the class option `bidi`: babel with `bidi=basic`, Hebrew in Libertinus Serif with `Renderer=Node`; `\HE`, `\EN`, `HEpar`.

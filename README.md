@@ -4,6 +4,8 @@
 
 **The Impact of Social Media on Adolescent Well-Being: Evidence, Risks, Opportunities, and Digital Resilience**
 
+**Lishay Levi** · **Bar Aluma Savti**
+
 Bar-Ilan University · Generative AI · Assignment 02 · 2026
 
 A 25-page English research and design report on how social media relates to the well-being of adolescents aged about 13–18. It reviews the evidence critically, separating association from causation. It compares intervention options with a weighted decision matrix and proposes a conceptual **Digital Balance Framework** (Awareness · Personalization · Support). The report was produced by a four-session Claude Code team and typeset with a custom LuaLaTeX class.
@@ -13,7 +15,7 @@ A 25-page English research and design report on how social media relates to the 
 | Final report | [`release/Beyond_the_Scroll_Final_Report.pdf`](release/Beyond_the_Scroll_Final_Report.pdf) | 25 | `3ce400a4…bc27` |
 | Supplementary BiDi validation | [`release/bidi-validation.pdf`](release/bidi-validation.pdf) | 29 (not part of the 25) | `a6176d48…3331` |
 
-> **Status:** release candidate, technically complete but **not yet independently verified in full**. See [Status and limitations](#status-and-limitations). Contributor names are pending (placeholder on the cover).
+> **Status:** release candidate, technically complete but **not yet independently verified in full**. See [Status and limitations](#status-and-limitations).
 
 ## Preview
 
@@ -129,6 +131,6 @@ PRD.md  PLAN.md  TODO.md                     plan of record
 - Reproducibility was verified on one machine only.
 
 ## Human and AI contributions
-The project was carried out by four Claude Code sessions (Anthropic models) under the direction of the student team. The students wrote the prompts, made the confirmations recorded in [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) (D-026), and visually inspected the work, which found AGENT-001. AI sessions did the research, writing, typesetting, code and QA, with real cross-session messages as evidence. **Contributors:** *to be confirmed* (names and GitHub handles pending, D-008).
+The project was carried out by four Claude Code sessions (Anthropic models) under human direction. The human project owner wrote the prompts (archived in `prompts/`), made the confirmations recorded in [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) (D-026), and visually inspected the work, which found AGENT-001. AI sessions did the research, writing, typesetting, code and QA, with real cross-session messages as evidence. **Authors:** Lishay Levi and Bar Aluma Savti (approved by the project owner, D-047). Git commits in this repository were made through the single confirmed git identity (D-026); they do not show which human did which part.
 
-**Pending human actions:** contributor names; final human review; genuine agent screenshots (four-tab view; a `[TASK]`→`[DONE]` exchange; a detector VERIFY; master receiving `[DONE]`s); GitHub publication and lecturer access.
+**Pending human actions:** final human review; genuine agent screenshots (filenames and placement in [`docs/PUBLICATION_STEPS.md`](docs/PUBLICATION_STEPS.md)); GitHub publication, second-contributor access and lecturer access.

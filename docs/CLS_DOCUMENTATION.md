@@ -1,4 +1,4 @@
-# beyondscroll.cls: command reference (v0.6.0)
+# beyondscroll.cls: command reference (v0.6.1)
 
 `\documentclass[english]{beyondscroll}` for the report; `[bidi]` adds Hebrew and mixed-direction support (`bsc-bidi.sty`).
 Files: `beyondscroll.cls`, `bsc-repro.sty`, `bsc-colors.sty`, `bsc-fonts.sty`, `bsc-layout.sty`, `bsc-floats.sty`, `bsc-boxes.sty`, `bsc-code.sty`, `bsc-cover.sty`, `config/metadata.tex`. Build with `scripts/build.ps1`.
@@ -25,7 +25,7 @@ Files: `beyondscroll.cls`, `bsc-repro.sty`, `bsc-colors.sty`, `bsc-fonts.sty`, `
 | `\bsPlaceholder{FIELD}` | missing metadata field in `config/metadata.tex` only (D-036) |
 
 ## Metadata fields (`config/metadata.tex`, via `\renewcommand`)
-`\bsInstitution`, `\bsCourse`, `\bsAssignment`, `\bsAcademicYear`, `\bsContributors`. The year on the cover comes from `SOURCE_DATE_EPOCH`.
+`\bsInstitution`, `\bsCourse`, `\bsAssignment`, `\bsContributors` (cover and PDF Author). The year on the cover comes from `SOURCE_DATE_EPOCH`.
 
 ## Rules for chapter authors
 No `\vspace`, `\newpage`, `\fontsize`, colour or font commands in `chapters/` or `frontmatter/`. Bibliography bounds are set in the class (8.5 to 10.5 pt, item separation 1 to 4 pt).
