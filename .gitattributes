@@ -1,0 +1,7 @@
+# Deterministic line endings for reproducible builds (D-046)
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.otf binary
+*.ttf binary
