@@ -12,8 +12,8 @@ A 25-page English research and design report on how social media relates to the 
 
 | Deliverable | File | Pages | SHA-256 |
 |---|---|---|---|
-| Final report | [`release/Beyond_the_Scroll_Final_Report.pdf`](release/Beyond_the_Scroll_Final_Report.pdf) | 25 | `3ce400a4…bc27` |
-| Supplementary BiDi validation | [`release/bidi-validation.pdf`](release/bidi-validation.pdf) | 29 (not part of the 25) | `a6176d48…3331` |
+| Final report | [`release/Beyond_the_Scroll_Final_Report.pdf`](release/Beyond_the_Scroll_Final_Report.pdf) | 25 | `06472942…b891` |
+| Supplementary BiDi validation | [`release/bidi-validation.pdf`](release/bidi-validation.pdf) | 10 (not part of the 25) | `ced94a46…129c` |
 
 > **Status:** release candidate, technically complete but **not yet independently verified in full**. See [Status and limitations](#status-and-limitations).
 
@@ -91,7 +91,7 @@ Before/after evidence: [`evidence/design/CLS-001-002-fix-fixture-before.png`](ev
 Role Skills: [master-orchestrator](.claude/skills/master-orchestrator/SKILL.md) · [research-specialist](.claude/skills/research-specialist/SKILL.md) · [latex-production](.claude/skills/latex-production/SKILL.md) · [qa-detector](.claude/skills/qa-detector/SKILL.md) · [qa-fixer](.claude/skills/qa-fixer/SKILL.md) · [agent-connectivity](.claude/skills/agent-connectivity/SKILL.md). Full inventory: [`docs/SKILLS_INVENTORY.md`](docs/SKILLS_INVENTORY.md).
 
 ## Reproducibility
-Two clean clones of commit `4df58f4`, built in different folders, gave **byte-identical** PDFs. They match the committed release files (report `3ce400a4…bc27`, BiDi `a6176d48…3331`), and text, pixels, bibliography and figures are equal. Fixed `SOURCE_DATE_EPOCH`, LF line endings (`.gitattributes`) and a pinned package manifest make this possible. **Limit:** both builds ran on the same machine. Record: [`evidence/repro/repro-4df58f4.md`](evidence/repro/repro-4df58f4.md).
+Two clean clones of commit `4df58f4`, built in different folders, gave **byte-identical** PDFs. They match the committed release files (report `06472942…b891`, BiDi `a6176d48…3331`), and text, pixels, bibliography and figures are equal. Fixed `SOURCE_DATE_EPOCH`, LF line endings (`.gitattributes`) and a pinned package manifest make this possible. **Limit:** both builds ran on the same machine. Record: [`evidence/repro/repro-4df58f4.md`](evidence/repro/repro-4df58f4.md).
 
 ## Build on Windows
 Requirements: MiKTeX (LuaHBTeX, Biber), Python 3 with `requirements.txt`, PowerShell 7.

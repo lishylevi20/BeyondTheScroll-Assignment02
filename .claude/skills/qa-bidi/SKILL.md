@@ -58,6 +58,7 @@ PASS means 0 failed BLOCKING checks and 0 failed MAJOR checks, plus the stored r
 ## Known limits
 - G2 cannot catch palindromic tokens ("11", "1.1"); C1 covers those.
 - The author interface is mapped in one place at the top of the stress test (`\HE`, `HEpar`, `\EN`).
+- BIDI-003 (WONTFIX): extractors drop the inter-word space at each LTR/RTL boundary, because LuaTeX emits glue, not space glyphs. Phrase search across a boundary fails; search within one direction run works (C2).
 - `david.ttf` must not be used: its cmap maps U+F8FF to the nun glyph (BIDI-002 root cause).
 
 ## Remediation

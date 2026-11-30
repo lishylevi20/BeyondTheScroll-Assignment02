@@ -1,4 +1,4 @@
-# beyondscroll.cls: command reference (v0.6.1)
+# beyondscroll.cls: command reference (v1.0.0)
 
 `\documentclass[english]{beyondscroll}` for the report; `[bidi]` adds Hebrew and mixed-direction support (`bsc-bidi.sty`).
 Files: `beyondscroll.cls`, `bsc-repro.sty`, `bsc-colors.sty`, `bsc-fonts.sty`, `bsc-layout.sty`, `bsc-floats.sty`, `bsc-boxes.sty`, `bsc-code.sty`, `bsc-cover.sty`, `config/metadata.tex`. Build with `scripts/build.ps1`.
@@ -66,3 +66,5 @@ One module per chart, `scripts/charts/chart_<name>.py`, with `NAME`, `PROVENANCE
 | `\begin{HEpar} … \end{HEpar}` | right-to-left Hebrew paragraph (also around Hebrew lists) |
 
 Type text and numbers in logical order. Never reverse or wrap numbers. Write ranges with a literal en dash (`–`), not `--`. Limits: the page structure stays left to right (a document with right-to-left main direction is not supported or tested); no niqqud.
+
+Known extraction limit (BIDI-003, WONTFIX, `qa/incidents/BIDI-003.md`): the PDF stores no space characters, so extractors guess them from positions. Where text changes direction, MuPDF-based tools drop the space (`template:אנגלית`), so a search for a phrase that crosses such a boundary fails there; MiKTeX `pdftotext` keeps the space. Search within one direction is not affected. Not fixed.

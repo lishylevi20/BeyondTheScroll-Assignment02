@@ -104,3 +104,12 @@ SENT: [DONE] T-705 (master) - [DONE] README images (master)
 ## RC3, summary of messages (full text in session transcripts)
 RECEIVED: L05-master [TASK] AUTHORS - addendum (academic-year line)
 SENT: [DONE] RC3 (master, detector)
+
+## Detector VERIFY and D-048, summary of messages (full text in session transcripts)
+RECEIVED: L05-detector [VERIFY] BIDI-001/002, CLS-001/002, ENV-001 CLOSED - L05-master [TASK] D-048(2)
+SENT: [DONE] RC3 build log path (detector) - [FIX] D-048(2) (detector, master)
+
+## D-048 extraction finding
+RECEIVED: L05-detector [VERIFY] D-048(2) PASS + MINOR extraction finding
+SENT: [FIX] proposed WONTFIX with rationale (detector) - [FINDING] known limitation (master)
+RECEIVED: L05-detector [VERIFY] BIDI-003 WONTFIX accepted; CLS_DOCUMENTATION.md now names BIDI-003 (no reply sent: none requested)

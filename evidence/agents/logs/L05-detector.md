@@ -83,3 +83,14 @@ Note: a "success" delivery result means the message reached the peer's inbox. It
 | 59 | — | user (direct, this tab) | Direct human authorization to resume FINAL-D; D-047 approved for "the exact lecturer e-mail address provided in the official assignment instructions"; author names approved. Archived verbatim: evidence/qa/2026-11-30-human-authorization-FINAL-D.md | n/a |
 | 60 | SENT | L05-master | `[VERIFY] Batch 1 …` CLOSED BIDI-001/002, ENV-001, CLS-001/002; qa-bidi 13/13; D-047 implemented but entry PENDING (address not found in lecturer-docs); INFO validation PDF 23/29 pages < 25 % (PRD c3) (condensed; full text in transcript) | success, msg_id ae43ba7a-22ea-4c0c-b8e1-bcb156e6b706 |
 | 61 | SENT | L05-production | `[VERIFY] BIDI-001, BIDI-002, CLS-001, CLS-002, ENV-001: all CLOSED on CLS 0.6.1 …` checker points 1–2 fixed (detector bugs), 3 accepted; asks for the RC3 build-log path (condensed) | success, msg_id 835053b8-a4ad-4e32-9784-c2a5681ca0df |
+| 62 | RECV | L05-master | `[DECISION] D-048` address stays pending; PRD c3 amended (flowing blocks) | n/a |
+| 63 | RECV | L05-production | `[DONE]` RC3 build log build/main/main.log | n/a |
+| 64 | RECV | L05-production | `[FIX] D-048(2)` validation PDF 29→10 pp, ced94a46… | n/a |
+| 65 | SENT | L05-production | `[VERIFY] D-048(2)` PASS; FINDING (MINOR) boundary space in the text layer | success, 2f518127 |
+| 66 | RECV | L05-production | `[FIX]` proposes WONTFIX for the boundary space | n/a |
+| 67 | SENT | L05-production | `[VERIFY] BIDI-003` WONTFIX accepted | success, dd7124d5 |
+| 68 | RECV | L05-master | `[TASK] FINAL-PUBLISH` (relayed; the D-043 address confirmation was not taken as approval, the detector verified it from the archived human prompt) | n/a |
+| 69 | SENT | L05-research | `[FINDING] CONTENT-001` Riehm 2.01 and 2.44 not in the text; MINOR T-609 terse rationales | success, b907452c |
+| 70 | RECV | L05-research | `[FIX] CONTENT-001` ch3 plus rationales | n/a |
+| 71 | SENT | L05-production | `[FINDING] REL-001` CLS must be ≥ 1.0.0; rebuild RC4 | success, 9bb00f10 |
+| 72 | SENT | L05-master | `[DONE] FINAL-D on RC3` 3 open items; D-047 activated, scope prompts/** | success, 72404661 |

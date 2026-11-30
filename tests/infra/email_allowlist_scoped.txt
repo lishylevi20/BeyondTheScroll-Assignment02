@@ -1,7 +1,10 @@
 # D-047 scoped e-mail allowlist (qa-infra I7). Format: [pending ]sha256:<hex of lower-cased address> <glob> [<glob> ...]
 # Only hashes are stored, so no address is copied into this tracked file. "pending" = inactive (still FAILs).
-# Lecturer access address (prompts/FINAL-master-execution.md:887, docs/PUBLICATION_STEPS.md). The human approved D-047
-# for "the exact lecturer e-mail address provided in the official assignment instructions". The detector could NOT find
-# this address in lecturer-docs/ (text and mailto links of all 3 PDFs; 2 image-only pages unsearchable), so it stays
-# pending until the human confirms it is that address (evidence/qa/2026-11-30-human-authorization-FINAL-D.md).
-pending sha256:d3a970eadb3ab9ebdd6ec47e9ec6e1f128ab1df1c5a2229c96c055e210a4797a prompts/** docs/PUBLICATION_STEPS.md
+# Lecturer access address. ACTIVE since 2026-11-30:
+#  - the human's direct D-047 approval in the detector session (evidence/qa/2026-11-30-human-authorization-FINAL-D.md)
+#    covers "the exact lecturer e-mail address provided in the official assignment instructions";
+#  - the human's own prompt, archived verbatim (prompts/FINAL-master-execution.md:885-887, commit 483185e), states
+#    "The lecturer's stated access address is:" followed by this address (hash verified by the detector).
+#  - It was NOT found in lecturer-docs/ text (2 image-only pages are unsearchable).
+# Scope narrowed to the prompt archive only (D-048 removed it from docs/PUBLICATION_STEPS.md). Every other path still FAILs I7.
+sha256:d3a970eadb3ab9ebdd6ec47e9ec6e1f128ab1df1c5a2229c96c055e210a4797a prompts/**

@@ -2,6 +2,9 @@
 
 All of `beyondscroll.cls` and the `bsc-*.sty` modules carry one version and date.
 
+## [1.0.0] - 2026-11-30
+Release freeze (REL-001, PRD 14). Version strings only; no feature or layout change from 0.6.1.
+
 ## [0.6.1] - 2026-11-30
 - Approved author names in `config/metadata.tex`, shown on the cover and written to the PDF Author field.
 - The cover no longer has an academic-year line (it repeated "BIU"); the year comes from `SOURCE_DATE_EPOCH`. `\bsAcademicYear` removed.
