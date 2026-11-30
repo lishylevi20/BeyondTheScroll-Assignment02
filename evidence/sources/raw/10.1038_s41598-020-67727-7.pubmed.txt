@@ -1,0 +1,33 @@
+1. Sci Rep. 2020 Jul 1;10(1):10763. doi: 10.1038/s41598-020-67727-7.
+
+The effect of social media on well-being differs from adolescent to adolescent.
+
+Beyens I(1), Pouwels JL(2), van Driel II(2), Keijsers L(3), Valkenburg PM(2).
+
+Author information:
+(1)Amsterdam School of Communication Research, University of Amsterdam, 1001 NG, 
+Amsterdam, The Netherlands. [e-mail removed].
+(2)Amsterdam School of Communication Research, University of Amsterdam, 1001 NG, 
+Amsterdam, The Netherlands.
+(3)Department of Developmental Psychology, Tilburg University, 5000 LE, Tilburg, 
+The Netherlands.
+
+The question whether social media use benefits or undermines adolescents' 
+well-being is an important societal concern. Previous empirical studies have 
+mostly established across-the-board effects among (sub)populations of 
+adolescents. As a result, it is still an open question whether the effects are 
+unique for each individual adolescent. We sampled adolescents' experiences six 
+times per day for one week to quantify differences in their susceptibility to 
+the effects of social media on their momentary affective well-being. Rigorous 
+analyses of 2,155 real-time assessments showed that the association between 
+social media use and affective well-being differs strongly across adolescents: 
+While 44% did not feel better or worse after passive social media use, 46% felt 
+better, and 10% felt worse. Our results imply that person-specific effects can 
+no longer be ignored in research, as well as in prevention and intervention 
+programs.
+
+DOI: 10.1038/s41598-020-67727-7
+PMCID: PMC7329840
+PMID: 32612108 [Indexed for MEDLINE]
+
+Conflict of interest statement: The authors declare no competing interests.

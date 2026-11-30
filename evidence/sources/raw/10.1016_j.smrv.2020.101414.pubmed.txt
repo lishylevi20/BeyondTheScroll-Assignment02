@@ -1,0 +1,48 @@
+1. Sleep Med Rev. 2021 Apr;56:101414. doi: 10.1016/j.smrv.2020.101414. Epub 2020 
+Dec 10.
+
+Interplay between social media use, sleep quality, and mental health in youth: A 
+systematic review.
+
+Alonzo R(1), Hussain J(1), Stranges S(2), Anderson KK(3).
+
+Author information:
+(1)Department of Epidemiology & Biostatistics, The University of Western 
+Ontario, London, Ontario, Canada.
+(2)Department of Epidemiology & Biostatistics, The University of Western 
+Ontario, London, Ontario, Canada; Department of Family Medicine, Schulich School 
+of Medicine & Dentistry, The University of Western Ontario, London, Ontario, 
+Canada; Department of Population Health, Luxembourg Institute of Health, 
+Strassen, Luxembourg.
+(3)Department of Epidemiology & Biostatistics, The University of Western 
+Ontario, London, Ontario, Canada; Department of Psychiatry, The University of 
+Western Ontario, London, Ontario, Canada. Electronic address: 
+[e-mail removed].
+
+Social media applications are increasingly prominent among youth. This 
+systematic review provides a comprehensive assessment of the literature on the 
+relationship between active social media use, sleep quality, and common mental 
+health outcomes (anxiety, depression, and psychological distress) among youth. 
+MEDLINE, PsychINFO, EMBASE and Scopus were searched for observational studies 
+investigating this relationship among youth (aged 16-25). Thirty-six 
+cross-sectional studies and six prospective cohort studies met the inclusion 
+criteria. Among cross-sectional studies, significant associations between 
+excessive social media use with poor mental health outcomes (n = 33), poor sleep 
+quality (n = 24), and significant associations between poor sleep quality and 
+negative mental health (n = 16) were found. In longitudinal studies, frequent 
+social media use was a risk factor for both poor mental health (n = 6) and poor 
+sleep outcomes (n = 5). Some studies showed sleep quality mediating the 
+relationship between social media use and negative mental health outcomes in 
+youth. Overall, included evidence links excessive social media use to poor sleep 
+quality and negative mental health in youth. Given the public health 
+implications of sleep problems, excessive social media use warrants further 
+investigation to clarify the directionality and strength of their associations 
+with poor sleep quality and negative mental health outcomes.
+
+Copyright © 2020 Elsevier Ltd. All rights reserved.
+
+DOI: 10.1016/j.smrv.2020.101414
+PMID: 33385767 [Indexed for MEDLINE]
+
+Conflict of interest statement: Conflicts of interest The authors do not have 
+any conflicts of interest to disclose.

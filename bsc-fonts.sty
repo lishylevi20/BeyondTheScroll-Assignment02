@@ -1,6 +1,6 @@
 % bsc-fonts.sty: Libertinus superfamily (D-013, D-022), type scale, 8.5pt floor (DOC-P7 A3).
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bsc-fonts}[2026/11/30 v0.1.2 Beyond the Scroll fonts]
+\ProvidesPackage{bsc-fonts}[2026/11/30 v0.5.2 Beyond the Scroll fonts]
 \RequirePackage{amsmath}
 \RequirePackage{fontspec}
 \RequirePackage{unicode-math}
@@ -11,7 +11,10 @@
   ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Numbers={Lining,Proportional}]
 \setsansfont{LibertinusSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
   ItalicFont=*-Italic,Numbers={Lining,Proportional}]
-\setmonofont{LibertinusMono-Regular.otf}% unscaled: a lowercase match drops below the 8.5pt floor
+% Unscaled: a lowercase match drops below the 8.5pt floor. The family has one face, so code keywords
+% use an emboldened copy of it; there is no italic.
+\setmonofont{LibertinusMono-Regular.otf}[BoldFont={LibertinusMono-Regular.otf},BoldFeatures={FakeBold=2},
+  ItalicFont={LibertinusMono-Regular.otf}]
 \setmathfont{LibertinusMath-Regular.otf}
 
 % Type scale (size/leading, pt). Nothing may be smaller than 8.5pt, including sub/superscripts.

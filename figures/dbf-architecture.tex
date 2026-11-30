@@ -1,0 +1,19 @@
+% Digital Balance Framework: conceptual architecture (PRD 9). Original diagram, no numbers.
+% Include with \input{figures/dbf-architecture.tex} inside a figure environment.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\footnotesize,
+  box/.style={draw=bsNavy,line width=0.6pt,fill=white,align=center,inner sep=1.5mm,text width=40mm,minimum height=17mm},
+  base/.style={draw=bsNavy,line width=0.6pt,fill=bsIvory,align=center,inner sep=1.5mm,minimum height=9mm},
+  flow/.style={-{Stealth[length=2mm]},draw=bsNavy,line width=0.7pt}]
+  \draw[draw=bsTeal,line width=1pt,dashed] (-1,-2) rectangle (151,59);
+  \node[anchor=north west,text=bsNavy,font=\sffamily\footnotesize\bfseries] at (1,58) {On the adolescent's own device};
+  \node[base,text width=140mm] (user) at (75,46) {\textbf{Adolescent}: chooses which layers are on, sees why, can pause, delete or leave at any time};
+  \node[box] (aware) at (25,25) {\textbf{Awareness}\\type and context of use,\\not only minutes};
+  \node[box] (person) at (75,25) {\textbf{Personalisation}\\opt-in suggestions with\\a ``why this?'' reason};
+  \node[box] (support) at (125,25) {\textbf{Support}\\user-started routines\\and signposting};
+  \node[base,text width=140mm] (store) at (75,6) {\textbf{Local store}: minimum data, kept on the device, deletable; no mental-health inference};
+  \foreach \n in {aware,person,support}{
+    \draw[flow] (store.north-|\n) -- (\n.south);
+    \draw[flow] (\n.north) -- (user.south-|\n);}
+  \node[base,text width=140mm,fill=white,dashed] (out) at (75,-11)
+    {Outside the device by default: no raw usage data, no parental content view, no engagement-optimising service};
+\end{tikzpicture}

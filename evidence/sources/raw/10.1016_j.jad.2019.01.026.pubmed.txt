@@ -1,0 +1,41 @@
+1. J Affect Disord. 2019 Apr 1;248:65-72. doi: 10.1016/j.jad.2019.01.026. Epub
+2019  Jan 27.
+
+Is social network site usage related to depression? A meta-analysis of 
+Facebook-depression relations.
+
+Yoon S(1), Kleinman M(2), Mertz J(2), Brannick M(2).
+
+Author information:
+(1)Department of Psychology, University of South Florida, 4202 E Fowler Ave, 
+Tampa, FL 33620, USA. Electronic address: [e-mail removed].
+(2)Department of Psychology, University of South Florida, 4202 E Fowler Ave, 
+Tampa, FL 33620, USA.
+
+BACKGROUND: Facebook depression is defined as feeling depressed upon too much 
+exposure to Social networking sites (SNS). Researchers have argued that upward 
+social comparisons made on SNS are the key to the Facebook depression 
+phenomenon. To examine the relations between SNS usage and depression, we 
+conducted 4 separate meta-analyses relating depression to: (1) time spent on 
+SNS, (2) SNS checking frequency, (3) general and (4) upward social comparisons 
+on SNS. We compared the four mean effect sizes in terms of magnitude.
+METHODS: Our literature search yielded 33 articles with a sample of 15,881 for 
+time spent on SNS, 12 articles with a sample of 8041 for SNS checking frequency, 
+and 5 articles with a sample of 1715 and 2298 for the general and the upward 
+social comparison analyses, respectively.
+RESULTS: In both SNS-usage analyses, greater time spent on SNS and frequency of 
+checking SNS were associated with higher levels of depression with a small 
+effect size. Further, higher levels of depression were associated with greater 
+general social comparisons on SNS with a small to medium effect, and greater 
+upward social comparisons on SNS with a medium effect. Both social comparisons 
+on SNS were more strongly related to depression than was time spent on SNS.
+LIMITATIONS: Limitations include heterogeneity in effect sizes and a small 
+number of samples for social comparison analyses.
+CONCLUSIONS: Our results are consistent with the notion of 'Facebook depression 
+phenomenon' and with the theoretical importance of social comparisons as an 
+explanation.
+
+Copyright © 2019 Elsevier B.V. All rights reserved.
+
+DOI: 10.1016/j.jad.2019.01.026
+PMID: 30711871 [Indexed for MEDLINE]

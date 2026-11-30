@@ -1,0 +1,7 @@
+panel,cite_key,label,metric,estimate,ci_low,ci_high,design,age,country,n,outcome,source_location,access
+A,saiphoo2019meta,Body image disturbance (meta-analysis),r,0.169,0.131,0.206,meta-analysis of cross-sectional studies,not stated in abstract,multiple,"36,552 (63 samples)",body image disturbance,abstract,abstract
+A,ivie2020meta,Depressive symptoms (meta-analysis),r,0.11,,,meta-analysis,11-18,multiple,12 studies,depressive symptoms,abstract (no CI reported in abstract),abstract
+B,riehm2019associations,Internalizing only: >3-6 h vs none,RRR (adjusted),1.60,1.11,2.31,longitudinal cohort,12-15 at wave 1,US,6595,internalizing problems alone,abstract,abstract
+B,riehm2019associations,Internalizing only: >6 h vs none,RRR (adjusted),1.78,1.15,2.77,longitudinal cohort,12-15 at wave 1,US,6595,internalizing problems alone,abstract,abstract
+B,riehm2019associations,Internalizing + externalizing: >3-6 h vs none,RRR (adjusted),2.01,1.51,2.66,longitudinal cohort,12-15 at wave 1,US,6595,comorbid problems,abstract,abstract
+B,riehm2019associations,Internalizing + externalizing: >6 h vs none,RRR (adjusted),2.44,1.73,3.43,longitudinal cohort,12-15 at wave 1,US,6595,comorbid problems,abstract,abstract

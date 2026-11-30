@@ -1,18 +1,43 @@
-% chapters/ch2.tex: Literature review (pp. 7-10, 1,150 words; owner: L05-research)
-% Skeleton only (P5-RES). Spec: docs/CONTENT_SPEC.md, Ch. 2.
+% chapters/ch2.tex: Literature review (pp. 7-10, ~1,150 words; owner: L05-research)
+% Spec: docs/CONTENT_SPEC.md, Ch. 2. Sources: docs/SOURCE_VERIFICATION.md.
 \chapter{Literature review}\label{ch:review}
 
 \section{Search and appraisal method}\label{sec:search}
-\bsplaceholder{200}{Databases, search terms, date searched, inclusion rules (DOC-P10), evidence labels L1--L7 (DOC-P9).}
+Candidate sources were drawn from recent umbrella, systematic and narrative reviews and from widely cited primary studies, then verified one by one on 30 November 2026 through Crossref, PubMed, OpenAlex and Semantic Scholar. A source was admitted only if its DOI or institutional record resolved, its metadata matched the publisher record, its abstract (or full text) had been read, and a retraction and correction check had been run. Numbers are reported only from text that was actually read. Sources whose abstracts could not be retrieved, including two meta-analyses on academic achievement and three institutional or legal documents, were excluded rather than cited second-hand.
+
+The resulting evidence base contains 22 sources (Figure~\ref{fig:evidence-map}). Four predate 2018 and are retained as foundational. Every finding is labelled by design, following the rule set out in Box~\ref{box:impact}. The selection is a focused, verified evidence base rather than a systematic review, and it may under-represent non-English and grey literature.
+
+\begin{figure}
+  \includegraphics{evidence-map.pdf}
+  \caption{Composition of this report's evidence base: number of verified sources by study design and primary topic. The chart describes the sources used here, not the literature as a whole.}
+  \label{fig:evidence-map}
+  \bssource{Author classification of the 22 sources in \texttt{data/evidence\_map.csv}; designs as recorded in the source verification log.}
+\end{figure}
 
 \section{Thematic critical review}\label{sec:review}
-\bsplaceholder{600}{Synthesis by theme and by design; where the reviews disagree in interpreting the evidence \cite{valkenburg2022umbrella,odgers2020annual}.}
-\bsplaceholder[figure]{0}{fig:evidence-map: evidence map of the verified sources by design and topic (data/evidence-map.csv).}
-\bsplaceholder[box]{0}{bsinsight, label box:review-consensus.}
+\subsection*{How large are the associations?}
+Across the strongest syntheses, the association between amount of use and poorer well-being is consistently negative but small. A meta-analysis of 12 studies of 11--18-year-olds found a correlation of $r = .11$ between social media use and depressive symptoms, with very high heterogeneity ($I^2 = 95.22\%$) \cite{ivie2020meta}. A specification-curve analysis reached a similar conclusion, with technology use explaining at most 0.4\% of the variation in well-being \cite{orben2019association}, and a review of reviews and preregistered cohorts judged the associations unlikely to be of clinical or practical significance \cite{odgers2020annual}.
+
+\subsection*{Why do studies and reviews disagree?}
+The disagreement is driven largely by design and interpretation. An umbrella review of 25 reviews found that most describe the associations as weak or inconsistent, while a few call them substantial and deleterious \cite{valkenburg2022umbrella}. Design is part of the explanation: in one systematic review, 12 of 13 eligible studies were cross-sectional \cite{keles2020systematic}. Analytic choices matter as well, because large survey datasets allow many defensible specifications that can yield conflicting results \cite{orben2019association}. Level of analysis matters too. National surveys of more than 500,000 US adolescents documented rising depressive symptoms between 2010 and 2015 alongside rising new-media screen time. The authors suggested that new media ``may account for'' the increases \cite{twenge2018increases}. By contrast, an eight-year study of 500 adolescents found that increases in an individual's time on social media were not associated with increased depression or anxiety at the individual level \cite{coyne2020time}. Population trends and within-person change answer different questions, so the two findings are not direct contradictions.
+
+\subsection*{Does the kind of use matter more than the amount?}
+Evidence increasingly points to what adolescents do and see rather than how long they spend online. A meta-analysis found that upward social comparison on social networking sites was more strongly related to depression than time spent \cite{yoon2019facebook}. However, the popular distinction between ``active'' (good) and ``passive'' (bad) use was not supported by most of the 40 studies in a critical scoping review, which found 36 different ways of measuring the two \cite{valkenburg2022active}. Individual responses also vary widely: in an experience-sampling study, 46\% of adolescents felt better after passive use, 44\% felt no different and 10\% felt worse \cite{beyens2020effect}.
+
+\begin{bsinsight}{Where the evidence converges}\label{box:review-consensus}
+Average associations between time spent and adolescent well-being are small and highly heterogeneous. Content, social comparison and individual susceptibility appear more informative than minutes. Most evidence is correlational and self-reported, so the direction of influence remains uncertain.
+\end{bsinsight}
 
 \section{Flagship study: developmental windows of sensitivity}\label{sec:flagship}
-\bsplaceholder{300}{Critical analysis of FP-1 \cite{orben2022windows}: design, sample, measures, findings, the authors' interpretation, critique, relevance to the DBF. Requires a full-text read (PRD \S12).}
-\bsplaceholder[box]{0}{bskeyfinding, label box:flagship: FP-1 at a glance.}
+Orben, Przybylski, Blakemore and Kievit asked whether the link between social media use and life satisfaction changes across development, and whether it differs by sex \cite{orben2022windows}. They analysed two UK datasets: Understanding Society, a household panel designed to represent the UK population, and the Millennium Cohort Study. Cross-sectional analyses covered 72,287 participants aged 10--80. The longitudinal analysis followed 17,409 participants aged 10--21 over up to seven annual waves (52,556 measurement occasions). Use was a self-estimate of daily hours spent interacting with friends on social media, and well-being was a single-item life-satisfaction rating. A random-intercept cross-lagged panel model separated within-person change from stable differences between people, with household income and neighbourhood deprivation as controls.
+
+Cross-sectionally, the most negative associations appeared in adolescence, and models with separate estimates by sex fitted best at ages 12--15. Longitudinally, higher-than-usual use predicted lower life satisfaction one year later only at specific ages: 11--13 for females, 14--15 for males, and 19 for both sexes. Lower life satisfaction also predicted higher later use at every age. The authors describe all of these effects as small.
+
+The study has three main strengths: within-person modelling, very large samples, and tests of both directions. Its limitations are equally explicit. A causal reading requires five assumptions, including no time-varying confounding and no measurement error. Both measures are self-reported. Sampling weights could not be used, which limits generalisation to the UK population. The one-year interval may miss faster processes. Evidence from one country also says little about other platforms or cultures. For this report, the study's key contribution is that sensitivity appears to be \emph{timed and sex-specific}, which supports age-appropriate design rather than uniform limits (Chapter~\ref{ch:dbf}).
+
+\begin{bskeyfinding}{Flagship study at a glance}\label{box:flagship}
+\textbf{Design:} UK panel data, cross-sectional and longitudinal (RI-CLPM). \textbf{Sample:} 17,409 participants aged 10--21 in the longitudinal analysis. \textbf{Finding:} use predicted lower life satisfaction a year later only in sex-specific windows (females 11--13, males 14--15, both at 19), and the link ran in both directions. \textbf{Limits:} observational design, self-report, single country.
+\end{bskeyfinding}
 
 \section{Knowledge gap}\label{sec:gap}
-\bsplaceholder{200}{The gap that motivates RQ2 and RQ3.}
+Three gaps stand out. First, most evidence concerns \emph{amount} of use, whereas the more promising explanations involve content, comparison processes and individual susceptibility; few studies link specific design features, such as recommendation feeds or image editing, to adolescent outcomes. Second, the evidence that does exist is rarely translated into design principles that respect adolescents' privacy and autonomy; protective responses often default to time limits or monitoring. Third, almost no proposed intervention in this space comes with a pre-specified evaluation plan. These gaps motivate RQ2, which asks what shifts the balance between risk and benefit, and RQ3, which asks how a privacy-preserving framework could act on that knowledge and be tested.

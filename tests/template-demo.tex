@@ -1,0 +1,62 @@
+% tests/template-demo.tex: showcase of every beyondscroll component. ALL CONTENT IS SYNTHETIC and says
+% nothing about adolescents or social media. Build: scripts/build.ps1 -Document tests/template-demo.tex
+\documentclass[english]{beyondscroll}
+\addbibresource{references.bib}
+
+\begin{document}
+\bsfrontmatter
+\makecover
+\bsexecutivesummary{build-demo-summary-not-used}
+\bscontents
+\bslists{frontmatter/abbreviations.tex}
+\bsmainmatter
+
+\chapter{Template showcase}\label{ch:demo}
+This document demonstrates the class. Every sentence, number and chart in it is synthetic and illustrative.
+References resolve to Box~\ref{box:demo}, Table~\ref{tab:demo}, Figure~\ref{fig:demo},
+Listing~\ref{lst:demo} and Equation~\ref{eq:demo}.
+
+\section{Text and lists}
+\subsection{A subsection}
+Body text is set in Libertinus Serif. A bibliography entry can be cited \cite{orben2019association}.
+\begin{itemize}
+  \item A first synthetic item.
+  \item A second synthetic item.
+\end{itemize}
+
+\section{Boxes}\label{sec:demo-boxes}
+\begin{bsinsight}{Synthetic example}\label{box:demo}An insight box.\end{bsinsight}
+\begin{bskeyfinding}{Synthetic example}A key-finding box.\end{bskeyfinding}
+\begin{bsmethod}{Synthetic example}A method note.\end{bsmethod}
+\begin{bsrisk}{Synthetic example}A risk box.\end{bsrisk}
+\begin{bslimitation}{Synthetic example}A limitation box.\end{bslimitation}
+\begin{bsrecommend}{Synthetic example}A recommendation block.\end{bsrecommend}
+
+\section{Table, figure and equation}
+\begin{bstable}{Synthetic comparison table}{tab:demo}{l c r X}
+Item & Code & Value & Description \\
+Alpha & A & 12 & A synthetic description that is long enough to show how the flexible column wraps its text onto a second line. \\
+Beta & B & 1\,234 & A short synthetic description. \\
+\bssource{synthetic values written for this showcase.}
+\end{bstable}
+
+\begin{figure}
+  \includegraphics{demo-synthetic.pdf}
+  \caption{Illustrative chart with synthetic data}\label{fig:demo}
+  \bssource{synthetic numbers; illustrative only.}
+\end{figure}
+
+A weighted sum is written as
+\begin{equation}\label{eq:demo}
+  S_j = \sum_{i=1}^{n} w_i\, s_{ij}.
+\end{equation}
+
+\section{Code}
+\begin{bscode}{Synthetic function}{lst:demo}
+def mean(values):
+    """Arithmetic mean of a non-empty list (synthetic example)."""
+    return sum(values) / len(values)
+\end{bscode}
+
+\bsbibliography
+\end{document}

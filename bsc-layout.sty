@@ -1,7 +1,7 @@
 % bsc-layout.sty: geometry, furniture, headings, chapter banner, front matter, lists, bibliography,
 % hyperlinks, metadata and placeholders. All recurring presentation rules live in the class files.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bsc-layout}[2026/11/30 v0.1.2 Beyond the Scroll layout]
+\ProvidesPackage{bsc-layout}[2026/11/30 v0.5.2 Beyond the Scroll layout]
 \RequirePackage[a4paper,left=25mm,right=25mm,top=24mm,bottom=24mm,
   headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
 \RequirePackage[most]{tcolorbox}
@@ -18,7 +18,8 @@
 \setlength{\emergencystretch}{2.5em}
 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
 \raggedbottom
-\renewcommand{\bottomtitlespace}{0.25\textheight} % no heading starts in the bottom quarter
+% titlesec tests the room left before it adds the space above the heading, hence more than a quarter
+\renewcommand{\bottomtitlespace}{0.28\textheight} % no heading starts in the bottom quarter
 
 % ---------------------------------------------------------------- metadata and placeholders
 \newcommand\bsPlaceholder[1]{%
@@ -111,6 +112,7 @@
 \newcommand\bslists[1]{%
   \clearpage\bsc@frontchapter{bsc.lists}{Lists of figures, tables and abbreviations}%
   {\parskip0pt
+   \renewcommand\bottomtitlespace{0pt}% this page is a list, not prose: keep it on one page
    \section*{Figures}\@starttoc{lof}%
    \section*{Tables}\@starttoc{lot}%
    \section*{Abbreviations}%
@@ -128,18 +130,6 @@
 \newcommand\bsfrontmatter{\pagenumbering{roman}}
 \newcommand\bsmainmatter{\clearpage\pagenumbering{arabic}}
 
-% Provisional cover until CLS stage 5 (cover art is guarded by qa-img). Logs a placeholder.
-\newcommand\makecover{%
-  \begingroup\thispagestyle{empty}\pdfbookmark[0]{Cover}{bsc.cover}%
-  \sffamily\raggedright
-  {\bfseries\fontsize{32}{38}\selectfont\color{bsNavy}BEYOND\par THE SCROLL\par}\medskip
-  {\fontsize{14}{18}\selectfont\bsReportSubtitle\par}\smallskip
-  {\fontsize{11}{15}\selectfont\bsReportStrapline\par}\bigskip
-  {\fontsize{11}{15}\selectfont\bsInstitution\par\bsCourse\ · \bsAssignment\par\bsAcademicYear\ · \the\year\par
-   \bsContributors\par}\bigskip
-  \bsplaceholder[figure]{0}{Original vector cover art (CLS stage 5).}%
-  \clearpage\endgroup}
-
 % ---------------------------------------------------------------- bibliography (IEEE, BIB-FIT bounds)
 \newcommand\bsc@bibsize{\small}          % bounds: 8.5-10.5pt
 \renewcommand*{\bibfont}{\bsc@bibsize}
@@ -148,6 +138,14 @@
 \setcounter{biburllcpenalty}{7000}
 \setcounter{biburlucpenalty}{8000}
 \setcounter{biburlnumpenalty}{9000}
+% \bsbibsize{<size pt>}{<leading pt>}{<item separation pt>}: BIB-FIT choice inside the fixed bounds.
+\newcommand\bsbibsize[3]{%
+  \ifdim\dimexpr#1pt<8.5pt \ClassError{beyondscroll}{Bibliography size below 8.5pt}{PRD 10 bounds.}\fi
+  \ifdim\dimexpr#1pt>10.5pt \ClassError{beyondscroll}{Bibliography size above 10.5pt}{PRD 10 bounds.}\fi
+  \ifdim\dimexpr#3pt<1pt \ClassError{beyondscroll}{Bibliography item separation below 1pt}{PRD 10 bounds.}\fi
+  \ifdim\dimexpr#3pt>4pt \ClassError{beyondscroll}{Bibliography item separation above 4pt}{PRD 10 bounds.}\fi
+  \renewcommand\bsc@bibsize{\fontsize{#1}{#2}\selectfont}%
+  \setlength\bibitemsep{#3pt}}
 \newcommand\bsbibliography{%
   \clearpage\markboth{Bibliography}{}\printbibliography[heading=bibintoc,title=Bibliography]}
 

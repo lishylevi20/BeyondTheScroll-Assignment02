@@ -1,19 +1,20 @@
-# beyondscroll.cls: command reference (v0.1.2)
+# beyondscroll.cls: command reference (v0.5.2)
 
 `\documentclass[english]{beyondscroll}` (`bidi` is reserved and raises an error until stage 2).
-Files: `beyondscroll.cls`, `bsc-repro.sty`, `bsc-colors.sty`, `bsc-fonts.sty`, `bsc-layout.sty`, `config/metadata.tex`. Build with `scripts/build.ps1`.
+Files: `beyondscroll.cls`, `bsc-repro.sty`, `bsc-colors.sty`, `bsc-fonts.sty`, `bsc-layout.sty`, `bsc-floats.sty`, `bsc-boxes.sty`, `bsc-code.sty`, `bsc-cover.sty`, `config/metadata.tex`. Build with `scripts/build.ps1`.
 
 ## Document structure
 | Command | Effect |
 |---|---|
 | `\bsfrontmatter` / `\bsmainmatter` | roman / arabic page numbers |
-| `\makecover` | cover (provisional until stage 5) |
+| `\makecover` | cover: generated vector art plus the metadata fields |
 | `\bsexecutivesummary{file}` | summary page with banner and bookmark |
 | `\bskeywords{…}` | keyword line |
 | `\bscontents` | contents, three levels, no link boxes |
 | `\bslists{file}` | figures, tables and abbreviations on one page; `file` holds `bsabbreviations` |
 | `\begin{bsabbreviations}\bsabbreviation{DBF}{Digital Balance Framework}\end{bsabbreviations}` | abbreviation list |
 | `\chapter`, `\section`, `\subsection` | numbered headings; chapters open on a new page with a banner |
+| `\bsbibsize{8.5}{10.5}{1}` | bibliography size, leading, item separation (bounds 8.5-10.5 pt, 1-4 pt) |
 | `\addbibresource{…}` (preamble), `\cite{key}`, `\bsbibliography` | IEEE bibliography via biber |
 
 ## Text and figures
@@ -29,5 +30,33 @@ Files: `beyondscroll.cls`, `bsc-repro.sty`, `bsc-colors.sty`, `bsc-fonts.sty`, `
 ## Rules for chapter authors
 No `\vspace`, `\newpage`, `\fontsize`, colour or font commands in `chapters/` or `frontmatter/`. Bibliography bounds are set in the class (8.5 to 10.5 pt, item separation 1 to 4 pt).
 
+## Boxes
+`\begin{bsinsight}{<title>}\label{box:x} text \end{bsinsight}`, and the same for `bskeyfinding`, `bsmethod`, `bsrisk`, `bslimitation`, `bsrecommend`. Numbered "chapter.n" in one shared sequence; refer with `Box~\ref{box:x}`. Unbreakable, at most one third of the page; no floats or footnotes inside.
+
+## Tables
+```latex
+\begin{bstable}{<caption>}{tab:x}{l c r X}
+Header A & Header B & Header C & Header D \\
+a & b & c & d \\
+\bssource{<source or authorship>}
+\end{bstable}
+```
+Column letters `l c r X` only. The first row is the header. No rules or font commands. The table floats by itself; `\bssource` must be the last item.
+
+## Figures and equations
+```latex
+\begin{figure}\includegraphics{<name>.pdf}\caption{..}\label{fig:x}\bssource{..}\end{figure}
+```
+`figures/` is on the graphics path. `\bssource` adds the word "Source:", so do not type it. Equations use `equation` with `\label`.
+
+## Code
+| Command | Effect |
+|---|---|
+| `\bscodefile{<caption>}{lst:x}{<project file>}{<first>}{<last>}` | preferred: quotes the real script |
+| `\begin{bscode}{<caption>}{lst:x} … \end{bscode}` (`pythonbox`) | inline listing |
+
+## Charts
+One module per chart, `scripts/charts/chart_<name>.py`, with `NAME`, `PROVENANCE` (`data`, `illustrative` or `author_assessment`), `SOURCE`, `INPUTS` and `draw()`. Run `.venv\Scripts\python.exe scripts/charts/make_all.py` after any data or script change.
+
 ## Not yet available
-`bsinsight`, `bskeyfinding`, `bsmethod`, `bsrisk`, `bsrecommend`, `bstable`, `\bssource`, `bscode`, `pythonbox`, BiDi commands. Using them now is an error.
+BiDi commands.

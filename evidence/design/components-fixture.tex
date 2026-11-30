@@ -1,0 +1,38 @@
+\documentclass[english]{beyondscroll}
+\begin{document}
+\bscontents
+\bslists{frontmatter/abbreviations.tex}
+\bsmainmatter
+\chapter{Component fixture}\label{ch:x}
+Synthetic fixture text; no claim. See Box~\ref{box:a}, Table~\ref{tab:a}, Figure~\ref{fig:a}, Listing~\ref{lst:a} and Listing~\ref{lst:b}; Equation~\ref{eq:a}.
+\section{Boxes}
+\begin{bsinsight}{Synthetic title}\label{box:a}
+Body of the insight box with \emph{emphasis} and a list:
+\begin{itemize}\item one \item two\end{itemize}
+\end{bsinsight}
+\begin{bskeyfinding}{Synthetic title}Body.\end{bskeyfinding}
+\begin{bsmethod}{Synthetic title}Body.\end{bsmethod}
+\begin{bsrisk}{Synthetic title}Body.\end{bsrisk}
+\begin{bslimitation}{Synthetic title}Body.\end{bslimitation}
+\begin{bsrecommend}{Synthetic title that is long enough to wrap onto a second line when it is set in the bold sans face of the class}Body.\end{bsrecommend}
+\section{Table, figure, equation}
+\begin{bstable}{Synthetic comparison}{tab:a}{l c r X}
+Item & Code & N & Description \\
+Alpha & A & 12 & A long synthetic description that wraps in the flexible column of the table, ragged right. \\
+Beta & B & 1\,234 & Short. \\
+\bssource{synthetic fixture, no data.}
+\end{bstable}
+\begin{figure}
+\begin{tikzpicture}\draw[bsNavy] (0,0) rectangle (8,2); \node at (4,1) {Synthetic figure};\end{tikzpicture}
+\caption{Synthetic figure}\label{fig:a}
+\bssource{synthetic fixture.}
+\end{figure}
+\begin{equation}\label{eq:a} S_j = \sum_{i=1}^{n} w_i\, s_{ij} \end{equation}
+\section{Code}
+\begin{bscode}{Synthetic function}{lst:a}
+def score(weights, ratings):
+    """Weighted sum (synthetic example)."""
+    return sum(w * r for w, r in zip(weights, ratings))  # 'quoted'
+\end{bscode}
+\bscodefile{Lines of a project script}{lst:b}{scripts/clean.ps1}{1}{6}
+\end{document}

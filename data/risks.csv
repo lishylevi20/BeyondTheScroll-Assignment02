@@ -1,0 +1,8 @@
+id,risk,likelihood,impact,mitigation
+R1,Local usage data exposed or repurposed beyond the agreed scope,2,5,"On-device processing; no raw data export by default; privacy impact assessment before pilot"
+R2,Personalisation drifts towards engagement maximisation,3,4,"Objective restricted to user-set goals; independent audit of the recommendation objective; layer dropped if constraint cannot be met"
+R3,Feature perceived as surveillance and abandoned,3,3,"Opt-in; no caregiver content view; co-design with adolescents"
+R4,Support content mishandles distress,2,5,"User-initiated signposting only; no inference of mental state; expert content review before release"
+R5,Benefits accrue mainly to already advantaged users,3,3,"Accessibility testing; low-bandwidth design; recruitment across school types"
+R6,Pilot cannot detect effects or misattributes them,4,3,"Pre-registered protocol; appropriate comparison condition; outcomes chosen before data collection"
+R7,Platform or OS integration not granted,3,4,"Start with a device-level prototype; document interface requirements for partners"

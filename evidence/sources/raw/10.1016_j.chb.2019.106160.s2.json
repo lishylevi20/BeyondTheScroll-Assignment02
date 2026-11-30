@@ -1,0 +1,34 @@
+{
+  "paperId": "ba3a05927fb2b9b1153c309db220383411b68aeb",
+  "title": "Does time spent using social media impact mental health?: An eight year longitudinal study",
+  "year": 2020,
+  "openAccessPdf": {
+    "url": "https://scholarsarchive.byu.edu/context/facpub/article/5103/viewcontent/Does_time_spent_using_social_media_impact_mental_health.pdf",
+    "status": "GREEN",
+    "license": null,
+    "disclaimer": "Notice: Paper or abstract available at https://api.unpaywall.org/v2/10.1016/j.chb.2019.106160?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1016/j.chb.2019.106160, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+  },
+  "authors": [
+    {
+      "authorId": "2356819",
+      "name": "S. Coyne"
+    },
+    {
+      "authorId": "2080180412",
+      "name": "Adam A. Rogers"
+    },
+    {
+      "authorId": "41095211",
+      "name": "J. Zurcher"
+    },
+    {
+      "authorId": "2051463",
+      "name": "Laura A. Stockdale"
+    },
+    {
+      "authorId": "1484689487",
+      "name": "McCall A. Booth"
+    }
+  ],
+  "abstract": "Abstract Many studies have found a link between time spent using social media and mental health issues, such as depression and anxiety. However, the existing research is plagued by cross-sectional research and lacks analytic techniques examining individual change over time. The current research involves an 8-year longitudinal study examining the association between time spent using social media and depression and anxiety at the intra-individual level. Participants included 500 adolescents who completed once-yearly questionnaires between the ages of 13 and 20. Results revealed that increased time spent on social media was not associated with increased mental health issues across development when examined at the individual level. Hopefully these results can move the field of research beyond its past focus on screen time."
+}

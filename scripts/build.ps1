@@ -19,7 +19,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
-$python = Join-Path $root '.venv/Scripts/python.exe'
+# BSC_PYTHON lets a clean clone (scripts/repro.ps1) use the already prepared virtual environment
+$python = if ($env:BSC_PYTHON) { $env:BSC_PYTHON } else { Join-Path $root '.venv/Scripts/python.exe' }
 if (-not (Test-Path $python)) { Write-Host 'FAIL: .venv missing (see docs/BUILD_INSTRUCTIONS.md)'; exit 4 }
 
 function Stop-Build([int]$Code, [string]$Message) { Write-Host "BUILD FAILED ($Code): $Message"; exit $Code }

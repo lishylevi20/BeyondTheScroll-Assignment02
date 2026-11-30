@@ -1,17 +1,57 @@
-% chapters/ch5.tex: Design alternatives and decision analysis (pp. 17-18, 400 words; owner: L05-research)
-% Skeleton only (P5-RES). Spec: docs/CONTENT_SPEC.md, Ch. 5.
+% chapters/ch5.tex: Design alternatives and decision analysis (pp. 18-19 under D-044, ~400 words; owner: L05-research)
+% Spec: docs/CONTENT_SPEC.md, Ch. 5. Scores are AUTHOR ASSESSMENTS (PRD 9, F4):
+% data/decision_matrix.csv, data/decision_matrix_rationale.csv, data/decision_matrix.provenance.md.
+% Every number in this chapter must match the script output; regenerate, never hand-edit.
 \chapter{Design alternatives and decision analysis}\label{ch:decision}
 
 \section{Alternatives considered}\label{sec:alternatives}
-\bsplaceholder{120}{A1--A6 (PRD \S9).}
+Six alternatives are compared: the five families of Chapter~\ref{ch:landscape} (A1 usage tools, A2 hard limits, A3 monitoring apps, A4 digital literacy, A5 regulation and design codes) and the proposed Digital Balance Framework (A6). The aim is to test whether a new design is justified at all, not to confirm a preferred answer.
 
 \section{Criteria, weights and scoring}\label{sec:criteria}
-\bsplaceholder{140}{Eight criteria with their weights and rationale; scores of 1--5 labelled ``author assessment, not empirical measurement''.}
-\bsplaceholder[box]{0}{bsmethod, label box:scoring: how the scores were assigned (author assessment; each score challenged by the detector).}
-\bsplaceholder[equation]{0}{eq:score: $S_j=\sum_i w_i s_{ij}$.}
-\bsplaceholder[listing]{0}{lst:score (bscode): a Python listing of at most 15 lines that computes $S_j$.}
+Eight criteria reflect the evidence and the ethical constraints of this project. \emph{Evidence alignment} (weight 0.20) measures whether a design acts on the mechanisms identified in Chapter~\ref{ch:impacts}; it does not measure whether the design works. \emph{Privacy and data minimisation} (0.20) and \emph{autonomy and non-punitive design} (0.15) carry high weights because the target group is minors. The remaining criteria are \emph{feasibility} (0.15), \emph{age-appropriateness} (0.10), \emph{equity and accessibility} (0.10), \emph{cost and scalability} (0.05) and \emph{evaluability} (0.05). Each alternative $j$ receives a score $s_{ij}$ from 1 to 5 on each criterion $i$, and the weighted score is
+\begin{equation}
+  S_j = \sum_{i=1}^{8} w_i\, s_{ij}, \qquad \sum_{i=1}^{8} w_i = 1 .
+  \label{eq:score}
+\end{equation}
+Listing~\ref{lst:score} shows the computation.
+
+\begin{bsmethod}{How the scores were assigned}\label{box:scoring}
+Scores are author assessments of design alternatives, not empirical measurements, and they never describe adolescents. Each score has a written rationale in \texttt{data/decision\_matrix\_rationale.csv}, and each score is submitted to the project's independent reviewer for challenge. Because the authors also propose A6, the criteria on which A6 does \emph{not} lead are reported explicitly.
+\end{bsmethod}
+
+\begin{bscode}{Weighted score and rank for each alternative (Equation~\ref{eq:score}).}{lst:score}
+import csv
+rows = list(csv.DictReader(open("data/decision_matrix.csv")))
+alts = ["A1", "A2", "A3", "A4", "A5", "A6"]
+w = [float(r["weight"]) for r in rows]
+S = {a: sum(wi * float(r[a]) for wi, r in zip(w, rows)) / sum(w)
+     for a in alts}
+for a in sorted(alts, key=lambda a: -S[a]):
+    print(a, round(S[a], 2))
+\end{bscode}
 
 \section{Results and sensitivity}\label{sec:results}
-\bsplaceholder{140}{Ranking; the criteria on which A6 does not lead; rank robustness (weights shifted by $\pm0.05$, plus equal weights).}
-\bsplaceholder[table]{0}{tab:matrix (bstable): weighted decision matrix with a weights row.}
-\bsplaceholder[figure]{0}{fig:sensitivity: sensitivity chart, author assessment.}
+Table~\ref{tab:matrix} gives the full matrix. Digital literacy (A4) ranks first with 3.80, ahead of the Digital Balance Framework (A6, 3.60), regulation (A5, 3.30), usage tools (A1, 3.25), hard limits (A2, 2.65) and monitoring apps (A3, 2.05). A6 leads only on evidence alignment and shares the lead on age-appropriateness. It trails A4 on privacy and autonomy, A1 on feasibility and cost, and several alternatives on evaluability, because it has not been tested.
+
+The ranking is robust. When each weight is shifted by $\pm0.05$ and the weights are renormalised (16 cases), A4 stays first and A6 second in every case (Figure~\ref{fig:sensitivity}). With equal weights, A4 scores 3.63, and A1 and A6 tie at 3.38. The analysis therefore does not support the framework as a replacement for digital literacy. It supports the framework as the strongest \emph{technology-based} option and as a complement that brings literacy-type support to the moment of use. Chapter~\ref{ch:dbf} is designed on that basis.
+
+\begin{bstable}{Weighted decision matrix (scores 1--5). Author assessment, not empirical measurement.}{tab:matrix}{lrrrrrrr}
+Criterion & Weight & A1 & A2 & A3 & A4 & A5 & A6 \\
+Evidence alignment & 0.20 & 2 & 2 & 2 & 3 & 3 & 4 \\
+Privacy, data minimisation & 0.20 & 3 & 3 & 1 & 5 & 4 & 4 \\
+Autonomy, non-punitive & 0.15 & 4 & 1 & 1 & 5 & 4 & 4 \\
+Feasibility & 0.15 & 5 & 4 & 4 & 3 & 2 & 3 \\
+Age-appropriateness & 0.10 & 2 & 3 & 2 & 4 & 4 & 4 \\
+Equity, accessibility & 0.10 & 3 & 2 & 2 & 3 & 4 & 3 \\
+Cost, scalability & 0.05 & 5 & 4 & 3 & 3 & 2 & 3 \\
+Evaluability & 0.05 & 3 & 4 & 3 & 3 & 2 & 2 \\
+Weighted score $S_j$ & 1.00 & 3.25 & 2.65 & 2.05 & 3.80 & 3.30 & 3.60 \\
+\bssource{\texttt{data/decision\_matrix.csv}; weights from the project requirements; scores by the authors with written rationales.}
+\end{bstable}
+
+\begin{figure}
+  \includegraphics{decision-sensitivity.pdf}
+  \caption{Rank of each alternative across 18 weight sets: the chosen weights, 16 sets with one weight shifted by $\pm0.05$ (renormalised), and equal weights. Author assessment, not empirical measurement.}
+  \label{fig:sensitivity}
+  \bssource{\texttt{data/decision\_matrix.csv}; computed with Listing~\ref{lst:score}.}
+\end{figure}

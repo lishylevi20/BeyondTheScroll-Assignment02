@@ -1,13 +1,50 @@
-% chapters/ch7.tex: Implementation roadmap (pp. 21-22, 200 words; owner: L05-research)
-% Skeleton only (P5-RES). Spec: docs/CONTENT_SPEC.md, Ch. 7.
+% chapters/ch7.tex: Implementation roadmap (pp. 22-23 under D-044, ~200 words; owner: L05-research)
+% Spec: docs/CONTENT_SPEC.md, Ch. 7. Plan data: data/wbs.csv, data/risks.csv (author assessment).
 \chapter{Implementation roadmap}\label{ch:roadmap}
 
 \section{Work breakdown, schedule and responsibilities}\label{sec:wbs}
-\bsplaceholder{120}{WBS and phases of a conceptual pilot; roles.}
-\bsplaceholder[figure]{0}{fig:gantt: Gantt chart with WBS codes (a plan, not data).}
-\bsplaceholder[table]{0}{tab:raci (bstable): compact RACI.}
-\bsplaceholder[box]{0}{bsrecommend, label box:roadmap-recommendation.}
+Figure~\ref{fig:gantt} sets out a 42-week roadmap for a pilot in three work packages. Governance comes first (WBS 1): an ethics review and a privacy impact assessment end in a go/no-go decision in week~7. Design follows (WBS 2): co-design with adolescents and caregivers, prototypes of the three layers, and usability and accessibility testing, ending with a frozen prototype in week~23. The final package is evaluation (WBS 3): a pre-registered protocol, a 12-week opt-in pilot, and independent analysis leading to a scale-up decision in week~42. Table~\ref{tab:raci} assigns responsibilities in a RACI matrix.
+
+\begin{figure}
+  \includegraphics{gantt.pdf}
+  \caption{Proposed 42-week roadmap with WBS codes and milestones. Planning assumptions, not a commitment.}
+  \label{fig:gantt}
+  \bssource{\texttt{data/wbs.csv} (author planning assumptions).}
+\end{figure}
+
+\begin{bstable}{RACI responsibility assignment (R responsible, A accountable, C consulted, I informed).}{tab:raci}{lccccc}
+Activity & Lead & Privacy & UX & Engineering & Evaluation \\
+Ethics and governance & A & R & C & I & C \\
+Privacy impact assessment & A & R & C & C & I \\
+Co-design with adolescents & A & C & R & C & I \\
+Layer prototypes & A & C & C & R & I \\
+Pilot and analysis & A & C & C & I & R \\
+Scale-up decision & R & C & I & I & C \\
+\bssource{Author planning assumptions.}
+\end{bstable}
+
+\begin{bsrecommend}{Gate before any data}\label{box:roadmap-recommendation}
+No adolescent data should be collected before the week-7 ethics and privacy decision. Evaluation outcomes should be pre-registered before the pilot starts, so that the framework can fail its test.
+\end{bsrecommend}
 
 \section{Risk assessment}\label{sec:risks}
-\bsplaceholder{80}{Implementation risks and mitigations.}
-\bsplaceholder[table]{0}{tab:risks (bstable): risk matrix.}
+Table~\ref{tab:risks} and Figure~\ref{fig:riskmatrix} rate seven implementation risks. The highest-impact risks are misuse of local data (R1) and mishandling of distress (R4). The most likely risk is that the pilot cannot detect or correctly attribute effects (R6). Each mitigation applies a constraint of the framework rather than adding monitoring.
+
+\begin{bstable}{Implementation risks, likelihood (L) and impact (I) on a 1--5 scale (author assessment).}{tab:risks}{lXccX}
+ID & Risk & L & I & Mitigation \\
+R1 & Local data exposed or repurposed & 2 & 5 & On-device processing; privacy impact assessment \\
+R2 & Drift towards engagement maximisation & 3 & 4 & User-set goals only; audit; drop the layer \\
+R3 & Perceived as surveillance & 3 & 3 & Opt-in; no caregiver content view; co-design \\
+R4 & Distress mishandled & 2 & 5 & User-started signposting; no inference; expert review \\
+R5 & Benefits skewed to advantaged users & 3 & 3 & Accessibility testing; diverse recruitment \\
+R6 & Effects undetectable or misattributed & 4 & 3 & Pre-registration; comparison condition \\
+R7 & Platform integration refused & 3 & 4 & Device-level prototype first \\
+\bssource{\texttt{data/risks.csv} (author assessment).}
+\end{bstable}
+
+\begin{figure}
+  \includegraphics{risk-matrix.pdf}
+  \caption{Likelihood--impact matrix of the seven implementation risks in Table~\ref{tab:risks} (author assessment).}
+  \label{fig:riskmatrix}
+  \bssource{\texttt{data/risks.csv}.}
+\end{figure}

@@ -1,0 +1,36 @@
+% bsc-cover.sty: the cover page. Artwork is generated, seeded vector TikZ (scripts/cover/make_cover.py);
+% all wording comes from the metadata macros (config/metadata.tex). No raster images, no logos.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{bsc-cover}[2026/11/30 v0.5.2 Beyond the Scroll cover]
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+
+\providecommand\bsCoverTitleA{BEYOND}
+\providecommand\bsCoverTitleB{THE SCROLL}
+\newcommand\bsc@coverline[4]{% #1 y in mm, #2 size, #3 colour, #4 text
+  \node[anchor=base west,inner sep=0pt,text=#3,font=\sffamily#2\selectfont] at (22,#1) {#4};}
+
+\newcommand\makecover{%
+  \clearpage\thispagestyle{empty}\pdfbookmark[0]{Cover}{bsc.cover}%
+  \null
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+      \fill[bsNavy] (0,0) rectangle (210,204);
+      \fill[bsIvory] (0,204) rectangle (210,297);
+      \InputIfFileExists{figures/cover-art.tex}{}{\ClassError{beyondscroll}{figures/cover-art.tex missing}
+        {Run scripts/charts/make_all.py.}}
+      \bsc@coverline{142}{\bfseries\fontsize{46}{52}}{white}{\bsCoverTitleA}
+      \bsc@coverline{161}{\bfseries\fontsize{46}{52}}{white}{\bsCoverTitleB}
+      \draw[bsCoral,line width=2pt] (22,169)--(62,169);
+      \bsc@coverline{181}{\fontsize{16}{20}}{white}{\bsReportSubtitle}
+      \bsc@coverline{191}{\fontsize{12}{16}}{bsBrightTeal}{\bsReportStrapline}
+      \bsc@coverline{221}{\bfseries\fontsize{13}{17}}{bsNavy}{Professional research report}
+      \bsc@coverline{233}{\fontsize{11}{15}}{bsCharcoal}{\bsInstitution}
+      \bsc@coverline{240}{\fontsize{11}{15}}{bsCharcoal}{\bsCourse\ · \bsAssignment}
+      \bsc@coverline{247}{\fontsize{11}{15}}{bsCharcoal}{\bsAcademicYear}
+      \bsc@coverline{260}{\fontsize{11}{15}}{bsCharcoal}{\bsContributors}
+      \bsc@coverline{278}{\fontsize{10}{13}}{bsCharcoal}{\the\year\quad © the authors}
+    \end{scope}
+  \end{tikzpicture}%
+  \clearpage}
+\endinput

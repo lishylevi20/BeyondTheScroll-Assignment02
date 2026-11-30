@@ -1,0 +1,18 @@
+% Digital Balance Framework: privacy-by-design data flow (PRD 9, F1-F3). Original diagram, no numbers.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\footnotesize,
+  flowstep/.style={draw=bsNavy,line width=0.6pt,fill=white,align=center,inner sep=1.2mm,text width=24mm,minimum height=15mm},
+  gate/.style={draw=bsNavy,line width=0.9pt,fill=bsIvory,align=center,inner sep=1.2mm,text width=24mm,minimum height=15mm},
+  stop/.style={draw=bsNavy,line width=0.6pt,dashed,align=center,inner sep=1.2mm,text width=34mm,minimum height=11mm},
+  flow/.style={-{Stealth[length=2mm]},draw=bsNavy,line width=0.7pt}]
+  \node[gate] (consent) at (13,0) {\textbf{1 Consent}\\opt in per layer};
+  \node[flowstep] (collect) at (44,0) {\textbf{2 Collect}\\app category, time of day, user notes};
+  \node[flowstep] (process) at (75,0) {\textbf{3 Process}\\summaries computed on the device};
+  \node[flowstep] (show) at (106,0) {\textbf{4 Show}\\summary and reason, to the user only};
+  \node[gate] (control) at (137,0) {\textbf{5 Control}\\change, pause, download own data, delete};
+  \foreach \a/\b in {consent/collect,collect/process,process/show,show/control}{\draw[flow] (\a)--(\b);}
+  \draw[flow] (control.south) -- ++(0,-6) -| node[pos=0.25,below] {a change of choice applies at once} (consent.south);
+  \node[stop] (n1) at (44,19) {Not collected: message or post content, contacts, location};
+  \node[stop] (n2) at (84,19) {Not inferred: mood, diagnosis or risk level};
+  \node[stop] (n3) at (124,19) {Not sent: raw data to a server, a parent or an advertiser};
+  \draw[dashed,draw=bsNavy] (n1)--(collect) (n2)--(process.north) (n3)--(show);
+\end{tikzpicture}

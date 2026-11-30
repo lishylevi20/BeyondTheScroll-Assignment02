@@ -1,7 +1,7 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "source": "PRD.md v1.2 section 10",
-  "status": "PLANNED (rule BIB-FIT: provisional fit at G4, final at G6)",
+  "status": "PROVISIONAL BIB-FIT branch x<=1.0 (D-044): bibliography 1 page, reserve section 3.7 active; final at G6",
   "total": 25,
   "parts": [
     {
@@ -43,46 +43,44 @@
     {
       "id": "ch3",
       "title": "Multidimensional impacts",
-      "pages": 4,
+      "pages": 5,
       "first": 11
     },
     {
       "id": "ch4",
       "title": "Existing solutions and landscape",
       "pages": 2,
-      "first": 15
+      "first": 16
     },
     {
       "id": "ch5",
       "title": "Design alternatives and decision analysis",
       "pages": 2,
-      "first": 17
+      "first": 18
     },
     {
       "id": "ch6",
       "title": "Digital Balance Framework",
       "pages": 2,
-      "first": 19
+      "first": 20
     },
     {
       "id": "ch7",
       "title": "Implementation roadmap",
       "pages": 2,
-      "first": 21
+      "first": 22
     },
     {
       "id": "ch8",
       "title": "Conclusions",
       "pages": 1,
-      "first": 23
+      "first": 24
     },
     {
       "id": "bib",
       "title": "Bibliography",
-      "pages": 2,
-      "first": 24
+      "pages": 1,
+      "first": 25
     }
   ]
 }
-
-

@@ -2,6 +2,28 @@
 
 All of `beyondscroll.cls` and the `bsc-*.sty` modules carry one version and date.
 
+## [0.5.2] - 2026-11-30
+Found by qa-typeset on the first full integration. Not yet independently verified.
+- A heading could land in the bottom quarter (p.15): the `titlesec` test ignores the space above the heading, so the threshold is now 0.28 of the text height.
+- A heading after a float had less space above than below (p.11): the space around in-text floats is now 14 pt.
+- Bibliography setting in `main.tex` is 8.6 pt, because 8.5 TeX pt measures 8.4 pt in the PDF, below the floor.
+
+## [0.5.1] - 2026-11-30
+- `\bsbibsize{size}{leading}{separation}`: the BIB-FIT setting, with the PRD bounds enforced as class errors.
+
+## [0.5.0] - 2026-11-30
+Stage 5: cover. Not yet independently verified (qa-img).
+- `bsc-cover`: `\makecover` with original, seeded vector artwork (`scripts/cover/make_cover.py` writes `figures/cover-art.tex`); all wording from the metadata macros; no raster, no logo. Replaces the provisional cover.
+- Chart pipeline: `scripts/charts/bsc_style.py` (palette read from `bsc-colors.sty`), `make_all.py`, `figures/manifest.json`; `build.ps1` fails on a stale figure or cover.
+
+## [0.4.0] - 2026-11-30
+Stage 4: components. Not yet independently verified (qa-table, qa-code).
+- `bsc-boxes`: `bsinsight`, `bskeyfinding`, `bsmethod`, `bsrisk`, `bslimitation`, `bsrecommend`; word label plus drawn icon; numbered per chapter; unbreakable; taller than one third of the page is an error.
+- `bsc-floats`: `bstable` (caption above, styled header row, source note below), caption style, `\bssource`, figure path, float parameters, compact lists, TikZ libraries.
+- `bsc-code`: `bscode`/`pythonbox` and `\bscodefile` (quotes a project file; more than 30 lines is an error).
+- `bsc-fonts`: bold mono is an emboldened copy of the single mono face.
+- Added package `ninecolors` (needed by `tabularray`) through the explicit Provision route.
+
 ## [0.1.2] - 2026-11-30
 Fixes for incidents CLS-001 and CLS-002 (both from `\bsplaceholder`). Awaiting independent verification.
 - CLS-001: the coral rule had zero height. The block is now boxed first and the rule takes its height and depth.

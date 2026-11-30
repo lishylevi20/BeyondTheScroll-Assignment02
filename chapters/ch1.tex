@@ -1,13 +1,30 @@
-% chapters/ch1.tex: Introduction (pp. 5-6, 650 words; owner: L05-research)
-% Skeleton only (P5-RES). Spec: docs/CONTENT_SPEC.md, Ch. 1.
+% chapters/ch1.tex: Introduction (pp. 5-6, ~650 words; owner: L05-research)
+% Spec: docs/CONTENT_SPEC.md, Ch. 1. Sources: docs/SOURCE_VERIFICATION.md.
 \chapter{Introduction}\label{ch:intro}
 
 \section{Context and problem}\label{sec:context}
-\bsplaceholder{250}{Research context and problem definition (PRD \S2). Associations are small on average and differ by age and sex; claims beyond the verified sources are marked for verification.}
+Social media are now part of ordinary adolescent life. A 2023 advisory from the United States Surgeon General reports that up to 95\% of 13--17-year-olds use a social media platform and that more than a third describe their use as ``almost constant'' \cite{surgeongeneral2023}. The same advisory notes that robust independent analyses of the safety of these platforms for young people have not yet been conducted \cite{surgeongeneral2023}. Public concern has therefore grown faster than the evidence needed to resolve it.
+
+The research picture is more mixed than public debate often suggests. Large analyses report negative associations between technology use and well-being that are small on average: a specification-curve analysis of three large datasets ($N = 355{,}358$) found that technology use explained at most 0.4\% of the variation in adolescent well-being \cite{orben2019association}. Reviews of the field disagree less about the data than about their interpretation; most describe the associations as weak or inconsistent, while a minority describe them as substantial and harmful \cite{valkenburg2022umbrella}. Associations also appear to differ by age and sex \cite{orben2022windows}, by type of use \cite{saiphoo2019meta} and from one adolescent to another \cite{beyens2020effect}, so average estimates may conceal meaningful variation.
+
+Two needs follow. Decision-makers need a synthesis that is explicit about the strength of the evidence, and designers need principles that can support adolescents without surveillance or punishment. This report addresses both.
 
 \section{Population, scope and terminology}\label{sec:population}
-\bsplaceholder{200}{Population of ages 13--18 and the overlap rule (DOC-P8); scope and exclusions (PRD \S6).}
-\bsplaceholder[box]{0}{bsmethod, label box:impact: ``What `impact' means in this report'' (rule L7).}
+The report focuses on adolescents aged 13--18, the secondary-school years in which social media use is close to universal \cite{surgeongeneral2023}. Many sources sample wider or narrower age ranges; the flagship study, for example, models ages 10--21 \cite{orben2022windows}. A finding is therefore treated as adolescent evidence only when its sample overlaps 13--18 and it reports a result for that band; other findings are labelled as context and their age range is stated. The report pools no data of its own, and published pooled estimates are reported with their original scope.
+
+This is a preparatory research and design report rather than an empirical study. It synthesises published evidence, proposes a conceptual framework and outlines how that framework could be tested. It collects no data, offers no clinical advice and makes no claim that the framework is effective.
+
+\begin{bsmethod}{What ``impact'' means in this report}\label{box:impact}
+The title uses \emph{impact} in its everyday sense. In the text, causal wording (\emph{effect}, \emph{leads to}) is reserved for randomised and natural experiments. Cross-sectional findings are reported as associations and longitudinal findings as predictions over time, because neither design can establish cause and effect on its own. Table~\ref{tab:evidence} records the design behind each key finding.
+\end{bsmethod}
 
 \section{Research questions, objectives and structure}\label{sec:rq}
-\bsplaceholder{200}{RQ1--RQ3 and O1--O4 as a list (PRD \S4--5); a road map of Ch.~2--8.}
+The report answers three research questions:
+\begin{itemize}
+  \item \textbf{RQ1.} What does the best available evidence show about how social media use relates to the well-being of adolescents aged 13--18 across six dimensions (mental health, sleep, body image and social comparison, cyberbullying, connection and identity, academic functioning and attention), and how large and consistent are those associations?
+  \item \textbf{RQ2.} Which features of use and of adolescents appear to shift the balance between risk and benefit?
+  \item \textbf{RQ3.} How can a privacy-preserving, non-punitive conceptual framework translate this evidence into design principles, and how does it compare with alternative approaches?
+\end{itemize}
+Four objectives follow from these questions: a design-tagged evidence table (O1, answering RQ1), a synthesis of moderators (O2, RQ2), the Digital Balance Framework with a weighted comparison against five alternatives (O3, RQ3) and an explicit statement of limitations (O4).
+
+Chapter~\ref{ch:review} reviews the literature and analyses the flagship study in depth. Chapter~\ref{ch:impacts} examines the six dimensions. Chapter~\ref{ch:landscape} surveys existing solutions, and Chapter~\ref{ch:decision} compares design alternatives. Chapter~\ref{ch:dbf} presents the framework, Chapter~\ref{ch:roadmap} outlines an implementation roadmap, and Chapter~\ref{ch:conclusions} answers the research questions.

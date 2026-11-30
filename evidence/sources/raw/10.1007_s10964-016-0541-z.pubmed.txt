@@ -1,0 +1,30 @@
+1. J Youth Adolesc. 2016 Sep;45(9):1727-43. doi: 10.1007/s10964-016-0541-z. Epub 
+2016 Jul 22.
+
+Peer Cybervictimization Among Adolescents and the Associated Internalizing and 
+Externalizing Problems: A Meta-Analysis.
+
+Fisher BW(1), Gardella JH(2), Teurbe-Tolon AR(3).
+
+Author information:
+(1)Department of Criminal Justice, University of Louisville, 2301 South Third 
+Street, Louisville, KY, 40292, USA. [e-mail removed].
+(2)Department of Human and Organizational Development, Vanderbilt University, 
+230 Appleton Place, Peabody #90, Nashville, TN, 37203, USA.
+(3)United Way of Metropolitan Nashville, 250 Venture Circle, Nashville, TN, 
+37228, USA.
+
+Numerous adolescents in the United States experience peer cybervictimization, 
+which is associated with a series of internalizing (e.g., depression, anxiety, 
+anger) and externalizing (e.g., aggression, substance use, risky sexual 
+behavior) problems. The current study provides a systematic review and 
+meta-analysis of existing research on these relationships. Included in the 
+meta-analyses are 239 effect sizes from 55 reports, representing responses from 
+257,678 adolescents. The results of a series of random effects meta-analyses 
+using robust variance estimation indicated positive and significant 
+relationships between peer cybervictimization and a series of internalizing and 
+externalizing problems, with point estimates of this relationship ranging from 
+Pearson's r = .14 to .34. Implications for research and practice are discussed.
+
+DOI: 10.1007/s10964-016-0541-z
+PMID: 27447707 [Indexed for MEDLINE]

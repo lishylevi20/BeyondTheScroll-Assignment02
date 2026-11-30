@@ -1,0 +1,105 @@
+1. Can J Psychiatry. 2024 May;69(5):358-368. doi: 10.1177/07067437231223334. Epub
+ 2024 Jan 4.
+
+Changes in Media Reporting Quality and Suicides Following National Media 
+Engagement on Responsible Reporting of Suicide in Canada: Changements de la 
+Qualité des reportages dans les médias sur les suicides suite à l'engagement des 
+médias nationaux à la déclaration responsable du suicide au Canada.
+
+Sinyor M(1)(2), Ekstein D(1), Prabaharan N(3), Fiksenbaum L(4), Vandermeer C(5), 
+Schaffer A(1)(2), Pirkis J(6), Heisel MJ(7), Goldstein BI(2)(8), Redelmeier 
+DA(9)(10)(11), Taylor P(12), Niederkrotenthaler T(13)(14).
+
+Author information:
+(1)Department of Psychiatry, Sunnybrook Health Sciences Centre, Toronto, Canada.
+(2)Department of Psychiatry, University of Toronto, Toronto, Canada.
+(3)Factor-Inwentash Faculty of Social Work, University of Toronto, Toronto, 
+Canada.
+(4)Department of Psychology, York University, Toronto, Canada.
+(5)Viterbi School of Engineering, University of Southern California, Los 
+Angeles, USA.
+(6)Centre for Mental Health, Melbourne School of Population and Global Health, 
+University of Melbourne, Melbourne, VIC, Australia.
+(7)Department of Psychiatry, The University of Western Ontario, London, Canada.
+(8)Centre for Youth Bipolar Disorder, Center for Addiction and Mental Health, 
+Toronto, Canada.
+(9)Institute for Clinical Evaluative Sciences, Toronto, Canada.
+(10)Department of Medicine, University of Toronto, Toronto, Canada.
+(11)Division of General Internal Medicine, Sunnybrook Health Sciences Centre, 
+Toronto, Canada.
+(12)Sunnybrook Health Sciences Centre, Toronto, Canada.
+(13)Unit Suicide Research and Mental Health Promotion, Department of Social and 
+Preventive Medicine, Centre for Public Health, Medical University of Vienna, 
+Vienna, Austria.
+(14)Wiener Werkstaette for Suicide Research, Vienna, Austria.
+
+OBJECTIVE: Responsible media reporting is an accepted strategy for preventing 
+suicide. In 2015, suicide prevention experts launched a media engagement 
+initiative aimed at improving suicide-related reporting in Canada; its impact on 
+media reporting quality and suicide deaths is unknown.
+METHOD: This pre-post observational study examined changes in reporting 
+characteristics in a random sample of suicide-related articles from major 
+publications in the Greater Toronto Area (GTA) media market. Articles (n = 900) 
+included 450 from the 6-year periods prior to and after the initiative began. We 
+also examined changes in suicide counts in the GTA between these epochs. We used 
+chi-square tests to analyse changes in reporting characteristics and time-series 
+analyses to identify changes in suicide counts. Secondary outcomes focused on 
+guidelines developed by media professionals in Canada and how they may have 
+influenced media reporting quality as well as on the overarching narrative of 
+media articles during the most recent years of available data.
+RESULTS: Across-the-board improvement was observed in suicide-related reporting 
+with substantial reductions in many elements of putatively harmful content and 
+substantial increases in all aspects of putatively protective content. However, 
+overarching article narratives remained potentially harmful with 55.2% of 
+articles telling the story of someone's death and 20.8% presenting an other 
+negative message. Only 3.6% of articles told a story of survival. After 
+controlling for potential confounders, a nonsignificant numeric decrease in 
+suicide counts was identified after initiative implementation (ω = -5.41, 
+SE  =  3.43, t  =  1.58, p  =  0.12).
+CONCLUSIONS: We found evidence that a strategy to engage media in Canada changed 
+the content of reporting, but there was only a nonsignificant trend towards 
+fewer suicides. A more fundamental change in media narratives to focus on 
+survival rather than death appears warranted.
+
+OBJECTIF: Le reportage médiatique responsable est une stratégie convenue pour 
+prévenir le suicide. En 2015, les experts de la prévention du suicide ont lancé 
+une initiative d’engagement des médias visant à améliorer les reportages liés au 
+suicide au Canada; dont l’effet sur la qualité des reportages médiatiques et sur 
+les décès par suicide n’est pas connu.
+MÉTHODE: La présente étude observationnelle pré-post a examiné les changements 
+des caractéristiques des reportages dans un échantillon aléatoire d’articles 
+liés au suicide des principales publications du marché des médias de la Région 
+du Grand Toronto (RGT). Parmi les articles (n  =  900), il y en avait 450 
+pendant la période étalée 6 ans avant et après le début de l’initiative. Nous 
+avons aussi examiné les changements des nombres de suicides dans la RGT entre 
+ces époques. Nous avons utilisé des tests du chi carré pour analyser les 
+changements de caractéristiques des reportages, et des analyses de séries 
+chronologiques ont servi à identifier les changements des nombres de suicides. 
+Les résultats secondaires portaient sur les lignes directrices élaborées par les 
+professionnels des médias du Canada et sur la manière dont elles ont pu 
+influencer la qualité des reportages médiatiques ainsi que sur la narration 
+globale des articles médiatiques durant les années les plus récentes où les 
+données étaient disponibles.
+RÉSULTATS: Une amélioration générale a été observée dans les reportages sur le 
+suicide ainsi que des réductions substantielles dans bien des éléments du 
+contenu potentiellement nocif et des augmentations substantielles dans tous les 
+aspects du contenu possiblement protecteur. Toutefois, en globalité, les récits 
+des articles demeuraient possiblement nocifs avec 55,2% des articles racontant 
+l’histoire du décès de quelqu’un et 20,8% présentant un autre message négatif. 
+Seulement 3,6% des articles relataient une histoire de survie. Après un contrôle 
+pour des confondants potentiels, une diminution numérique non significative des 
+nombres de suicides a été identifiée après la mise en œuvre de l’initiative 
+(ω  =  −5,41, SE  =  3,43, t  =  1,58, p  =  0,12).
+CONCLUSIONS: Nous avons constaté la preuve qu’une stratégie d’engager les médias 
+au Canada changeait le contenu des reportages, mais qu’il n’y avait qu’une 
+tendance non significative à la réduction du nombre de suicides. Un changement 
+des récits médiatiques qui seraient axés sur la survie plutôt que sur le décès 
+semble justifié.
+
+DOI: 10.1177/07067437231223334
+PMCID: PMC11032096
+PMID: 38174363 [Indexed for MEDLINE]
+
+Conflict of interest statement: Declaration of Conflicting InterestsThe authors 
+declared no potential conflicts of interest with respect to the research, 
+authorship, and/or publication of this article.

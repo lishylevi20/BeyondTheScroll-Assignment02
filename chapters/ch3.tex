@@ -1,30 +1,60 @@
-% chapters/ch3.tex: Multidimensional impacts (pp. 11-14, 1,050 words; owner: L05-research)
-% Skeleton only (P5-RES). Spec: docs/CONTENT_SPEC.md, Ch. 3.
-% Each block 3.1-3.6 needs >= 1 risk-direction and >= 1 benefit-direction finding,
-% or an explicit statement that none exists (RR-4), and must apply both lenses.
-% The reserve section 3.7 lives in chapters/ch3-reserve.tex (BIB-FIT).
+% chapters/ch3.tex: Multidimensional impacts (pp. 11-15 under D-044, ~1,050 words + reserve 3.7; owner: L05-research)
+% Spec: docs/CONTENT_SPEC.md, Ch. 3. Every block 3.1-3.6 states a risk-direction and a
+% benefit-direction finding, or says that none exists in the verified evidence (RR-4).
+% Section 3.7 is in chapters/ch3-reserve.tex (activated by D-044).
 \chapter{Multidimensional impacts}\label{ch:impacts}
 
-\bsplaceholder{60}{Lead-in: how to read the evidence table and the interval plot; the lenses (active vs passive use; individual and contextual differences).}
-\bsplaceholder[table]{0}{tab:evidence (bstable): THE O1 evidence table: design, N, age, country, measure, effect, tagged by design.}
-\bsplaceholder[figure]{0}{fig:intervals: per-study interval plot on a common published metric, or one panel per metric (PRD \S17).}
+This chapter examines six dimensions of adolescent well-being. Table~\ref{tab:evidence} summarises the key studies with their designs, so that each finding can be read at the right strength. Figure~\ref{fig:intervals} shows the published estimates and their uncertainty, one metric per panel and without pooling. Two lenses are applied throughout: \emph{type of use} (what adolescents do and see) and \emph{individual differences} (who is using).
+
+\begin{bstable}{Key evidence by design (O1). Estimates are reported as published; only experiments support causal wording.}{tab:evidence}{llrllX}
+Study & Design & N & Age & Country & Key estimate \\
+Orben et al.\ \cite{orben2022windows} & Longitudinal & 17,409 & 10--21 & UK & Use predicts lower life satisfaction only at ages 11--13 (F), 14--15 (M), 19 \\
+Kelly et al.\ \cite{kelly2018social} & Cohort, one age & 10,904 & 14 & UK & ${\geq}5$\,h/day: depressive scores +50\% (girls), +35\% (boys) \\
+Orben \& Przybylski \cite{orben2019association} & Spec.\ curve & 355,358 & Adolescent & 3 datasets & At most 0.4\% of variance in well-being \\
+Riehm et al.\ \cite{riehm2019associations} & Longitudinal & 6,595 & 12--15 & US & ${>}3$\,h/day: internalising RRR 1.60--1.78 \\
+Coyne et al.\ \cite{coyne2020time} & Longitudinal & 500 & 13--20 & -- & No within-person link with depression or anxiety \\
+Ivie et al.\ \cite{ivie2020meta} & Meta-analysis & 12 studies & 11--18 & Mixed & $r = .11$ with depressive symptoms; $I^2 = 95\%$ \\
+Saiphoo \& Vahedi \cite{saiphoo2019meta} & Meta-analysis & 36,552 & -- & Mixed & $r = .169$ with body image disturbance \\
+Yoon et al.\ \cite{yoon2019facebook} & Meta-analysis & 15,881 & -- & Mixed & Upward comparison: medium; time: small \\
+Fisher et al.\ \cite{fisher2016peer} & Meta-analysis & 257,678 & Adolescent & US & Cybervictimisation: $r = .14$ to $.34$ \\
+Kleemans et al.\ \cite{kleemans2018picture} & Experiment & 144 & 14--18 & -- & Manipulated photos lowered body image \\
+Beyens et al.\ \cite{beyens2020effect} & Experience sampling & 2,155 obs. & Adolescent & -- & After passive use: 46\% better, 44\% same, 10\% worse \\
+Alonzo et al.\ \cite{alonzo2021interplay} & Systematic review & 42 studies & 16--25 & Mixed & Heavy use linked to poor sleep and distress \\
+\bssource{Abstracts of the cited studies; full text for Orben et al.\ 2022. A dash means not stated in the abstract.}
+\end{bstable}
+
+\begin{figure}
+  \includegraphics{study-intervals.pdf}
+  \caption{Published estimates with 95\% confidence intervals, one metric per panel. Panel~A: meta-analytic correlations (no interval is reported for Ivie et al.). Panel~B: adjusted relative risk ratios for internalising problems versus no use. No estimates are pooled or converted.}
+  \label{fig:intervals}
+  \bssource{\cite{saiphoo2019meta,ivie2020meta,riehm2019associations}; values in \texttt{data/study\_estimates.csv}.}
+\end{figure}
 
 \section{Mental health and well-being}\label{sec:mental}
-\bsplaceholder{165}{Anxiety, depressive symptoms and well-being \cite{orben2019association,kelly2018social}.}
+\emph{Risk direction.} Meta-analytic correlations with depressive symptoms are small ($r = .11$) \cite{ivie2020meta}. In a US cohort, adolescents using social media for more than three hours a day had higher adjusted risk of later internalising problems: relative risk ratios (RRR) were 1.60 for 3--6 hours and 1.78 for more than six hours, compared with no use (Figure~\ref{fig:intervals}) \cite{riehm2019associations}. The association with depressive symptoms was larger for girls than for boys in UK data \cite{kelly2018social}. Within-person analyses temper these findings. An eight-year study found no association between an individual's increases in time and their depression or anxiety \cite{coyne2020time}; another found links only in short, sex-specific windows (Figure~\ref{fig:windows}) \cite{orben2022windows}. \emph{Benefit direction.} In experience-sampling data, nearly half of adolescents felt better after passive use \cite{beyens2020effect}.
+
+\begin{figure}
+  \includegraphics{fp1-windows.pdf}
+  \caption{Within-person association between higher-than-usual social media use and life satisfaction one year later, by age and sex (unstandardised $b$, 95\% CI). Ages whose interval lies wholly below zero are the windows of heightened sensitivity: females 11--13 (e.g.\ age~12: $b = -0.14$), males 14--15 (age~15: $b = -0.18$), and both sexes at 19 ($b = -0.16$).}
+  \label{fig:windows}
+  \bssource{\cite{orben2022windows}, Table~1; values in \texttt{data/fp1\_crosslagged.csv}.}
+\end{figure}
 
 \section{Sleep}\label{sec:sleep}
-\bsplaceholder{165}{Sleep as an associated pathway.}
+\emph{Risk direction.} A systematic review of 42 studies of young people aged 16--25 found that heavy social media use was associated with poorer sleep quality and poorer mental health, and some studies found that sleep mediated the link \cite{alonzo2021interplay}. Only six of these studies were prospective, and the review calls for work that clarifies direction. In UK 14-year-olds, poor sleep was one of several pathways linking heavier use to depressive symptoms \cite{kelly2018social}. The review's age range only partly overlaps 13--18, so its findings are treated as supporting context. \emph{Benefit direction.} No verified source in this report identifies a benefit of social media use for sleep. Through the type-of-use lens, the evidence points to night-time timing and heavy use rather than use as such.
 
 \section{Body image and social comparison}\label{sec:bodyimage}
-\bsplaceholder{165}{Body image and social comparison.}
+\emph{Risk direction.} A meta-analysis of 63 samples found a small positive correlation between social media use and body image disturbance ($r = .169$, 95\% CI .131--.206). The association varied with type of use, age and country \cite{saiphoo2019meta}. Photo-based activities appear particularly problematic, with appearance comparison acting as a mediator \cite{holland2016systematic}. Experimental evidence supports a causal link for one specific mechanism. Adolescent girls aged 14--18 who were randomly shown manipulated Instagram selfies reported lower body image than those shown the originals. The effect was strongest among girls prone to social comparison, and most participants did not notice the reshaping \cite{kleemans2018picture}. Upward comparison is also more strongly related to depression than time spent \cite{yoon2019facebook}. \emph{Benefit direction.} No benefit-direction finding for body image appears in the verified evidence.
 
 \section{Cyberbullying and online harassment}\label{sec:cyberbullying}
-\bsplaceholder{165}{Cyberbullying and online harassment.}
-\bsplaceholder[box]{0}{bsrisk, label box:evidence-limits: limits of the evidence (associational designs, self-reported use).}
+\emph{Risk direction.} Cyberbullying is a risk that arises on platforms rather than from use itself. A meta-analysis of 55 reports covering 257,678 adolescents found that peer cybervictimisation was associated with internalising and externalising problems, with correlations from $r = .14$ to $.34$ \cite{fisher2016peer}. An earlier meta-analysis identified stress among the strongest correlates of victimisation, while noting that the direction of these associations is uncertain \cite{kowalski2014bullying}. Online harassment was also a pathway between heavy use and depressive symptoms in UK data \cite{kelly2018social}. \emph{Benefit direction.} By definition there is none; the design question is how quickly harm is reduced and support reached.
+
+\begin{bsrisk}{Limits of this evidence}\label{box:evidence-limits}
+Most studies rely on self-reported time, which is a coarse proxy for exposure. Cross-sectional designs dominate, samples are mostly from the UK and US, and outcomes are measured in different ways. Pooled correlations hide very large heterogeneity. None of the estimates in Table~\ref{tab:evidence} should be read as an individual's risk.
+\end{bsrisk}
 
 \section{Connection, belonging and identity}\label{sec:connection}
-\bsplaceholder{165}{Benefit-direction evidence: connection, belonging, identity, support.}
+\emph{Benefit direction.} Adolescents use social media to share information, interact with peers and develop a coherent identity \cite{uhls2017benefits}. Within-person data show that many adolescents feel better after use \cite{beyens2020effect}. Among older adolescents in the UK, cross-sectional data show an inverted-U pattern: those reporting very low or very high use reported lower life satisfaction than moderate users \cite{orben2022windows}. \emph{Risk direction.} The assumption that ``active'' social use is reliably beneficial is not supported by most studies \cite{valkenburg2022active}. The benefits therefore appear to depend on content, relationships and the individual rather than on any single mode of use.
 
 \section{Academic functioning and attention}\label{sec:academic}
-\bsplaceholder{165}{Academic functioning and attention.}
-\bsplaceholder[figure]{0}{fig:ch3-extra: optional, verified data only; if no such data exists it is dropped, never labelled illustrative.}
+\emph{Risk direction.} The verified evidence is thin for this age group. The strongest causal design available, a natural experiment exploiting the staggered introduction of Facebook across US colleges, found that the roll-out worsened student mental health and increased reported academic impairment due to poor mental health. The authors attribute this partly to unfavourable social comparison \cite{braghieri2022social}. The sample is college students, outside 13--18, so the finding is context only. No verified source in this report measures attention directly in adolescents. \emph{Benefit direction.} Use for information sharing and peer interaction is documented \cite{uhls2017benefits}, but no verified study links it to academic outcomes. This dimension is therefore treated as a documented evidence gap rather than a finding.

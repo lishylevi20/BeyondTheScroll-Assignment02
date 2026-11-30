@@ -1,14 +1,35 @@
-% chapters/ch4.tex: Existing solutions and landscape (pp. 15-16, 700 words; owner: L05-research)
-% Skeleton only (P5-RES). Spec: docs/CONTENT_SPEC.md, Ch. 4.
+% chapters/ch4.tex: Existing solutions and landscape (pp. 16-17 under D-044, ~700 words; owner: L05-research)
+% Spec: docs/CONTENT_SPEC.md, Ch. 4. No specific product or law is named (DOC-P11): the
+% approaches are classified by mechanism, which is this report's own analysis.
 \chapter{Existing solutions and landscape}\label{ch:landscape}
 
 \section{Platform and device tools}\label{sec:platform-tools}
-\bsplaceholder{250}{Built-in screen-time and well-being tools (market and technology review, handbook Part A).}
-\bsplaceholder[table]{0}{tab:landscape (bstable): comparison of the approaches.}
+Responses to concerns about adolescent social media use fall into five families. This chapter classifies them by mechanism rather than by product, because product features change quickly and no product-level evaluation was verified for this report. Table~\ref{tab:landscape} sets each family against the evidence reviewed in Chapters~\ref{ch:review} and~\ref{ch:impacts}.
+
+The first family consists of usage tools built into devices and platforms: dashboards of time spent, reminders and self-set limits. Their strength is reach and low cost, and they leave control with the user. Their weakness is the variable they measure. Time spent explains little of the variation in adolescent well-being \cite{orben2019association}, and within-person increases in time were not associated with later mental-health problems in an eight-year study \cite{coyne2020time}. A minutes counter therefore says little about the comparison processes, content and individual susceptibility that appear to matter more \cite{yoon2019facebook,beyens2020effect}. Hard limits and lock-outs, the second family, share this focus on time and add external enforcement, which reduces autonomy without targeting the mechanisms the evidence identifies.
+
+\begin{bstable}{Families of existing approaches, classified by this report against the evidence base.}{tab:landscape}{lllX}
+Approach & Main lever & Data needed & Fit with the evidence \\
+A1 Usage tools & Self-monitoring of time & Usage logs & Targets minutes, which explain little variance \\
+A2 Hard limits & Enforced time caps & Usage logs & Same focus on time; restricts autonomy \\
+A3 Monitoring apps & Caregiver oversight & Activity or content & Privacy cost; no mechanism-specific target \\
+A4 Digital literacy & Skills and critical judgement & None & Can address comparison and edited images \\
+A5 Regulation, design codes & Platform obligations & Set by rules & Acts on design; slow and diffuse \\
+\bssource{Author classification. The ``fit'' column applies the findings in Chapter~\ref{ch:impacts}; it is not an outcome evaluation.}
+\end{bstable}
 
 \section{Parental, educational and regulatory approaches}\label{sec:other-approaches}
-\bsplaceholder{200}{Parental controls, digital-literacy programmes, regulation and design codes; legal statements only if verified (DOC-P11).}
+Parental monitoring applications, the third family, give caregivers visibility of an adolescent's activity or content. They are widely discussed but carry the highest privacy cost, and they treat all adolescents alike. That sits uneasily with evidence that responses to the same activity range from benefit to harm across individuals \cite{beyens2020effect} and that sensitivity varies by age and sex \cite{orben2022windows}.
+
+Digital literacy and education, the fourth family, aim to strengthen adolescents' own judgement. They collect no data and fit the evidence on mechanisms well: an experiment found that manipulated photos lowered adolescent girls' body image while the manipulation largely went unnoticed \cite{kleemans2018picture}, which suggests that recognising edited imagery is a teachable skill. No verified evaluation of literacy programmes is included in this report, so their effectiveness remains an open question here.
+
+The fifth family places obligations on platforms through regulation and age-appropriate design codes. Acting on design rather than on the adolescent is consistent with evidence that features and content matter. However, legislative and enforcement cycles are slow, and effects are difficult to attribute. The Surgeon General's advisory notes that robust independent safety analyses of platforms have not yet been conducted \cite{surgeongeneral2023}, which suggests that evidence to guide such rules is still limited.
 
 \section{Algorithmic recommendation systems and remaining gaps}\label{sec:algorithms}
-\bsplaceholder{250}{Recommendation systems as a design factor; the gaps that motivate Ch.~5.}
-\bsplaceholder[box]{0}{bsinsight, label box:landscape-gap.}
+Recommendation algorithms decide much of what adolescents see, and they are therefore the design feature most closely tied to the content and comparison mechanisms identified in Chapter~\ref{ch:impacts}. A feed that amplifies idealised or edited appearance content would, on the experimental evidence, be expected to increase exposure to a mechanism that can lower body image \cite{kleemans2018picture}. A natural experiment also attributes part of a negative mental-health effect in college students to unfavourable social comparison \cite{braghieri2022social}. The evidence base of this report contains no study that measures the outcomes of algorithmic curation for adolescents directly. This is itself an important finding: the most influential design layer is among the least studied.
+
+Taken together, the landscape shows a mismatch. The most widely deployed tools act on time, which is the weakest signal in the evidence. The approaches that act on mechanisms are either slow to implement (regulation) or depend on adolescents applying skills at the moment of use (literacy). No family combines mechanism-level support with privacy protection and individual adaptation at the point of use.
+
+\begin{bsinsight}{The gap that the framework addresses}\label{box:landscape-gap}
+Existing approaches mostly measure minutes, monitor adolescents or act only through slow regulation. A design that supports adolescents' own judgement at the moment of use, adapts to age and individual response, and keeps data on the device is missing. Chapter~\ref{ch:decision} tests whether such a design is worth proposing.
+\end{bsinsight}

@@ -1,0 +1,45 @@
+1. J Affect Disord. 2020 Oct 1;275:165-174. doi: 10.1016/j.jad.2020.06.014. Epub 
+2020 Jun 24.
+
+A meta-analysis of the association between adolescent social media use and 
+depressive symptoms.
+
+Ivie EJ(1), Pettitt A(1), Moses LJ(1), Allen NB(2).
+
+Author information:
+(1)Department of Psychology, University of Oregon, Eugene, OR, USA.
+(2)Department of Psychology, University of Oregon, Eugene, OR, USA. Electronic 
+address: [e-mail removed].
+
+BACKGROUND: The association of adolescent social media use with mental health 
+symptoms, especially depression, has recently attracted a great deal of interest 
+in public media as well as the scientific community. Some studies have cited 
+statistically significant associations between adolescent social media use and 
+depression and have proposed that parents must regulate their adolescents' 
+social media use in order to protect their mental health.
+METHOD: In order to rigorously assess the size of the effect that has been 
+reported in the current scientific literature, we conducted a meta-analysis of 
+studies that measured the association between social media use specifically and 
+depressive symptoms amongst early- to mid- adolescents (11-18 years-old). We 
+searched Psychnet, PubMed, and Web of Science with the following terms: online 
+social networks, social media, internet usage, facebook, twitter, instagram, 
+myspace, snapchat, and depression.
+RESULTS: We found a small but significant positive correlation (k=12 studies, 
+r=.11, p<.01) between adolescent social media use and depressive symptoms. There 
+was also high heterogeneity (I2=95.22%) indicating substantial variation among 
+studies.
+CONCLUSIONS: High heterogeneity along with the small overall effect size 
+observed in the relationship between self-reported social media use and 
+depressive symptoms suggests that other factors are likely to act as significant 
+moderators of the relationship. We suggest that future research should be 
+focused on understanding which types of use may be harmful (or helpful) to 
+mental health, rather than focusing on overall use measures that likely reflect 
+highly heterogeneous exposures.
+
+Copyright © 2020 Elsevier B.V. All rights reserved.
+
+DOI: 10.1016/j.jad.2020.06.014
+PMID: 32734903 [Indexed for MEDLINE]
+
+Conflict of interest statement: Declaration of Competing Interest The authors 
+report no conflict in interest.

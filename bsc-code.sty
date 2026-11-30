@@ -1,0 +1,39 @@
+% bsc-code.sty: code listings ("pythonbox"). LTR, unbreakable, at most 30 lines (PRD 13).
+% All colours used for text keep at least 4.5:1 on the Ivory fill (Navy, Charcoal).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{bsc-code}[2026/11/30 v0.5.2 Beyond the Scroll code listings]
+\RequirePackage[most]{tcolorbox}
+\tcbuselibrary{listings}
+
+\newcounter{bslisting}[chapter]
+\renewcommand\thebslisting{\thechapter.\arabic{bslisting}}
+
+\lstdefinestyle{bspython}{language=Python,basicstyle=\ttfamily\footnotesize\color{bsCharcoal},
+  keywordstyle=\bfseries\color{bsNavy},commentstyle=\color{bsCharcoal},
+  stringstyle=\color{bsNavy},showstringspaces=false,columns=fullflexible,keepspaces=true,
+  breaklines=true,breakatwhitespace=false,postbreak=\mbox{\textcolor{bsNavy}{$\hookrightarrow$}\space},
+  numbers=left,numberstyle=\sffamily\tiny\color{bsCharcoal},numbersep=6pt,
+  upquote=true,extendedchars=true}
+
+\tcbset{bscodebox/.style={enhanced,listing only,listing options={style=bspython},sharp corners,
+  colback=bsIvory,colframe=bsIvory,boxrule=0pt,borderline west={2.5pt}{0pt}{bsNavy},
+  left=8mm,right=3mm,top=1mm,bottom=1mm,colbacktitle=bsNavy,coltitle=white,
+  fonttitle=\sffamily\bfseries\small,before skip=8pt plus 2pt,after skip=8pt plus 2pt}}
+
+% \begin{bscode}{<caption>}{<label>} code \end{bscode}   (pythonbox is the same environment)
+\newtcblisting{bscode}[2]{bscodebox,title={Listing \thebslisting: #1},
+  step=bslisting,label={#2}}
+\newtcblisting{pythonbox}[2]{bscodebox,title={Listing \thebslisting: #1},
+  step=bslisting,label={#2}}
+
+% \bscodefile{<caption>}{<label>}{<project file>}{<first line>}{<last line>}: the real script, quoted.
+\newtcbinputlisting{\bsc@codefile}[5]{bscodebox,title={Listing \thebslisting: #1},
+  step=bslisting,label={#2},listing file={#3},
+  listing options={style=bspython,firstline=#4,lastline=#5,firstnumber=#4}}
+\newcommand\bscodefile[5]{%
+  \IfFileExists{#3}{}{\ClassError{beyondscroll}{Code file '#3' not found}{Use a path from the project root.}}%
+  \ifnum\numexpr#5-#4+1\relax>30
+    \ClassError{beyondscroll}{Listing longer than 30 lines}{Quote a shorter range.}%
+  \fi
+  \bsc@codefile{#1}{#2}{#3}{#4}{#5}}
+\endinput

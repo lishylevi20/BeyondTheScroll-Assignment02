@@ -1,7 +1,7 @@
 % beyondscroll.cls: editorial report class for "Beyond the Scroll".
 % Command help: docs/CLS_DOCUMENTATION.md · history: docs/CLS_CHANGELOG.md · build: scripts/build.ps1
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{beyondscroll}[2026/11/30 v0.1.2 Beyond the Scroll editorial class]
+\ProvidesClass{beyondscroll}[2026/11/30 v0.5.2 Beyond the Scroll editorial class]
 \listfiles
 
 \newif\ifbsc@bidi
@@ -21,4 +21,8 @@
 \RequirePackage{bsc-colors}
 \RequirePackage{bsc-fonts}
 \RequirePackage{bsc-layout}
+\RequirePackage{bsc-floats}
+\RequirePackage{bsc-boxes}
+\RequirePackage{bsc-code}
+\RequirePackage{bsc-cover}
 \endinput
