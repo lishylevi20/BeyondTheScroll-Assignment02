@@ -26,3 +26,12 @@ Visual output is correct and the log reports no missing characters. Only text-la
 ## Closure criteria
 
 The CLS uses a Hebrew font and loader configuration whose text layer round-trips all 27 Hebrew letter forms (including the 5 final forms). qa-bidi includes an automated round-trip test: extracted text must equal the source string.
+
+## Fix (by Fixer)
+L05-production, 2026-11-30, CLS 0.6.0. Not independently verified.
+
+**Fix at the class:** `bsc-bidi.sty` sets all Hebrew in Libertinus Serif with `Renderer=Node` (D-040); David is no longer used. The shekel sign alone falls back to David CLM (MiKTeX `culmus`), because Libertinus has no U+20AA.
+
+**Root cause:** not investigated further by me. The detector's self-test notes that `david.ttf` maps U+F8FF and U+05E0 to the same glyph, which would explain the extraction; the fix removes that font.
+
+**Self-check:** qa-bidi G1 (no private-use or presentation-form code points) and the C2 letter, final-form and word-search cases pass on the stress test; G1 passes on `release/bidi-validation.pdf`.

@@ -110,3 +110,14 @@ Closure requires the test to pass, qa-bidi to detect a deliberately broken contr
 
 - BIDI-002 (text-layer PUA substitution for Hebrew nun, found during this investigation).
 - Handbook §14.2 to §14.7 (levels of direction, troubleshooting tables, prompts B1 to B4).
+
+## Fix (by Fixer)
+L05-production, 2026-11-30, CLS 0.6.0. Not independently verified.
+
+**Root cause (supported by the A/B result):** the legacy configuration (polyglossia with luabidi) does not apply the Unicode bidirectional algorithm to bare digits inside a right-to-left run. The detector's stress test fails with that preamble and the same body passes with the new layer.
+
+**Fix at the class:** `bsc-bidi.sty` (option `bidi`) uses babel `bidi=basic`. Authors type numbers bare, in logical order; nothing is reversed or wrapped. An en dash is classed as a number separator so ranges read left to right (handbook 14.2). Mirrored brackets keep their logical code in the text layer through ActualText.
+
+**Self-check:** `tests/bidi/check_bidi.py --stress`: 89 pass, 1 fail. The failure, `c1-17p` (`seen ['2:', '14:30']`), appears to be the checker's clip taking in the following heading "c2: …"; the render and the glyph positions show 14:30. Evidence: `evidence/bidi/BIDI-fix-stress-0.6.0.pdf`, `BIDI-fix-stress-p1.png`. Captions, table cells, running head, contents and cover: `release/bidi-validation.pdf`.
+
+**Limits:** left-to-right page structure only; the `--` ligature does not form the one-unit range (use a literal en dash).

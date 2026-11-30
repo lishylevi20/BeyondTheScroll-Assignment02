@@ -53,7 +53,9 @@ def main() -> int:
         bare = name.split("+", 1)[-1]
         if ext in ("", "n/a"):
             errors.append(f"font not embedded: {name}")
-        if not bare.startswith(ALLOWED_FONT_PREFIXES):
+        # David CLM supplies only the shekel sign, and only in documents that load the BiDi layer
+        allowed = ALLOWED_FONT_PREFIXES + (("DavidCLM",) if "bsc-bidi.sty" in log else ())
+        if not bare.startswith(allowed):
             errors.append(f"font outside the design system: {bare}")
     if a.expect_pages and len(doc) != a.expect_pages:
         errors.append(f"page count {len(doc)} != {a.expect_pages}")

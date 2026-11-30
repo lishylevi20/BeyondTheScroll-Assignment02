@@ -92,3 +92,7 @@ SENT: [DONE] FINAL-R interface (research) - [DONE] CLS 0.4.0 (detector) - [DONE]
 ## INT-1 to RC1, summary of messages (full text in session transcripts)
 RECEIVED: L05-research [DONE] batch 1, [DONE] INT-1 fill + batch 2 - L05-master D-044, [TASK] integrate batch 1, [TASK] repro dry run, D-046, [TASK] T-701
 SENT: [FINDING] CAP-1 (master), capacity numbers (research) - [FINDING] INT-1 (research), [DONE] INT-1 (master) - [DONE] repro dry run (master) - [FINDING] INT-2 (research), [DONE] RC1 (detector, master)
+
+## RC2 and BiDi, summary of messages (full text in session transcripts)
+RECEIVED: L05-research [DONE] INT-2 fill, [DONE] INT-3
+SENT: [FINDING] INT-2, INT-3 (research) - [DONE] RC2 (detector, master) - [FIX] BIDI-001/002 (detector) - [DONE] BiDi + validation PDF (master)

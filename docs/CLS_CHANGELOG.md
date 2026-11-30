@@ -2,6 +2,15 @@
 
 All of `beyondscroll.cls` and the `bsc-*.sty` modules carry one version and date.
 
+## [0.6.0] - 2026-11-30
+Stage 2 (BiDi), built after the content stages. Fixes BIDI-001 and BIDI-002; not yet independently verified.
+- New `bsc-bidi`, loaded only by the class option `bidi`: babel with `bidi=basic`, Hebrew in Libertinus Serif with `Renderer=Node`; `\HE`, `\EN`, `HEpar`.
+- Mirrored brackets keep their logical character in the text layer (ActualText added at shipout).
+- An en dash between digits joins them into one left-to-right unit (handbook 14.2).
+- The shekel sign comes from David CLM; Libertinus has no glyph for it. `build_gates.py` allows that font only when `bsc-bidi` is loaded.
+- Added packages through the explicit Provision route: `luatexbase`, `ctablestack`.
+- The English report does not load any of this.
+
 ## [0.5.3] - 2026-11-30
 Found by qa-typeset on the showcase. Not yet independently verified.
 - A box directly under a heading added its own space, leaving more space below the heading than above.

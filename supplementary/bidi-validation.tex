@@ -1,0 +1,204 @@
+% supplementary/bidi-validation.tex: bilingual BiDi validation document (brief 10, PRD 15 c1-c4).
+% Same class as the report, option "bidi". Authors type Hebrew and numbers in logical order: nothing is
+% reversed by hand and no number is wrapped (BIDI-001). NOT part of the 25-page report.
+\documentclass[bidi]{beyondscroll}
+
+\renewcommand\bsCoverTitleA{BIDI}
+\renewcommand\bsCoverTitleB{VALIDATION}
+\renewcommand\bsReportTitle{BiDi validation}
+\renewcommand\bsReportSubtitle{English and Hebrew in one template: \HE{אנגלית ועברית 2026}}
+\renewcommand\bsReportStrapline{Supplementary test document; not part of the report}
+
+% One page per case, with the expected result stated before the sample.
+\newcommand\bsExpect[1]{\par{\sffamily\bfseries Expected: }#1\par\medskip}
+\newcommand\bsCasePage[2]{\clearpage\section{#1}\bsExpect{#2}}
+
+\begin{document}
+\bsfrontmatter
+\makecover
+\bscontents
+\bsmainmatter
+
+\chapter{Scope and running text}\label{ch:scope}
+\begin{bslimitation}{What this document does and does not show}
+It shows that the \texttt{beyondscroll} class \emph{can} typeset Hebrew, English and mixed-direction content. It is a template-capability test. It does \emph{not} make the submitted report bilingual and does not by itself satisfy the lecturer's criterion for a bilingual main document.
+\end{bslimitation}
+
+\section{Pure English paragraph}
+This paragraph is written in English only. It checks that loading the bidirectional layer leaves ordinary left-to-right text, its punctuation (commas, brackets and dashes) and its justification unchanged.
+
+\section{Pure Hebrew paragraph}
+\begin{HEpar}
+זוהי פסקה בעברית בלבד. היא בודקת שהשורות מתחילות בצד ימין, שסימני הפיסוק נמצאים במקום הנכון ושהאותיות הסופיות מופיעות בסוף המילה: ילד, שלום, זמן, כסף, ארץ. הטקסט הוא טקסט בדיקה בלבד ואינו מציג ממצא כלשהו.
+\end{HEpar}
+
+\section{Mixed-direction paragraphs}
+An English sentence can carry a Hebrew phrase such as \HE{רשתות חברתיות} and continue normally to its end.
+\begin{HEpar}
+פסקה בעברית עם המונח \EN{Digital Balance Framework} ועם הקיצורים \EN{BiDi}, \EN{PDF} ו־\EN{CLS}, ואחריהם המשך המשפט בעברית.
+\end{HEpar}
+
+\section{Technical terminology and acronyms: \HE{מונחים וקיצורים}}
+\begin{HEpar}
+המנוע \EN{LuaHBTeX 1.24.0} מהדר את המסמך, והמחלקה \EN{beyondscroll.cls} קובעת את העיצוב. הקיצור \EN{RTL} מציין כתיבה מימין לשמאל והקיצור \EN{LTR} משמאל לימין.
+\end{HEpar}
+
+\section{Dates, numbers, percentages and currency}
+\begin{HEpar}
+הגרסה 2.1.332 נבנתה בתאריך 30/11/2026 (ובפורמט אחר 2026-11-30) בשעה 14:30. הטווח 13–18, השנים 2019–2024, היחס 3:1, הסכום ₪1,500 או \$2.5 והשיעור 45\% הם ערכי בדיקה בלבד, וכך גם 3.14 ו־12.5\%.
+\end{HEpar}
+
+\chapter{Structure and elements: \HE{מבנה ורכיבים}}\label{ch:elements}
+\section{Mathematical expressions}
+Mathematics stays left to right in both directions:
+\begin{equation}
+  S_j = \sum_{i=1}^{8} w_i\, s_{ij}, \qquad \sum_{i=1}^{8} w_i = 1 .
+\end{equation}
+\begin{HEpar}
+הנוסחה $a^2 + b^2 = c^2$ משולבת בתוך משפט בעברית ונקראת משמאל לימין.
+\end{HEpar}
+
+\section{Lists and numbering}
+\begin{enumerate}
+  \item An English item with the number 1.5 and a Hebrew word \HE{דוגמה}.
+  \item A second English item.
+\end{enumerate}
+\begin{HEpar}
+\begin{enumerate}
+  \item פריט ראשון עם המספר 10.
+  \item פריט שני עם המונח \EN{BiDi}.
+\end{enumerate}
+\end{HEpar}
+
+\section{Tables with mixed-language cells}
+Table~\ref{tab:mixed} mixes both languages in its cells.
+\begin{bstable}{Mixed-language table: \HE{טבלה דו־לשונית}}{tab:mixed}{l X r}
+Term & \HE{הסבר} & Value \\
+CLS & \HE{קובץ המחלקה של התבנית} & 1.0 \\
+\HE{אחוז} & Percentage shown inside a cell & 45\% \\
+\HE{טווח} & \HE{גילאים 13–18} & 13–18 \\
+\bssource{test content written for this document.}
+\end{bstable}
+
+\section{Figure captions}
+\begin{figure}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \draw[bsNavy,line width=0.7pt] (0,0) rectangle (3,1); \node at (1.5,0.5) {Step 1};
+    \draw[bsNavy,line width=0.7pt] (5,0) rectangle (8,1); \node at (6.5,0.5) {\HE{שלב 2}};
+    \draw[-{Stealth},bsNavy] (3,0.5) -- (5,0.5);
+  \end{tikzpicture}
+  \caption{Two steps, with a Hebrew phrase in the caption: \HE{מעבר משלב 1 לשלב 2}}\label{fig:steps}
+  \bssource{test diagram drawn for this document.}
+\end{figure}
+
+\section{Footnotes and URLs}
+A footnote can hold both languages.\footnote{Footnote text with Hebrew: \HE{הערת שוליים עם המספר 3.14}.} A web address stays left to right: \url{https://www.latex-project.org/help/documentation/}.
+\begin{HEpar}
+כתובת בתוך משפט בעברית: \EN{\url{https://ctan.org/pkg/babel}} ואחריה המשך המשפט.
+\end{HEpar}
+
+\section{Code listings}
+Code is always set left to right.
+\begin{bscode}{A left-to-right listing in a bilingual document}{lst:bidi}
+price = 1500
+total = price * 1.17   # synthetic example
+print(f"total = {total:.2f}")
+\end{bscode}
+
+\section{PDF text extraction and bookmarks}
+Copying or searching the Hebrew words \HE{שלום עולם} must return the same characters in the order typed. The 22 letters and 5 final forms:
+\begin{HEpar}
+א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת ך ם ן ף ץ
+\end{HEpar}
+The PDF outline lists every chapter and section, including the headings that carry Hebrew.
+
+\chapter{Text cases (handbook table 14.2)}\label{ch:textcases}
+Each following page isolates one known failure of mixed-direction text and states the correct result.
+
+\bsCasePage{T1 One English word inside Hebrew}{the word JSON reads normally, not mirrored.}
+\begin{HEpar}הקובץ נשמר בפורמט \EN{JSON} על המחשב.\end{HEpar}
+
+\bsCasePage{T2 Several English words in a row}{the phrase \emph{Open Source Software} keeps its word order.}
+\begin{HEpar}הפרויקט משתמש ב־\EN{Open Source Software} בלבד.\end{HEpar}
+
+\bsCasePage{T3 Decimal number}{1.0 and not 0.1.}
+\begin{HEpar}גרסה 1.0 של המסמך.\end{HEpar}
+Inline: \HE{גרסה 1.0} of the document.
+
+\bsCasePage{T4 Range and ratio}{the range shows 10 on the left and 20 on the right, as one unit; 3:1 is not turned into 1:3.}
+\begin{HEpar}טווח של 10–20 ויחס של 3:1.\end{HEpar}
+
+\bsCasePage{T5 Amount with thousands separator and currency}{1,500 and not 500,1; the currency sign stays with its number.}
+\begin{HEpar}המחיר הוא ₪1,500 או \$2.5 מיליון.\end{HEpar}
+
+\bsCasePage{T6 Percent sign}{the sign stays attached to 25.}
+\begin{HEpar}עלייה של 25\% בשנה.\end{HEpar}
+
+\bsCasePage{T7 Hebrew inside an English phrase}{each Hebrew word reads correctly inside its brackets.}
+Input (\HE{קלט}) and Output (\HE{פלט}) are both shown.
+
+\bsCasePage{T8 Hebrew inside a formula}{the Hebrew words in the probability are not reversed.}
+\[ P(\text{\HE{שפעת}} \mid \text{\HE{חום}}) = 0.8 \]
+
+\bsCasePage{T9 Copyright sign}{the sign is present and not mirrored.}
+\begin{HEpar}כל הזכויות שמורות © 2026.\end{HEpar}
+
+\bsCasePage{T10 Long mixed line}{no unusually wide gap in the middle of a line.}
+\begin{HEpar}המערכת משתמשת ב־\EN{LuaLaTeX} וב־\EN{Biber} כדי להפיק מסמך \EN{PDF} עם ביבליוגרפיה, תוכן עניינים, טבלאות ותרשימים, והשורות הארוכות נשברות בצורה טבעית בלי רווחים חריגים בין המילים.\end{HEpar}
+
+\chapter{Structure cases (handbook table 14.3)}\label{ch:structcases}
+The report class keeps a left-to-right page structure. These pages test structural elements that carry Hebrew inside that structure; a document whose main direction is right-to-left is not tested here.
+
+\bsCasePage{S1 Diagram next to Hebrew text}{the arrow points from Step 1 to Step 2, left to right, and nothing is cut off.}
+\begin{HEpar}התרשים הבא נבנה בסביבה אנגלית.\end{HEpar}
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+  \draw[bsNavy] (0,0) rectangle (3,1); \node at (1.5,0.5) {Step 1};
+  \draw[bsNavy] (5,0) rectangle (8,1); \node at (6.5,0.5) {Step 2};
+  \draw[-{Stealth},bsNavy] (3,0.5) -- (5,0.5);
+\end{tikzpicture}
+\end{center}
+
+\bsCasePage{S2 Box with Hebrew content}{the box and its fill stay inside the margins; the Hebrew starts at the right.}
+\begin{bsinsight}{Box with Hebrew text}
+\begin{HEpar}תוכן התיבה כתוב בעברית ומתחיל בצד ימין.\end{HEpar}
+\end{bsinsight}
+
+\bsCasePage{S3 Box title with Hebrew}{the label stays on the left of the box and the Hebrew title reads correctly after it.}
+\begin{bsmethod}{\HE{הערת שיטה מספר 2}}
+The title of this box is in Hebrew.
+\end{bsmethod}
+
+\bsCasePage{S4 Table inside Hebrew text}{state of the column order: in this left-to-right layout the first column stays on the left; each cell reads correctly.}
+\begin{bstable}{Hebrew cells in a left-to-right table}{tab:hebcells}{l l l}
+\HE{עמודה 1} & \HE{עמודה 2} & \HE{עמודה 3} \\
+\HE{אלף} & \HE{בית} & \HE{גימל} \\
+\bssource{test content.}
+\end{bstable}
+
+\bsCasePage{S5 Hebrew in the running head}{see the next chapter: its header shows the Hebrew title correctly on every page.}
+The running head repeats the chapter title.
+
+\bsCasePage{S6 Page count inside a Hebrew sentence}{reads as page 5 of 9, not 9 of 5.}
+\begin{HEpar}עמוד 5 מתוך 9.\end{HEpar}
+
+\bsCasePage{S7 Section numbers}{this heading is numbered chapter.section in increasing order, never 0.1 or 0.2.}
+The number of this section starts with the chapter number.
+
+\bsCasePage{S8 Contents entry with a Hebrew title \HE{סעיף עם מספר 2.1}}{the entry in the contents shows 2.1 and not 1.2.}
+Check this heading and its contents entry.
+
+\bsCasePage{S9 Subsection in the contents}{the subsection below is indented under its section.}
+\subsection{A subsection with Hebrew \HE{תת־פרק}}
+Check the contents page.
+
+\bsCasePage{S10 Heading with an English word inside Hebrew \HE{כותרת עם \EN{LaTeX} בתוכה}}{the English word in the heading is not reversed.}
+Check this heading, the contents and the bookmark.
+
+\bsCasePage{S11 Cover}{on the first page the Hebrew phrase and the year 2026 in the subtitle read correctly.}
+See the cover.
+
+\chapter{\HE{כותרת פרק בעברית 2026}}\label{ch:hebrewhead}
+\section{Header check}
+The running head of this page carries the Hebrew chapter title with the number 2026.
+\end{document}

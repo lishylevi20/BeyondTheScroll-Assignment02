@@ -1,0 +1,69 @@
+% bsc-bidi.sty: Hebrew (RTL) and mixed-direction support, loaded only by the class option "bidi".
+%
+% BIDI-001: babel's "bidi=basic" applies the Unicode bidirectional algorithm to the node list, so bare
+%   numbers inside Hebrew keep their left-to-right order. Authors never wrap or reverse numbers.
+% BIDI-002: Hebrew is set in Libertinus Serif with Renderer=Node, in every context including headings
+%   (D-040), so the PDF text layer carries the real Hebrew code points.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{bsc-bidi}[2026/11/30 v0.6.0 Beyond the Scroll BiDi layer]
+% layout: diagrams stay left-to-right inside Hebrew, Hebrew lists number on the right
+\RequirePackage[english,bidi=basic,layout=graphics lists]{babel}
+\babelprovide[import,onchar=ids fonts]{hebrew}
+
+% Libertinus has no shekel sign (U+20AA): that one glyph comes from David CLM (MiKTeX package culmus).
+\directlua{luaotfload.add_fallback("bshebfallback",{"file:DavidCLM-Medium.otf:mode=node;"})}
+% Mirrored brackets: bidi=basic draws "(" in right-to-left text by exchanging the character for ")",
+% which would also exchange it in the text layer. At shipout, every bracket set in a Hebrew font gets
+% the logical character as its PDF ActualText, so copy and search keep what the author typed.
+\directlua{
+  local mirrored = { [0x28]="0029", [0x29]="0028", [0x5B]="005D", [0x5D]="005B", [0x7B]="007D", [0x7D]="007B" }
+  local glyph, hlist, vlist = node.id("glyph"), node.id("hlist"), node.id("vlist")
+  local function hebrew(f)
+    local d = font.getfont(f)
+    local raw = d and d.specification and d.specification.features and d.specification.features.raw
+    return raw and raw.script == "hebr"
+  end
+  local function literal(data)
+    local n = node.new("whatsit", "pdf_literal")
+    n.mode = 2
+    n.data = data
+    return n
+  end
+  local function walk(head)
+    local n = head
+    while n do
+      local after = n.next
+      if n.id == hlist or n.id == vlist then
+        n.head = walk(n.head)
+      elseif n.id == glyph and mirrored[n.char] and hebrew(n.font) then
+        head = node.insert_before(head, n, literal("/Span <</ActualText <FEFF" .. mirrored[n.char] .. ">>> BDC"))
+        head = node.insert_after(head, n, literal("EMC"))
+      end
+      n = after
+    end
+    return head
+  end
+  luatexbase.add_to_callback("pre_shipout_filter", function(box)
+    box.head = walk(box.head)
+    return true
+  end, "bsc.bidi.mirrored-brackets")
+}
+\newcommand\bsc@hebfont[1]{%
+  \babelfont[hebrew]{#1}[Renderer=Node,RawFeature={fallback=bshebfallback},BoldFont=LibertinusSerif-Bold.otf,
+    ItalicFont=LibertinusSerif-Regular.otf,BoldItalicFont=LibertinusSerif-Bold.otf]{LibertinusSerif-Regular.otf}}
+\bsc@hebfont{rm}
+\bsc@hebfont{sf}% no bold Hebrew in Libertinus Sans, hence Serif here too (D-040)
+\bsc@hebfont{tt}
+
+% Ranges: the handbook (14.2) wants 10–20 read left to right as one unit. An en dash is made a number
+% separator, so a dash between two digits joins them (UAX9 rule W4); elsewhere it behaves as before.
+\babelcharproperty{"2013}{direction}{es}
+
+% Author interface
+\newcommand\HE[1]{\foreignlanguage{hebrew}{#1}}    % Hebrew phrase inside English
+\newcommand\EN[1]{\foreignlanguage{english}{#1}}   % English phrase inside Hebrew
+\providecommand\texthebrew[1]{\HE{#1}}
+\providecommand\textenglish[1]{\EN{#1}}
+% otherlanguage (not the starred form) also turns the paragraph direction right-to-left.
+\newenvironment{HEpar}{\par\begin{otherlanguage}{hebrew}}{\par\end{otherlanguage}}
+\endinput

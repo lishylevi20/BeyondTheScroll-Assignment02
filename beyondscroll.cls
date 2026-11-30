@@ -1,7 +1,7 @@
 % beyondscroll.cls: editorial report class for "Beyond the Scroll".
 % Command help: docs/CLS_DOCUMENTATION.md · history: docs/CLS_CHANGELOG.md · build: scripts/build.ps1
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{beyondscroll}[2026/11/30 v0.5.3 Beyond the Scroll editorial class]
+\ProvidesClass{beyondscroll}[2026/11/30 v0.6.0 Beyond the Scroll editorial class]
 \listfiles
 
 \newif\ifbsc@bidi
@@ -12,14 +12,11 @@
 \ProcessOptions\relax
 \LoadClass[a4paper,11pt,oneside,openany]{report}
 
-\ifbsc@bidi
-  \ClassError{beyondscroll}{The bidi layer is not part of this version}
-    {It arrives with bsc-bidi (CLS stage 2). Use the english option.}
-\fi
 
 \RequirePackage{bsc-repro}
 \RequirePackage{bsc-colors}
 \RequirePackage{bsc-fonts}
+\ifbsc@bidi\RequirePackage{bsc-bidi}\fi% before biblatex and hyperref, which look for babel
 \RequirePackage{bsc-layout}
 \RequirePackage{bsc-floats}
 \RequirePackage{bsc-boxes}

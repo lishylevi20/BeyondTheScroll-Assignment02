@@ -5,6 +5,9 @@
 # engine: lualatex = This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12)
 # engine: biber = biber version: 2.21
 amsmath 2.17z a49530d9b45fa3ba6c684ac7e78668d4
+arabi 1.1 e93dd067e9fe64c3f3efc7e0dcfe8750
+babel 25.17 ee3c8c3b9838c59e28b967c8f638d3d9
+babel-english 3.3r 25ec8ac386452d7e7e005d9b5fee05ec
 biber-windows-x64 2.21 008f442d43ff42c11c9a5ba1561c1f87
 biblatex 3.21 b91384d9d5fdd1e8d0ce7c5ad74ad2aa
 biblatex-ieee 1.4g 3c6afe7eb33cbabedfb64d1e5459e7e0
@@ -15,6 +18,7 @@ booktabs 1.61803398 65d0f51ff470624e08fea3ef28fe7765
 caption - c1c8e6afbe60cb65a7dca0bce824a99e
 cm - 9751af53cd18b00527722a591cf13801
 csquotes 5.2p ee089967c731e99eaa63befac5875108
+ctablestack 1.0 3f3f1198e7f2742681e58a50c60e51c0
 culmus 1.1 188634f7765371566b3b6993edeea1b6
 dejavu 2.34 f906719480fb095eb6a29615f304c072
 enumitem 3.11 9629dc470ed82deb7e8229827078be03
@@ -53,6 +57,7 @@ luabidi 1.2 30b1e427dd6cb6d084f3cf758167dafe
 lualatex-math 1.12 6bdabae20037bb42b73e4e104fb79df8
 lualibs 2.76 2adac5d65f21dd506ef92748510a92ce
 luaotfload 3.29 59318fbe5542bb70b61147942c2736d5
+luatexbase 1.3 718bd63fa9e91ca076c85e42b00a864a
 microtype 3.2d 7a3308b052e0d542c41d2acd2f2dfa86
 miktex-latex - 0ced20107fb5e84d953df2bf37128888
 miktex-luatex - 48f3245941de0405d6db5293571fe2e9

@@ -1,6 +1,6 @@
-# beyondscroll.cls: command reference (v0.5.3)
+# beyondscroll.cls: command reference (v0.6.0)
 
-`\documentclass[english]{beyondscroll}` (`bidi` is reserved and raises an error until stage 2).
+`\documentclass[english]{beyondscroll}` for the report; `[bidi]` adds Hebrew and mixed-direction support (`bsc-bidi.sty`).
 Files: `beyondscroll.cls`, `bsc-repro.sty`, `bsc-colors.sty`, `bsc-fonts.sty`, `bsc-layout.sty`, `bsc-floats.sty`, `bsc-boxes.sty`, `bsc-code.sty`, `bsc-cover.sty`, `config/metadata.tex`. Build with `scripts/build.ps1`.
 
 ## Document structure
@@ -58,5 +58,11 @@ Column letters `l c r X` only. The first row is the header. No rules or font com
 ## Charts
 One module per chart, `scripts/charts/chart_<name>.py`, with `NAME`, `PROVENANCE` (`data`, `illustrative` or `author_assessment`), `SOURCE`, `INPUTS` and `draw()`. Run `.venv\Scripts\python.exe scripts/charts/make_all.py` after any data or script change.
 
-## Not yet available
-BiDi commands.
+## BiDi (class option `bidi`)
+| Command | Effect |
+|---|---|
+| `\HE{…}` | Hebrew phrase inside English |
+| `\EN{…}` | English phrase inside Hebrew |
+| `\begin{HEpar} … \end{HEpar}` | right-to-left Hebrew paragraph (also around Hebrew lists) |
+
+Type text and numbers in logical order. Never reverse or wrap numbers. Write ranges with a literal en dash (`–`), not `--`. Limits: the page structure stays left to right (a document with right-to-left main direction is not supported or tested); no niqqud.
