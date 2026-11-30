@@ -1,0 +1,77 @@
+% tests/bidi-stress-test.tex: qa-bidi regression fixture (detector-owned, D-034). T-409, BIDI-001, BIDI-002.
+%
+% The body is written the way an author writes bilingual text: numbers are BARE inside Hebrew (no
+% per-occurrence \textenglish wrapping; wrapping is the forbidden one-off fix, BIDI-001 §6). The CLS must
+% make every case render correctly through its own mechanism. Expected results live in
+% tests/bidi/check_bidi.py (CASES); every case id below must exist there and vice versa.
+%
+% Default build (product):  \documentclass[bidi]{beyondscroll}
+% Legacy baseline (proves the test FAILS on the original BIDI-001 configuration):
+%   lualatex "\def\bsStressLegacy{}\input{bidi-stress-test}"   (preamble: tests/bidi/legacy-preamble.tex)
+%
+% Author-level interface used here (the only mapping to change if the CLS names differ):
+%   \HE{...} inline Hebrew in an English paragraph; HEpar environment = Hebrew paragraph;
+%   \EN{...} English inside Hebrew.
+\ifdefined\bsStressLegacy
+  \input{bidi/legacy-preamble}
+\else
+  \documentclass[bidi]{beyondscroll}
+\fi
+\providecommand\HE[1]{\texthebrew{#1}}
+\providecommand\EN[1]{\textenglish{#1}}
+\ifdefined\HEpar\else\newenvironment{HEpar}{\begin{hebrew}}{\end{hebrew}}\fi
+% Case marker: an LTR id at the start of the line; the checker anchors on it. Ids contain digits, so
+% the checker ignores everything inside the marker box.
+\newcommand\bsCase[1]{\par\noindent\texttt{[#1]}\quad}
+% Paragraph-level case: the id is its own line; the Hebrew that follows is a separate RTL paragraph.
+\newcommand\bsCaseP[1]{\par\noindent\texttt{[#1]}\par}
+
+\begin{document}
+\section*{qa-bidi stress test}
+Every line below is one case of \texttt{tests/bidi/check\_bidi.py}. Inline cases (suffix i) embed Hebrew in an
+English line; paragraph cases (suffix p) are Hebrew paragraphs.
+
+\subsection*{c1: numbers inside Hebrew}
+\bsCase{c1-01i}Inline: \HE{גרסה 1.0 של המסמך} end.
+\bsCase{c1-02i}Inline: \HE{הערך הוא 3.14 בקירוב} end.
+\bsCase{c1-03i}Inline: \HE{שיעור של 45\% מהמשתתפים} end.
+\bsCase{c1-04i}Inline: \HE{עלייה של 12.5\% בשנה} end.
+\bsCase{c1-05i}Inline: \HE{בתאריך 30/11/2026 הוגש} end.
+\bsCase{c1-06i}Inline: \HE{בתאריך 2026-11-30 הוגש} end.
+\bsCase{c1-07i}Inline: \HE{בגילאי 13–18 בלבד} end.
+\bsCase{c1-08i}Inline: \HE{בשנים 2019–2024 נאספו} end.
+\bsCase{c1-09i}Inline: \HE{מחיר של ₪1,500 לשנה} end.
+\bsCase{c1-10i}Inline: \HE{עלות של \$2.5 מיליון} end.
+\bsCase{c1-11i}Inline: \HE{סך הכול 1,500 משתתפים} end.
+\bsCase{c1-12i}Inline: \HE{המחקר (2026) מראה} end.
+\bsCase{c1-13i}Inline: \HE{יחס של 3:1 בין הקבוצות} end.
+\bsCase{c1-14i}Inline: \HE{הכלי \EN{LuaLaTeX 1.24} עובד} end.
+\bsCase{c1-15i}Inline: \HE{מילים (שלום עולם) בסוגריים} end.
+\bsCase{c1-16i}Inline: \HE{גרסה 2.1.332 שוחררה} end.
+\bsCase{c1-17i}Inline: \HE{בשעה 14:30 התחיל} end.
+
+\bsCaseP{c1-01p}\begin{HEpar}גרסה 1.0 של המסמך\end{HEpar}
+\bsCaseP{c1-02p}\begin{HEpar}הערך הוא 3.14 בקירוב\end{HEpar}
+\bsCaseP{c1-03p}\begin{HEpar}שיעור של 45\% מהמשתתפים\end{HEpar}
+\bsCaseP{c1-04p}\begin{HEpar}עלייה של 12.5\% בשנה\end{HEpar}
+\bsCaseP{c1-05p}\begin{HEpar}בתאריך 30/11/2026 הוגש\end{HEpar}
+\bsCaseP{c1-06p}\begin{HEpar}בתאריך 2026-11-30 הוגש\end{HEpar}
+\bsCaseP{c1-07p}\begin{HEpar}בגילאי 13–18 בלבד\end{HEpar}
+\bsCaseP{c1-08p}\begin{HEpar}בשנים 2019–2024 נאספו\end{HEpar}
+\bsCaseP{c1-09p}\begin{HEpar}מחיר של ₪1,500 לשנה\end{HEpar}
+\bsCaseP{c1-10p}\begin{HEpar}עלות של \$2.5 מיליון\end{HEpar}
+\bsCaseP{c1-11p}\begin{HEpar}סך הכול 1,500 משתתפים\end{HEpar}
+\bsCaseP{c1-12p}\begin{HEpar}המחקר (2026) מראה\end{HEpar}
+\bsCaseP{c1-13p}\begin{HEpar}יחס של 3:1 בין הקבוצות\end{HEpar}
+\bsCaseP{c1-14p}\begin{HEpar}הכלי \EN{LuaLaTeX 1.24} עובד\end{HEpar}
+\bsCaseP{c1-15p}\begin{HEpar}מילים (שלום עולם) בסוגריים\end{HEpar}
+\bsCaseP{c1-16p}\begin{HEpar}גרסה 2.1.332 שוחררה\end{HEpar}
+\bsCaseP{c1-17p}\begin{HEpar}בשעה 14:30 התחיל\end{HEpar}
+
+\subsection*{c2: Hebrew letters, final forms and words (text layer)}
+\bsCaseP{c2-letters}\begin{HEpar}א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת\end{HEpar}
+\bsCaseP{c2-finals}\begin{HEpar}ך ם ן ף ץ\end{HEpar}
+\bsCaseP{c2-words}\begin{HEpar}שלום עולם באנגלית ספרייה מחקר נוער רשתות חברתיות אמן\end{HEpar}
+\bsCase{c2-inline}Inline words: \HE{נוער ברשת} and \HE{באנגלית} end.
+\bsCase{c2-end}End of the stress test.
+\end{document}

@@ -1,0 +1,13 @@
+Serif-Regular: Hebrew ink area=2121177
+Serif-Bold: Hebrew ink area=3037805
+Sans-Regular: Hebrew ink area=2122633
+Sans-Bold: Hebrew ink area=2122633
+identical outlines Serif-Regular vs Sans-Regular: 14/27
+identical outlines Serif-Bold vs Sans-Bold: 0/27
+identical outlines Serif-Regular vs Serif-Bold: 0/27
+identical outlines Sans-Regular vs Sans-Bold: 27/27
+order y=452 font=LibertinusSerif-Regular: alef x=198.1 tav x=70.9 rtl=True
+order y=473 font=LibertinusSerif-Bold: alef x=198.2 tav x=70.9 rtl=True
+order y=493 font=LibertinusSans-Regular: alef x=198.2 tav x=70.9 rtl=True
+order y=514 font=LibertinusSans-Bold: alef x=198.2 tav x=70.9 rtl=True
+order y=534 font=LibertinusSerif-Regular: alef x=182.3 tav x=161.4 rtl=True

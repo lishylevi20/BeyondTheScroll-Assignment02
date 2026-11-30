@@ -1,0 +1,22 @@
+\documentclass[english]{beyondscroll}
+\newcommand\dummy{This paragraph is dummy text used only to measure vertical spacing around headings. It runs long enough to wrap onto several lines, so that the baseline grid, descenders and paragraph skips behave exactly as they would in real prose of the report. Nothing in it is a claim.\par}
+\begin{document}
+\bsmainmatter
+\chapter{Spacing fixture}
+\dummy
+\section{Section after prose}
+\dummy
+\subsection{Subsection after prose}
+\dummy
+\section{Section followed at once by a subsection}
+\subsection{Subsection directly under a section}
+\dummy
+\section{Section before a placeholder}
+\bsplaceholder{120}{On-device processing, data minimisation, transparency.}
+\subsection{Subsection after a placeholder}
+\bsplaceholder{65}{Type and context of use, not only minutes; evidence link FP-3; anything further is a design assumption, written long enough to wrap onto a second line of the block.}
+\subsection{Second subsection after a placeholder}
+\bsplaceholder[figure]{0}{fig:demo (TikZ, no numbers).}
+\section{Section after a placeholder}
+\dummy
+\end{document}

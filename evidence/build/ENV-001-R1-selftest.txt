@@ -1,0 +1,23 @@
+ENV-001 R1 mitigation, Fixer self-test (not independent verification), 2026-11-30
+
+bibsources planted cases:
+OK  project file: 'references.bib' exit 0 (expected 0)
+OK  missing / package-owned name: 'biblatex-examples.bib' exit 1 (expected 1)
+OK  outside the project: '../outside.bib' exit 1 (expected 1)
+OK  absolute path: 'C:/x/references.bib' exit 1 (expected 1)
+OK  inside build/: 'build/L05-production/r1/planted.bib' exit 1 (expected 1)
+OK  remote: 'https://example.org/x.bib' exit 1 (expected 1)
+OK  glob: '*.bib' exit 1 (expected 1)
+7/7 as expected
+
+kpsewhich spawns by biber during one build.ps1 run (kpsewhich.log): 0
+control without --configfile (build/L05-production/r1): 1 spawn
+[0] Config.pm:330> INFO - Config file is 'config/biber.conf'
+
+End-to-end negative (build.ps1 on a document with an \addbibresource outside the project):
+tex-env preflight: PASS (0 problem(s))
+lualatex pass 1: exit 0 (3s)
+FAIL tex-env: \addbibresource{l05-zz-not-in-project.bib}: no such file in the project
+tex-env bibsources: FAIL (1 problem(s))
+BUILD FAILED (4): a bibliography resource is not a project file
+exit 4

@@ -1,0 +1,24 @@
+# CLS changelog
+
+All of `beyondscroll.cls` and the `bsc-*.sty` modules carry one version and date.
+
+## [0.1.2] - 2026-11-30
+Fixes for incidents CLS-001 and CLS-002 (both from `\bsplaceholder`). Awaiting independent verification.
+- CLS-001: the coral rule had zero height. The block is now boxed first and the rule takes its height and depth.
+- CLS-002: a colour command opened the block's vertical list, so the `[t]` box had no height and the space below a heading grew (17 to 18 pt below, 14 pt above). The paragraph is now started first and the depth is reset after the block. Heading spacing (`\titlespacing`) is unchanged: on prose it already had more space above than below.
+
+## [0.1.1] - 2026-11-30
+Fixes found by qa-typeset (Z1, Z2) and by page-image review before hand-off.
+- Chapter banner now starts at the top of the text block (it was 36 pt low).
+- Contents entries no longer carry link boxes.
+- DOIs and URLs use the text face; mono is no longer scaled down (spans had reached 8.2 pt).
+- Placeholder blocks use body size and full width.
+
+## [0.1.0] - 2026-11-30
+Stages 1 to 3 of the template. Not yet independently verified.
+- `bsc-repro`: PTEX keys, dates and trailer ID suppressed, so no local paths reach the PDF.
+- `bsc-colors`: the six palette tokens, single source.
+- `bsc-fonts`: Libertinus Serif, Sans, Mono and Math loaded by file name; type scale; 8.5 pt floor including math sizes.
+- `bsc-layout`: A4 geometry; running head and foot; 21 mm chapter banner; heading hierarchy; no headings in the bottom quarter; contents, lists and abbreviation page; executive summary; roman and arabic numbering; biblatex IEEE; hyperlinks, bookmarks, language and title metadata; `\bsplaceholder` and `\bsPlaceholder`; provisional `\makecover`.
+- Not included yet, because the guarding QA Skill does not exist: boxes, tables, code listings (`qa-table`, `qa-code`), cover art (`qa-img`), BiDi layer (`qa-bidi`). Option `bidi` raises an error.
+- Packages added to `config/tex-packages.txt` through the explicit route: `lualatex-math` (required by `unicode-math`; found missing by the build).

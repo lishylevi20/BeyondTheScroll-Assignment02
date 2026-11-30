@@ -1,0 +1,12 @@
+font: LibertinusSans-Bold ext=cid subset=True tounicode=True
+font: LibertinusSerif-Regular ext=cid subset=True tounicode=True
+font: LibertinusSerif-Italic ext=cid subset=True tounicode=True
+font: LibertinusSerif-Bold ext=cid subset=True tounicode=True
+font: LibertinusSans-Regular ext=cid subset=True tounicode=True
+font: LibertinusMath-Regular ext=cid subset=True tounicode=True
+font: LibertinusMath-Regular ext=cid subset=True tounicode=True
+font: LibertinusMono-Regular ext=cid subset=True tounicode=True
+digits serif proportional: span(1x10)=35.51 span(8x10)=46.26 equal=False
+digits serif tabular: span(1x10)=45.86 span(8x10)=45.86 equal=True
+digits sans tabular: span(1x10)=45.86 span(8x10)=45.86 equal=True
+hebrew: forms=27 multiset_equal=True private_or_presentation=[]

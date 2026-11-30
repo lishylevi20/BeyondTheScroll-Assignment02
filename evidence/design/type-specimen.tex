@@ -1,0 +1,52 @@
+% Typography specimen for D-005 / D-013 / D-022. All numbers below are layout dummies, not data.
+% Build: pwsh -File scripts/build.ps1 -Document evidence/design/type-specimen.tex
+\listfiles
+\documentclass{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{fontspec,unicode-math,microtype,xcolor}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+  ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Numbers={Lining,Proportional}]
+\setsansfont{LibertinusSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+  ItalicFont=*-Italic,Numbers={Lining,Proportional}]
+\setmonofont{LibertinusMono-Regular.otf}[Scale=MatchLowercase]
+\setmathfont{LibertinusMath-Regular.otf}
+\newfontfamily\heb{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+  Script=Hebrew,Renderer=Node]
+\newfontfamily\hebsf{LibertinusSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+  Script=Hebrew,Renderer=Node]
+\newcommand\hebline[2]{\par{\textdirection 1 \noindent #1 #2\par}}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand\specheading[1]{\par\medskip{\sffamily\bfseries\fontsize{13.5}{17}\selectfont #1\par}}
+\begin{document}
+\fontsize{11}{15.5}\selectfont
+{\sffamily\bfseries\fontsize{20}{24}\selectfont Libertinus type specimen\par}
+Layout dummy text. Adolescents encounter feeds, messages and recommendations throughout the day;
+the interpretation of any association depends on design, sample and measure. Ligatures: office,
+affinity, fluffy. \textit{Italic for titles}, \textbf{bold for emphasis}, 0123456789.
+{\fontsize{9.5}{12}\selectfont Caption and source size 9.5/12: Figure 1. A layout dummy, 2019--2024.\par}
+{\fontsize{8.5}{10.5}\selectfont Floor size 8.5/10.5: running head and chart labels, 0123456789.\par}
+
+\specheading{Sans (headings, tables, charts)}
+\textsf{Evidence, Risks, Opportunities, and Digital Resilience 0123456789.}
+
+\specheading{Figures: lining proportional vs. lining tabular}
+\begin{tabular}{@{}ll@{}}
+Proportional & \addfontfeatures{Numbers={Lining,Proportional}}1111111111 \\
+             & \addfontfeatures{Numbers={Lining,Proportional}}8888888888 \\
+Tabular      & \addfontfeatures{Numbers={Lining,Tabular}}1111111111 \\
+             & \addfontfeatures{Numbers={Lining,Tabular}}8888888888 \\
+Sans tabular & \sffamily\addfontfeatures{Numbers={Lining,Tabular}}1111111111 \\
+             & \sffamily\addfontfeatures{Numbers={Lining,Tabular}}8888888888 \\
+\end{tabular}
+
+\specheading{Mathematics and code}
+\[ S_j = \sum_{i=1}^{n} w_i\, s_{ij}, \qquad \sum_{i=1}^{n} w_i = 1 \]
+{\ttfamily def score(weights, row): return sum(w * s for w, s in zip(weights, row))\par}
+
+\specheading{Hebrew (Renderer=Node), text-layer coverage}
+\hebline{\heb}{אבגדהוזחטיכךלמםנןסעפףצץקרשת}
+\hebline{\heb\bfseries}{אבגדהוזחטיכךלמםנןסעפףצץקרשת}
+\hebline{\hebsf}{אבגדהוזחטיכךלמםנןסעפףצץקרשת}
+\hebline{\hebsf\bfseries}{אבגדהוזחטיכךלמםנןסעפףצץקרשת}
+\hebline{\heb}{מילה באנגלית, נגן, ינשוף; שלום עולם}
+\end{document}

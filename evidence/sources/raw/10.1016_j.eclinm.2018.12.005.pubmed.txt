@@ -1,0 +1,41 @@
+1. EClinicalMedicine. 2019 Jan 4;6:59-68. doi: 10.1016/j.eclinm.2018.12.005. 
+eCollection 2018 Dec.
+
+Social Media Use and Adolescent Mental Health: Findings From the UK Millennium 
+Cohort Study.
+
+Kelly Y(1), Zilanawala A(1), Booker C(2), Sacker A(1).
+
+Author information:
+(1)Research Department of Epidemiology and Public Health, University College 
+London, 1-19 Torrington Place, London WC1E 7HB, United Kingdom.
+(2)Institute for Social and Economic Research (ISER), University of Essex, 
+Wivenhoe Park, Colchester, Essex CO4 3SQ, United Kingdom.
+
+BACKGROUND: Evidence suggests social media use is associated with mental health 
+in young people but underlying processes are not well understood. This paper i) 
+assesses whether social media use is associated with adolescents' depressive 
+symptoms, and ii) investigates multiple potential explanatory pathways via 
+online harassment, sleep, self-esteem and body image.
+METHODS: We used population based data from the UK Millennium Cohort Study on 
+10,904 14 year olds. Multivariate regression and path models were used to 
+examine associations between social media use and depressive symptoms.
+FINDINGS: The magnitude of association between social media use and depressive 
+symptoms was larger for girls than for boys. Compared with 1-3 h of daily use: 3 
+to < 5 h 26% increase in scores vs 21%; ≥ 5 h 50% vs 35% for girls and boys 
+respectively. Greater social media use related to online harassment, poor sleep, 
+low self-esteem and poor body image; in turn these related to higher depressive 
+symptom scores. Multiple potential intervening pathways were apparent, for 
+example: greater hours social media use related to body weight dissatisfaction 
+(≥ 5 h 31% more likely to be dissatisfied), which in turn linked to depressive 
+symptom scores directly (body dissatisfaction 15% higher depressive symptom 
+scores) and indirectly via self-esteem.
+INTERPRETATION: Our findings highlight the potential pitfalls of lengthy social 
+media use for young people's mental health. Findings are highly relevant for the 
+development of guidelines for the safe use of social media and calls on industry 
+to more tightly regulate hours of social media use.
+FUNDING: Economic and Social Research Council.
+
+DOI: 10.1016/j.eclinm.2018.12.005
+PMCID: PMC6537508
+PMID: 31193561

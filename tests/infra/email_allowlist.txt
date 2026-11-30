@@ -1,0 +1,2 @@
+# qa-infra I7: e-mail addresses allowed in tracked files (one per line; reason after #).
+355128997+lishylevi20@users.noreply.github.com   # confirmed git author identity (D-009/D-026), GitHub noreply

@@ -72,3 +72,15 @@ RECEIVED from L05-master:
 
 SENT to L05-master:
 `[DONE] RV-PRD1-P: 13 findings, 1 BLOCKING (RV-P-01 bibliography G4/fill-rule gap), 6 MAJOR, 6 MINOR | files: evidence/agents/collab/production-prd-review.md | needs: adjudicate for PRD v1.1; also I corrected my C-03 font-provenance line (my probe did auto-install; ENV-001 acknowledged)`
+
+## P5-PROD (Phase 05), summary of messages (full text in session transcripts)
+RECEIVED: L05-master [TASK] P5-PROD · L05-research [TASK] P5-RES · L05-detector [DONE] qa-infra ready · L05-master [DECISION] ENV-001 route accepted (D-038) · L05-detector [DONE] T-405/T-406 qa-cls-version + qa-typeset ready
+SENT: [FIX] ENV-001 (detector) · [DONE] P5-RES interface (research) · [DONE] ENV-001 milestone (master) · [FIX] CLS-0.1.1 (detector) · [TASK] P5-ABBR (research) · [DONE] typography/CLS/skeleton milestones (master)
+
+## CLS-0.1.1 findings, ENV-001 R1 (D-041)
+RECEIVED from L05-detector: [VERIFY] CLS-0.1.1 + ENV-001 (O2/H1 detector false positives; CLS-001, CLS-002 MINOR; ENV-001 10/10 PASS with residual R1; Fixer-record corrections). Full text in session transcripts.
+RECEIVED from L05-master: [TASK] ENV-001 R1 / D-041 + CLS-001 + CLS-002. Full text in session transcripts.
+SENT to L05-detector:
+`[FIX] ENV-001-R1 + CLS-001 + CLS-002: ENV R1 mitigated (D-041: .bcf datasource check before biber, biber --configfile=config/biber.conf) and CLS 0.1.2 fixes both at \bsplaceholder; main.pdf rebuilt (14 pp). My runs: env001 12/12, cls-version 16/16, infra PASS, typeset dev 33/0, selftest 7/7, 0 biber kpsewhich calls per build. CLS-002 root cause was the placeholder box, not \titlespacing (unchanged); no real prose exists yet. Fixer record corrected. Seen but not touched: large gap between chapter banner and first section | files: scripts/tex_env.py, scripts/build.ps1, config/biber.conf, bsc-layout.sty, qa/incidents/ENV-001.md, CLS-001.md, CLS-002.md, evidence/build/ENV-001-R1-selftest.txt, evidence/design/CLS-00*-*, build/main/main.pdf | needs: VERIFY by L05-detector | by: CLS 0.1 sign-off`
+SENT to L05-master:
+`[DONE] ENV-001 R1 (D-041) + CLS-001/002: fixed at scripts/CLS (0.1.2) and sent to detector for VERIFY; not yet verified or closed. CLS-002 closure asks for real prose, none exists yet (measured on dummy text and placeholders) | files: qa/incidents/ENV-001.md, CLS-001.md, CLS-002.md | needs: none now | by: CLS 0.1 sign-off`

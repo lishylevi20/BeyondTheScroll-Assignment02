@@ -1,0 +1,53 @@
+ENV-001 independent verification (L05-detector, 2026-11-30, model differs from the fixer's, D-011)
+Criterion: D-038 (process-scoped lualatex --disable-installer + tex_env preflight/verify + logged Provision).
+
+1. Regression test: tests/env/check_env001.py -> qa/out/qa-env001/report.md
+   Result: PASS (10/10). Copy of the report follows.
+# qa-env001: PASS
+
+mode=dev target=ENV-001 / D-038 generated=2026-11-30T16:50:43+02:00
+
+| Status | Severity | Check | Page | Location | Message | Rule |
+|---|---|---|---|---|---|---|
+| PASS | BLOCKING | E1-flag |  | scripts/build.ps1 | build.ps1 $latexArgs contains --disable-installer | D-038 |
+| PASS | MAJOR | E1-stdin |  | scripts/build.ps1 | every step runs with stdin closed (no prompt) | D-038 |
+| PASS | BLOCKING | E1-gates |  | scripts/build.ps1 | preflight before and verify --since after every build | D-038 |
+| PASS | MAJOR | E1-provision-logged |  | scripts/tex_env.py | explicit Provision writes evidence/build/provision.log | D-038 |
+| PASS | BLOCKING | E2-no-install |  | probe_12many.tex | 12many: lualatex exit 1, install records 93->93, installed afterwards: False | D-038 (prevented) |
+| PASS | BLOCKING | E2-no-install |  | probe_aboensis.tex | aboensis: lualatex exit 1, install records 93->93, installed afterwards: False | D-038 (prevented) |
+| PASS | BLOCKING | E3-verify-positive |  |  | verify on a log dir with no install: exit 0 | D-038 |
+| PASS | BLOCKING | E3-verify-negative |  |  | verify on a planted package-manager install after --since: exit 1 | D-038 |
+| PASS | MAJOR | E4-biber-residual |  |  | biber spawned plain kpsewhich 8x (no installer switch exists for it): install via a .bib/biber.conf name owned by an uninstalled package is NOT prevented; build verify runs after biber and fails the build on it: True | D-038 accepted residual |
+| PASS | BLOCKING | E5-i9-detects |  |  | qa-infra selftest: selftest: PASS (12/12) | D-038 (detected afterwards) |
+
+2. Bypass probes (build/L05-detector/env001/, commands run with stdin = NUL)
+   a_sty.tex   \usepackage{12many} (package NOT installed)          lualatex --disable-installer: exit 1 in 1 s, "File 12many.sty not found", no install
+   b_font.tex  fontspec \setmainfont{Aboensis-Regular.otf} (NOT installed): exit 1 in 9 s, fontspec error, no install
+   c_bib.tex   biblatex + \addbibresource{l05-zz-probe-nonexistent.bib}: lualatex exit 0; biber exit 2 "Cannot find"
+               MiKTeX install records, all logs: 93 before, 93 after.
+   kpsewhich.log during the biber run (verbatim):
+     2026-11-30 16:43:02,285+0200 INFO  kpsewhich - this process (2648) started by biber ... command line: kpsewhich biber.conf
+     2026-11-30 16:43:03,028+0200 INFO  kpsewhich - this process (7064) started by biber ... command line: kpsewhich l05-zz-probe-nonexistent.bib
+   => biber (which build.ps1 starts directly, with no installer switch) spawns plain kpsewhich for biber.conf on every run,
+      and for every data source not found locally. Under [MPM]AutoInstall=1, kpsewhich is the mechanism behind 27 historic
+      silent installs (evidence/env/ENV-001-kpsewhich-installs.txt). A .bib name owned by an uninstalled package
+      (for example abntex2-options.bib -> package abntex2) would therefore be installed during a build.
+      NOT exercised on purpose: it would modify the user's TeX tree. Status: path CONFIRMED, install PLAUSIBLE.
+      Mitigation present: build verify --since runs after biber and fails the build on any install record (E3, E4).
+   Historic kpsewhich parents in kpsewhich.log: pwsh 58, biber 8, python 6.
+   Not tested: format regeneration (initexmf/makefmt spawned by the engine); scripts/charts/make_all.py (does not exist yet).
+
+3. Is qa-infra I9 detection real?  Yes, after detector defect QA-I9-01 was fixed today. The first I9 regex required
+   "triggered by" and would have MISSED package-manager or explicit records such as
+   "miktex.packagemanager - installing package lualatex-math" (miktex.log 16:16:52). Fixed in tests/qa_lib.py INSTALL_RE.
+   Regression case 12 added, and the self-test passes 12/12. Real repo: 93 install records, 0 unlisted (79 listed).
+   Limits: it reads only the per-user log dir %LOCALAPPDATA%\MiKTeX\miktex\log. Admin-scope installs or deleted logs escape it.
+   The oldest kpsewhich.log line is 2026-11-30 09:03:47. No rotation was observed, but none is guaranteed.
+
+4. Fixer-record discrepancies (documentation, MINOR):
+   - The "Fix (by Fixer)" section says "Provision mode was not exercised". However, evidence/build/provision.log records
+     "2026-11-30 16:16:56 explicit install lualatex-math: exit 0", and miktex.log 16:16:45 shows
+     "miktex packages install lualatex-math" started by python.
+   - The Fix section says the manifest has 60 packages; config/tex-packages.txt now lists 79.
+5. Detector's own tooling: tests/typeset/check_typeset.py _font() called kpsewhich, an ad-hoc auto-install path.
+   It now reads the MiKTeX font tree directly. Production reported the same issue in its CLS-0.1.1 message.

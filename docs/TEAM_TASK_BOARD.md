@@ -18,4 +18,7 @@ Status: TODO · IN PROGRESS · REVIEW · DONE · BLOCKED. Maintained by L05-mast
 | RT-PRD1 | detector | Red team PRD v1.0 (resumed after ENOTFOUND) | PRD v1.0 | `collab/detector-prd-review.md` | 22 findings | DONE | master |
 | RV-PRD1-R/P | research / production | Domain reviews PRD v1.0 | PRD v1.0 | `collab/research-prd-review.md`, `collab/production-prd-review.md` | 13 + 13 findings | DONE | master |
 | T-304 | master | PRD v1.1 (48 findings adjudicated) | reviews | `PRD.md`, `docs/PRD_REVIEW_HISTORY.md` | Every finding decided with a reason | REVIEW | detector (RT-PRD1-F) |
+| P5-DET | detector | Phase 05: 8 QA Skills in TODO order (T-401 first), BiDi failing tests before fixes, independent verification and visual QA | — | `.claude/skills/qa-*`, `tests/`, `qa/` | Every Skill has a failing and a passing fixture | IN PROGRESS | master |
+| P5-PROD | production | Phase 05: ENV-001 fix, typography tests, CLS 0.x, cover, skeleton, build scripts, charts, BIDI fixes, showcase, BiDi validation, capacity report | Skills ready | CLS + docs + PDFs + previews | Detector VERIFY | IN PROGRESS | detector |
+| P5-RES | research | Phase 05: content spec, skeleton text files, references.bib (5 verified sources) | — | `docs/CONTENT_SPEC.md`, `chapters/`, `frontmatter/`, `references.bib` | Spec matches the budget; no padding | IN PROGRESS | detector |
 | ENV-001 | detector (register) / production (fix) | Silent MiKTeX auto-installs | — | `qa/incidents/ENV-001.md` | See TODO T-402/T-403 | OPEN (registered; fix waits for CLS stage 1 + D-028) | detector |

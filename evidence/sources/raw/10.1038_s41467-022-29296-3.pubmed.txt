@@ -1,0 +1,39 @@
+1. Nat Commun. 2022 Mar 28;13(1):1649. doi: 10.1038/s41467-022-29296-3.
+
+Windows of developmental sensitivity to social media.
+
+Orben A(1), Przybylski AK(2), Blakemore SJ(3)(4), Kievit RA(5)(6).
+
+Author information:
+(1)MRC Cognition and Brain Sciences Unit, University of Cambridge, Cambridge, 
+UK. [e-mail removed].
+(2)Oxford Internet Institute, University of Oxford, Oxford, UK.
+(3)Department of Psychology, University of Cambridge, Cambridge, UK.
+(4)Institute of Cognitive Neuroscience, University College London, London, UK.
+(5)MRC Cognition and Brain Sciences Unit, University of Cambridge, Cambridge, 
+UK.
+(6)Cognitive Neuroscience Department, Donders Institute for Brain, Cognition and 
+Behavior, Radboud University Medical Center, Nijmegen, The Netherlands.
+
+The relationship between social media use and life satisfaction changes across 
+adolescent development. Our analyses of two UK datasets comprising 84,011 
+participants (10-80 years old) find that the cross-sectional relationship 
+between self-reported estimates of social media use and life satisfaction 
+ratings is most negative in younger adolescents. Furthermore, sex differences in 
+this relationship are only present during this time. Longitudinal analyses of 
+17,409 participants (10-21 years old) suggest distinct developmental windows of 
+sensitivity to social media in adolescence, when higher estimated social media 
+use predicts a decrease in life satisfaction ratings one year later (and 
+vice-versa: lower estimated social media use predicts an increase in life 
+satisfaction ratings). These windows occur at different ages for males (14-15 
+and 19 years old) and females (11-13 and 19 years old). Decreases in life 
+satisfaction ratings also predicted subsequent increases in estimated social 
+media use, however, these were not associated with age or sex.
+
+© 2022. The Author(s).
+
+DOI: 10.1038/s41467-022-29296-3
+PMCID: PMC8960761
+PMID: 35347142 [Indexed for MEDLINE]
+
+Conflict of interest statement: The authors declare no competing interests.

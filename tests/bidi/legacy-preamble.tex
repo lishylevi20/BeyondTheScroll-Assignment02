@@ -1,0 +1,13 @@
+% Legacy baseline for tests/bidi-stress-test.tex: the language/font configuration of the Phase 01 smoke
+% test in which BIDI-001 and BIDI-002 were found (evidence/bidi/BIDI-001-source.tex lines 5-13).
+% Detector-owned test fixture; NOT a product file. qa-bidi must FAIL on the PDF built with it.
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\setmainfont{Georgia}
+\setmonofont{Consolas}
+\newfontfamily\hebrewfont[Script=Hebrew]{David}
+\newfontfamily\hebrewfontsf[Script=Hebrew]{Arial}
+\newfontfamily\hebrewfonttt[Script=Hebrew]{Arial}

@@ -35,6 +35,13 @@ A file is written only by its owner. Anyone else sends the owner a request. Only
 | `qa/incidents/<ID>.md` → section "Fix (by Fixer)" | assigned Fixer | append-only; status changes belong to the detector |
 | `.claude/skills/` (role Skills), `.claude/agents/` | master | |
 | `build/` | production (full builds) | others use `build/<session>/` for small tests |
+| **Phase 05 additions (D-034)** | | |
+| `bsc-*.sty`, `config/metadata.tex`, `config/tex-packages.txt`, `tests/template-demo.tex` (showcase, a production document placed in `tests/` per the brief), `scripts/build.ps1`, `scripts/clean.ps1`, `scripts/charts/`, `scripts/cover/` | production | |
+| `docs/DESIGN_SYSTEM.md`, `docs/CLS_DOCUMENTATION.md`, `docs/CLS_CHANGELOG.md`, `docs/BUILD_INSTRUCTIONS.md` | production | template documentation (HB-09); exception to `docs/*` = master |
+| `evidence/design/`, `evidence/build/` | production | curated renders and build logs it produces |
+| `tests/bidi-stress-test.tex` and every other regression fixture, `evidence/qa/`, `evidence/bidi/` (new files) | detector | regression fixtures are written by the detector **before** the fix |
+| `docs/CONTENT_SPEC.md` | research | chapter content specification (headings, word budgets, components) |
+| `config/page-budget.json` | master | |
 
 ## Independence rules
 - The Fixer never sets an incident to CLOSED. The Detector never edits product files.

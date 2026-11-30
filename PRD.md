@@ -27,7 +27,7 @@ Adolescent social-media use is often discussed as if it were simply harmful; a v
 
 **Flagship and anchor papers** (verified by research: DOI resolved, abstract read):
 - **FP-1** Orben et al. 2022, *Nat. Commun.*, DOI 10.1038/s41467-022-29296-3. This is the flagship; a full-text read is required.
-- **FP-2** Kelly et al. 2019, *EClinicalMedicine*, DOI 10.1016/j.eclinm.2018.12.005.
+- **FP-2** Kelly et al. 2018 (issue dated Dec 2018 per the verified record; key `kelly2018social`), *EClinicalMedicine*, DOI 10.1016/j.eclinm.2018.12.005.
 - **FP-3** Orben & Przybylski 2019, *Nat. Hum. Behav.*, DOI 10.1038/s41562-018-0506-1.
 
 ## 5. Project objectives
@@ -122,9 +122,9 @@ Every chapter starts on a new page (B p.78). Budgets are in whole pages. At most
 | 7–10 | 4 | Ch. 2 Literature review | Sub-budgets **net of floats**: search method ½ p · thematic critical review 2 p (incl. evidence-map figure + 1 box) · flagship paper FP-1 1 p (incl. 1 box) · knowledge gap ½ p | Evidence-map figure, 2 boxes |
 | 11–14 | 4 | Ch. 3 Multidimensional impacts | Six blocks (≈170 words each) using the active/passive and individual-difference lenses; quantitative evidence | **The** O1 evidence table (design-tagged), a per-study interval plot, ≤ 1 further figure from verified data only, 1 box |
 | 15–16 | 2 | Ch. 4 Existing solutions and landscape | Market and technology review (standing in for handbook Part A market research); algorithmic recommendation systems | 1 comparison table, 1 box |
-| 17–18 | 2 | Ch. 5 Design alternatives and decision analysis | A1–A6; criteria and weights; equation; matrix; sensitivity; ≤ 15-line Python listing computing $S_j$ | Matrix table (weights row), sensitivity figure, 1 listing |
+| 17–18 | 2 | Ch. 5 Design alternatives and decision analysis | A1–A6; criteria and weights; equation; matrix; sensitivity; ≤ 15-line Python listing computing $S_j$ | Matrix table (weights row), sensitivity figure, 1 listing, 1 `bsmethod` box (§5.2) |
 | 19–20 | 2 | Ch. 6 Digital Balance Framework | Disclaimer; 3 layers; architecture and data-flow diagram; privacy-by-design mechanisms | 2 TikZ diagrams, 1 box |
-| 21–22 | 2 | Ch. 7 Implementation roadmap | Gantt with WBS codes; compact RACI; risk matrix (handbook Part A WBS and risks) | 3 floats |
+| 21–22 | 2 | Ch. 7 Implementation roadmap | Gantt with WBS codes; compact RACI; risk matrix (handbook Part A WBS and risks) | 3 floats, 1 `bsrecommend` box (§7.1) |
 | 23 | 1 | Ch. 8 Conclusions | Answers to RQ1–3, recommendations, limitations (3-row table: evidence, framework, method), future research | Limitations table (no box) |
 | 24–25 | 2 | Bibliography | IEEE. Sized from the verified set; no count target; rule BIB-FIT | — |
 | **Σ** | **25** | | | |
@@ -191,7 +191,7 @@ DOC-P8 (population), **DOC-P9** (labelling rules L1–L7), **DOC-P10** (source-q
 - **Engine and sequence:** LuaLaTeX (MiKTeX) → biber → LuaLaTeX ×2 (TEC-01, WF-07).
 - **Class structure:** `beyondscroll.cls` with options `english` | `bidi`. Modules: `bsc-colors`, `bsc-fonts`, `bsc-layout`, `bsc-boxes`, `bsc-floats`, `bsc-bidi` and `bsc-repro`.
 - **Build stages:** six stages (HB-09), versioned 0.1–0.6, then 1.0.0 at freeze. A readable command help file is provided.
-- **Packages:** listings with no shell-escape. Package installs are explicit and logged in the tracked `tex-packages.txt`. Preflight fails if a package is missing or if AutoInstall ≠ 0. AutoInstall = 0 changes the user's MiKTeX configuration and **reverses D-002**, so it is a human decision (D-028) at CLS stage 1 (REP-P3, ENV-001).
+- **Packages (amended by D-038):** listings with no shell-escape. Every build pass runs `lualatex --disable-installer`, a process-scoped and documented MiKTeX engine option, so no package can be installed during a build and the build cannot hang on a prompt. `config/tex-packages.txt` (60 packages, with version, digest and engine versions) is tracked. The `scripts/tex_env.py` gates (`preflight`, `verify`) fail on a missing or changed package, on any install since the build started, and on any loaded file outside the manifest. Explicit `Provision` mode is the only route for installs, and it is logged. The user-wide `[MPM]AutoInstall` setting is **left unchanged**: D-028 is no longer required (REP-P3, ENV-001).
 - **Build success:** 0 lines starting with `!`; 0 undefined references or citations; 0 overfull boxes > 1 pt; 0 `Missing character`; 0 "labels may have changed"/rerun warnings.
 
 ## 15. LTR, RTL and BiDi requirements
@@ -270,7 +270,7 @@ QA reports cite page numbers, exact text and the rule broken. "I checked" is not
 
 ## 20. Reproducibility requirements (WF-06, REP-P1…P3)
 - **Clean-clone build:** `scripts/repro.ps1` makes two fresh clones in different folders. For each, it creates `.venv` from `requirements.txt`, regenerates the figures and builds. The figure and PDF hashes must be equal. The claim is **same-machine** reproducibility. A build on a second machine or account is SHOULD (H3b) and depends on D-008.
-- **Pinned inputs:** a tracked `SOURCE_DATE_EPOCH` constant; pinned Python dependencies (`requirements.txt`); `tex-packages.txt` plus a font list, checked against `\listfiles`; AutoInstall = 0 (D-028).
+- **Pinned inputs:** a tracked `SOURCE_DATE_EPOCH` constant; pinned Python dependencies (`requirements.txt`); `config/tex-packages.txt` plus font ownership, checked against `\listfiles` and the recorder file; every pass run with `--disable-installer` (D-038).
 - **Python execution:** `.venv` only, with `-I` for untrusted input.
 - **Manifest:** a figure manifest; generators are re-run, never hand-edited.
 

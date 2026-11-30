@@ -1,0 +1,25 @@
+% Beyond the Scroll: root document. Build: pwsh -File scripts/build.ps1
+% Text lives in frontmatter/ and chapters/; every presentation rule lives in beyondscroll.cls.
+\documentclass[english]{beyondscroll}
+\addbibresource{references.bib}
+
+\begin{document}
+\bsfrontmatter
+\makecover
+\bsexecutivesummary{frontmatter/summary}
+\bscontents
+\bslists{frontmatter/abbreviations.tex}
+
+\bsmainmatter
+\input{chapters/ch1}
+\input{chapters/ch2}
+\input{chapters/ch3}
+% chapters/ch3-reserve is included only if DECISION_LOG records a BIB-FIT activation.
+\input{chapters/ch4}
+\input{chapters/ch5}
+\input{chapters/ch6}
+\input{chapters/ch7}
+\input{chapters/ch8}
+
+\bsbibliography
+\end{document}

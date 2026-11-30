@@ -1,0 +1,5 @@
+11on15 (body, proposed): words/page=512 median chars/line=100
+11on15.5 (body, proposed): words/page=496 median chars/line=100
+11on16: words/page=485 median chars/line=100
+11on20.4 (one-and-a-half spacing): words/page=382 median chars/line=100
+12on21.75 (handbook upper): words/page=355 median chars/line=91
