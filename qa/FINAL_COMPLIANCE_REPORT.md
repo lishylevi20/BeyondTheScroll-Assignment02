@@ -2,10 +2,10 @@
 
 **Author:** L05-detector, independent QA. **Date:** 2026-11-30. **Basis:** `docs/REQUIREMENTS_TRACEABILITY.md`.
 **Target:**
-- RC4, commit 43eebaa: report `release/Beyond_the_Scroll_Final_Report.pdf`, sha256 `0647294296b64686…b891`, 25 pp, CLS 1.0.0. The full red team ran on RC3; RC4 differs only on pp. 7–8, which were re-rendered and checked.
+- RC5, commit bc43325: report `release/Beyond_the_Scroll_Final_Report.pdf`, sha256 `34c6bbd49bd8598e…8149`, 25 pp, CLS 1.0.0. The full red team ran on RC3. RC4 changed only pp. 7–8 and RC5 only p. 8; each delta was re-rendered and checked.
 - `release/bidi-validation.pdf`, sha256 `ced94a46…`, 10 pp (D-048 re-flow).
 
-**Verdict: RELEASABLE (detector), RC4 at 43eebaa. The remaining step is human-only: SUB-01 (repository and lecturer access).** qa-super release run on RC4: 24/0, all 8 Skills PASS (`evidence/qa/2026-11-30-qa-super-release-RC4.md`).
+**Verdict: RELEASABLE (detector), RC5 at bc43325. The remaining step is human-only: SUB-01 (repository and lecturer access).** qa-super release run on RC5: 23/0, all 8 Skills PASS (`evidence/qa/2026-11-30-qa-super-release-RC5.md`). The DOI check ran online on RC4 (24/0); the bibliography is unchanged since.
 
 Statuses:
 - **PASS:** verified by the detector, with the evidence path given.
@@ -20,7 +20,7 @@ Statuses:
 |---|---|---|---|
 | REL-001 | **CLOSED (RC4).** CLS 1.0.0 in both build logs; qa-cls-version release 26/0 | L05-production | `evidence/qa/2026-11-30-qa-super-release-RC4.md` |
 | CONTENT-001 | **CLOSED (RC4).** The values are now in Table 3.1 and §3.1 (pp. 7–8 rendered) | L05-research → production | `qa/incidents/CONTENT-001.md`, `evidence/qa/2026-11-30-qa-super-content-RC3.md` |
-| T-705 | **CLOSED (RC4).** Two clones IDENTICAL for both PDFs. The detector checked the clone hashes against the committed release files `git show 43eebaa:release/*.pdf` (0647294296b64686… and ced94a462f601466…): equal. Limit: same machine only | L05-production | `evidence/repro/repro-43eebaa.md` |
+| T-705 | **CLOSED (RC5).** Two clones IDENTICAL for both PDFs. The detector checked the clone hashes against `git show bc43325:release/*.pdf` (34c6bbd49bd8598e… and ced94a462f601466…): equal. Limit: same machine only. The RC4 record (`repro-43eebaa.md`) is superseded | L05-production | `evidence/repro/repro-bc43325.md` |
 
 ## 2. Lecturer requirements (A, M), mandatory and excellence
 | ID | Status | Evidence / note |
@@ -41,7 +41,7 @@ Statuses:
 | WF-02, SK-00…SK-08 | PASS | All 8 Skills have a SKILL.md and an executable. Self-tests: qa-infra 17/17, qa-cls-version 8/8, qa-typeset 25/25, qa-bidi 13/13, qa-table 9/9, qa-code 11/11, qa-img 9/9, qa-super 8/8. qa-super release run on RC4: all 8 PASS (24/0) |
 | WF-03, WF-10 | PASS | `prompts/` archive (10 files) |
 | WF-04, WF-09 | PASS | Fixes made at the mechanism: BIDI-001/002 in `bsc-bidi.sty` and the font, CLS-001/002 in `bsc-layout.sty`, ENV-001 in the build. Detector defects were fixed in the Skills with regression cases: QA-I9-01, the qa-bidi c1-17p region and G2 punctuation, QA-T4-01 (`\&`), QA-N6-01 (abbreviated criteria) |
-| WF-06 | PASS (same machine) | T-705 on 43eebaa: IDENTICAL, equal to `release/`. A second machine was not tested |
+| WF-06 | PASS (same machine) | T-705 on bc43325: IDENTICAL, equal to `release/`. A second machine was not tested |
 | WF-07 | PASS | Sequence lualatex → biber → lualatex ×2 (ENV-001 E6 checks the biber call) |
 | WF-08, WF-11 | NOT RE-VERIFIED | Process history (git log) |
 | SUB-01 | HUMAN ACTION REQUIRED | Create or share the GitHub repo and grant lecturer access (iron law 8). The lecturer address is allowlisted only in `prompts/**` (D-047, active) |
@@ -89,8 +89,8 @@ Statuses:
 | PROC-P1, PROC-P2 | PASS | Detector ≠ Fixer held for every incident; all 8 Skills present |
 
 ## 6. Minor items (listed, not blocking)
-1. In Figure 3.1, Panel B's caption says "internalising problems", but it also plots the comorbid rows (still present in RC4).
-2. The chart labels use US spelling ("Internalizing"); the text uses British spelling ("internalising").
+1. Fixed in RC5: the Figure 3.1 Panel B caption now covers "internalising problems, alone and with externalising problems" (`evidence/qa/2026-11-30-RC5-p8-fig3.1.png`).
+2. Fixed in RC5: the chart labels are British ("Internalising"), converted for display in `scripts/charts/bsc_style.py`; the CSV keeps the source wording.
 3. In Listing 5.1, the docstring on line 19 wraps with ↪ (legible).
 4. `scripts/cover/make_readme_images.py:82` has a hard-coded `#9AA0A6` (README image only).
 5. BIDI-003 (WONTFIX), see DOC-07.

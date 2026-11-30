@@ -121,3 +121,11 @@ SENT: [DONE] RC4 (master, detector)
 ## Binding T-705
 RECEIVED: L05-master [TASK] binding T-705 on 43eebaa
 SENT: [DONE] binding T-705, identical (master, detector)
+
+## RC5, summary of messages (full text in session transcripts)
+RECEIVED: L05-master [TASK] RC5 - L05-research [DONE] FIG31-CAP
+SENT: [DONE] RC5 (master, detector)
+
+## Binding T-705 (RC5)
+RECEIVED: L05-master [TASK] binding T-705 on bc43325
+SENT: [DONE] identical (master, detector)

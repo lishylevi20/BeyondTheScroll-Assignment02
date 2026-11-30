@@ -97,3 +97,5 @@ Note: a "success" delivery result means the message reached the peer's inbox. It
 | 73 | RECV | L05-production | `[DONE]` RC4: CLS 1.0.0, report 06472942… | n/a |
 | 74 | RECV | L05-master | `[VERIFY]` RC4 at 43eebaa: verify the deltas | n/a |
 | 75 | RECV | L05-production | `[DONE]` T-705 on 43eebaa IDENTICAL | n/a |
+| 76 | RECV | L05-production / L05-master | `[DONE]` RC5 34c6bbd4… / `[VERIFY]` RC5 at bc43325 (caption and British labels) | n/a |
+| 77 | RECV | L05-production | `[DONE]` T-705 on bc43325 IDENTICAL | n/a |
