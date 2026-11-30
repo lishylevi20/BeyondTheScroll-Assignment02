@@ -2,10 +2,10 @@
 
 **Author:** L05-detector, independent QA. **Date:** 2026-11-30. **Basis:** `docs/REQUIREMENTS_TRACEABILITY.md`.
 **Target:**
-- RC3 report `release/Beyond_the_Scroll_Final_Report.pdf`, sha256 `d9871f3285872c64…`, 25 pp, CLS 0.6.1.
+- RC4, commit 43eebaa: report `release/Beyond_the_Scroll_Final_Report.pdf`, sha256 `0647294296b64686…b891`, 25 pp, CLS 1.0.0. The full red team ran on RC3; RC4 differs only on pp. 7–8, which were re-rendered and checked.
 - `release/bidi-validation.pdf`, sha256 `ced94a46…`, 10 pp (D-048 re-flow).
 
-**Verdict: NOT YET RELEASABLE. Two items are open (§1).** Every other mandatory item is PASS or needs human action. After RC4, the detector re-checks only the open items, the pages that changed and T-705.
+**Verdict: RELEASABLE (detector), RC4 at 43eebaa. The remaining step is human-only: SUB-01 (repository and lecturer access).** qa-super release run on RC4: 24/0, all 8 Skills PASS (`evidence/qa/2026-11-30-qa-super-release-RC4.md`).
 
 Statuses:
 - **PASS:** verified by the detector, with the evidence path given.
@@ -18,9 +18,9 @@ Statuses:
 ## 1. Open blockers (must close before release)
 | ID | Finding | Owner | Evidence |
 |---|---|---|---|
-| REL-001 | qa-cls-version V7 (release): the class is 0.6.1, but the release requires a frozen ≥ 1.0.0 (PRD §14) | L05-production | `qa/out/qa-cls-version/report.md` |
-| CONTENT-001 | `fig:intervals` prints Riehm RRR 2.01 and 2.44, which are absent from the text (HB-10, CLAUDE.md). Research reports a fix in `chapters/ch3.tex`; it needs the RC4 rebuild, then a detector VERIFY | L05-research → production | `qa/incidents/CONTENT-001.md`, `evidence/qa/2026-11-30-qa-super-content-RC3.md` |
-| T-705 | The reproducibility record covers 4df58f4 (RC2); the record itself is consistent with git (the hashes match the committed PDFs). It must be re-run on the final RC4 | L05-production | `evidence/repro/repro-4df58f4.md` |
+| REL-001 | **CLOSED (RC4).** CLS 1.0.0 in both build logs; qa-cls-version release 26/0 | L05-production | `evidence/qa/2026-11-30-qa-super-release-RC4.md` |
+| CONTENT-001 | **CLOSED (RC4).** The values are now in Table 3.1 and §3.1 (pp. 7–8 rendered) | L05-research → production | `qa/incidents/CONTENT-001.md`, `evidence/qa/2026-11-30-qa-super-content-RC3.md` |
+| T-705 | **CLOSED (RC4).** Two clones IDENTICAL for both PDFs. The detector checked the clone hashes against the committed release files `git show 43eebaa:release/*.pdf` (0647294296b64686… and ced94a462f601466…): equal. Limit: same machine only | L05-production | `evidence/repro/repro-43eebaa.md` |
 
 ## 2. Lecturer requirements (A, M), mandatory and excellence
 | ID | Status | Evidence / note |
@@ -38,10 +38,10 @@ Statuses:
 | TEC-03, TEC-04 | PASS | `main.tex` plus `chapters/ch1–8.tex` (included-file resolution, qa-table / qa-code) |
 | TEC-06…TEC-09 | PASS | PRD, PLAN, TODO and README present (qa-infra I1, release 34/0) |
 | WF-01, WF-05 | PASS | qa-infra I1–I6 |
-| WF-02, SK-00…SK-08 | PASS | All 8 Skills have a SKILL.md and an executable. Self-tests: qa-infra 17/17, qa-cls-version 8/8, qa-typeset 25/25, qa-bidi 13/13, qa-table 9/9, qa-code 11/11, qa-img 9/9, qa-super 8/8. In the qa-super release run, 7 of 8 PASS; qa-cls-version FAILs (REL-001) |
+| WF-02, SK-00…SK-08 | PASS | All 8 Skills have a SKILL.md and an executable. Self-tests: qa-infra 17/17, qa-cls-version 8/8, qa-typeset 25/25, qa-bidi 13/13, qa-table 9/9, qa-code 11/11, qa-img 9/9, qa-super 8/8. qa-super release run on RC4: all 8 PASS (24/0) |
 | WF-03, WF-10 | PASS | `prompts/` archive (10 files) |
 | WF-04, WF-09 | PASS | Fixes made at the mechanism: BIDI-001/002 in `bsc-bidi.sty` and the font, CLS-001/002 in `bsc-layout.sty`, ENV-001 in the build. Detector defects were fixed in the Skills with regression cases: QA-I9-01, the qa-bidi c1-17p region and G2 punctuation, QA-T4-01 (`\&`), QA-N6-01 (abbreviated criteria) |
-| WF-06 | FAIL until T-705 is re-run | See §1 |
+| WF-06 | PASS (same machine) | T-705 on 43eebaa: IDENTICAL, equal to `release/`. A second machine was not tested |
 | WF-07 | PASS | Sequence lualatex → biber → lualatex ×2 (ENV-001 E6 checks the biber call) |
 | WF-08, WF-11 | NOT RE-VERIFIED | Process history (git log) |
 | SUB-01 | HUMAN ACTION REQUIRED | Create or share the GitHub repo and grant lecturer access (iron law 8). The lecturer address is allowlisted only in `prompts/**` (D-047, active) |
@@ -67,7 +67,7 @@ Statuses:
 | HB-07 | PASS | Render review: third person throughout |
 | HB-08 | PASS | No manual reversal; the CLS direction layer (qa-bidi) |
 | HB-09, HB-15 | PASS | Version and changelog checked (qa-cls-version V5–V6); two document types from one class |
-| HB-10 | FAIL until CONTENT-001 is verified | Provenance and staleness PASS (qa-img G2–G4) |
+| HB-10 | PASS | CONTENT-001 CLOSED (N6 PASS); provenance and staleness PASS (qa-img G2–G4) |
 | HB-11 | PASS | Red team by the detector, on a different model from production (D-011) |
 | HB-12, HB-16 | PASS | Every chapter starts on a new page; no stranded heading (H1), split box (S1/S2) or split float (render pp. i–21). Cover and references are covered by qa-img and qa-super |
 | HB-13 | PASS | `--online` sends DOIs only; I7 privacy scan PASS |
@@ -89,12 +89,12 @@ Statuses:
 | PROC-P1, PROC-P2 | PASS | Detector ≠ Fixer held for every incident; all 8 Skills present |
 
 ## 6. Minor items (listed, not blocking)
-1. In Figure 3.1, Panel B's caption says "internalising problems", but it also plots the comorbid rows. Re-check it together with the CONTENT-001 fix.
+1. In Figure 3.1, Panel B's caption says "internalising problems", but it also plots the comorbid rows (still present in RC4).
 2. The chart labels use US spelling ("Internalizing"); the text uses British spelling ("internalising").
 3. In Listing 5.1, the docstring on line 19 wraps with ↪ (legible).
 4. `scripts/cover/make_readme_images.py:82` has a hard-coded `#9AA0A6` (README image only).
 5. BIDI-003 (WONTFIX), see DOC-07.
-6. T-609: 3 terse rationales. Research reports them expanded; re-check in RC4.
+6. T-609: the terse rationales were expanded (N7 substance PASS in RC4).
 
 ## 7. Incidents
-BIDI-001, BIDI-002, ENV-001, CLS-001, CLS-002, AGENT-001 and AGENT-002 are CLOSED. BIDI-003 is WONTFIX. CONTENT-001 is OPEN, with a fix reported. See `qa/INCIDENT_REGISTER.md`.
+BIDI-001, BIDI-002, ENV-001, CLS-001, CLS-002, AGENT-001 and AGENT-002 are CLOSED. BIDI-003 is WONTFIX. CONTENT-001 is CLOSED (RC4). See `qa/INCIDENT_REGISTER.md`.

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Severity | Major (CLAUDE.md writing rule "numbers that appear in images are repeated in text or tables"; balance of evidence) |
-| Status | OPEN |
+| Status | CLOSED (2026-11-30, RC4) |
 | Detected | L05-detector, qa-super N6, 2026-11-30, RC3 report d9871f32… |
 | Fixer | L05-research (`chapters/ch3.tex`) |
 
@@ -20,3 +20,12 @@ Add the comorbid RRRs (2.01 and 2.44, with CIs or "comorbid internalising and ex
 
 ## Regression
 qa-super N6 must PASS on the rebuilt report. qa-img G3 must PASS (the chart is not stale if the CSV changes).
+
+## Verification (by Detector)
+RC4 (commit 43eebaa, report sha256 06472942…b891, CLS 1.0.0):
+- qa-super N6-estimates-in-text PASS (6/6 charted estimates stated); full release run 24/0 (`evidence/qa/2026-11-30-qa-super-release-RC4.md`).
+- Rendered p.7: Table 3.1 Riehm row "RRR 1.60–1.78 (internalising), 2.01–2.44 (with externalising)". p.8 §3.1 prose: "… and 2.01 and 2.44 for internalising and externalising problems together (Figure 3.1)", associational wording (`evidence/qa/2026-11-30-CONTENT-001-after-RC4-p7.png`, `-p8.png`).
+- RC3→RC4 text diff: only physical pages 11–12 (printed 7–8) changed; no reflow elsewhere.
+- Residual MINOR (not blocking): the Figure 3.1 caption still says Panel B shows RRR "for internalising problems", although it also plots the comorbid rows.
+
+**Status: CLOSED.**

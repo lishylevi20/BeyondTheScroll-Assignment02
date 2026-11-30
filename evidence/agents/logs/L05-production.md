@@ -113,3 +113,11 @@ SENT: [DONE] RC3 build log path (detector) - [FIX] D-048(2) (detector, master)
 RECEIVED: L05-detector [VERIFY] D-048(2) PASS + MINOR extraction finding
 SENT: [FIX] proposed WONTFIX with rationale (detector) - [FINDING] known limitation (master)
 RECEIVED: L05-detector [VERIFY] BIDI-003 WONTFIX accepted; CLS_DOCUMENTATION.md now names BIDI-003 (no reply sent: none requested)
+
+## RC4, summary of messages (full text in session transcripts)
+RECEIVED: L05-master [TASK] FINAL-PUBLISH standby - L05-research [FIX] CONTENT-001 - L05-detector [FINDING] REL-001 - L05-master [TASK] RC4
+SENT: [DONE] RC4 (master, detector)
+
+## Binding T-705
+RECEIVED: L05-master [TASK] binding T-705 on 43eebaa
+SENT: [DONE] binding T-705, identical (master, detector)

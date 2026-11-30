@@ -94,3 +94,6 @@ Note: a "success" delivery result means the message reached the peer's inbox. It
 | 70 | RECV | L05-research | `[FIX] CONTENT-001` ch3 plus rationales | n/a |
 | 71 | SENT | L05-production | `[FINDING] REL-001` CLS must be ≥ 1.0.0; rebuild RC4 | success, 9bb00f10 |
 | 72 | SENT | L05-master | `[DONE] FINAL-D on RC3` 3 open items; D-047 activated, scope prompts/** | success, 72404661 |
+| 73 | RECV | L05-production | `[DONE]` RC4: CLS 1.0.0, report 06472942… | n/a |
+| 74 | RECV | L05-master | `[VERIFY]` RC4 at 43eebaa: verify the deltas | n/a |
+| 75 | RECV | L05-production | `[DONE]` T-705 on 43eebaa IDENTICAL | n/a |

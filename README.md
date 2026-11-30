@@ -15,7 +15,7 @@ A 25-page English research and design report on how social media relates to the 
 | Final report | [`release/Beyond_the_Scroll_Final_Report.pdf`](release/Beyond_the_Scroll_Final_Report.pdf) | 25 | `06472942…b891` |
 | Supplementary BiDi validation | [`release/bidi-validation.pdf`](release/bidi-validation.pdf) | 10 (not part of the 25) | `ced94a46…129c` |
 
-> **Status:** release candidate, technically complete but **not yet independently verified in full**. See [Status and limitations](#status-and-limitations).
+> **Status:** final release (CLS 1.0.0, commit `43eebaa` sources). Independent detector verdict: **RELEASABLE**. qa-super release run 24/0 with all 8 QA Skills passing. Compliance: [`qa/FINAL_COMPLIANCE_REPORT.md`](qa/FINAL_COMPLIANCE_REPORT.md).
 
 ## Preview
 
@@ -85,13 +85,16 @@ Before/after evidence: [`evidence/design/CLS-001-002-fix-fixture-before.png`](ev
 | [qa-infra](.claude/skills/qa-infra/SKILL.md) | `tests/infra/check_infra.py` | implemented, self-test |
 | [qa-cls-version](.claude/skills/qa-cls-version/SKILL.md) | `tests/cls-version/check_cls_version.py` | implemented |
 | [qa-typeset](.claude/skills/qa-typeset/SKILL.md) | `tests/typeset/check_typeset.py` | implemented |
-| qa-BiDi (`qa-bidi`) | `tests/bidi/check_bidi.py` | see status section |
-| qa-table · qa-code · qa-img · qa-super | — | see status section |
+| [qa-BiDi (`qa-bidi`)](.claude/skills/qa-bidi/SKILL.md) | `tests/bidi/check_bidi.py` | implemented, self-test |
+| [qa-table](.claude/skills/qa-table/SKILL.md) | `tests/table/check_table.py` | implemented, self-test |
+| [qa-code](.claude/skills/qa-code/SKILL.md) | `tests/code/check_code.py` | implemented, self-test |
+| [qa-img](.claude/skills/qa-img/SKILL.md) | `tests/img/check_img.py` | implemented, self-test |
+| [qa-super](.claude/skills/qa-super/SKILL.md) (coordinator) | `tests/super/check_super.py` | release run on the final PDFs: **24 pass / 0 fail, all 8 Skills PASS** ([evidence](evidence/qa/2026-11-30-qa-super-release-RC4.md)) |
 
 Role Skills: [master-orchestrator](.claude/skills/master-orchestrator/SKILL.md) · [research-specialist](.claude/skills/research-specialist/SKILL.md) · [latex-production](.claude/skills/latex-production/SKILL.md) · [qa-detector](.claude/skills/qa-detector/SKILL.md) · [qa-fixer](.claude/skills/qa-fixer/SKILL.md) · [agent-connectivity](.claude/skills/agent-connectivity/SKILL.md). Full inventory: [`docs/SKILLS_INVENTORY.md`](docs/SKILLS_INVENTORY.md).
 
 ## Reproducibility
-Two clean clones of commit `4df58f4`, built in different folders, gave **byte-identical** PDFs. They match the committed release files (report `06472942…b891`, BiDi `a6176d48…3331`), and text, pixels, bibliography and figures are equal. Fixed `SOURCE_DATE_EPOCH`, LF line endings (`.gitattributes`) and a pinned package manifest make this possible. **Limit:** both builds ran on the same machine. Record: [`evidence/repro/repro-4df58f4.md`](evidence/repro/repro-4df58f4.md).
+Two clean clones of the release source commit `43eebaa`, built in different folders, gave **byte-identical** PDFs equal to the committed release files: report `0647294296b646862180d706869a2a36b15a1f9c3ccaeb830aa5915f56aab891` (25 pp) and BiDi `ced94a462f60146652355d15eb6f6fc9aac3e34a3dbe0cb8d10b00a72e47129c` (10 pp). Text, pixels, bibliography and figures are also equal. The detector verified this independently. Fixed `SOURCE_DATE_EPOCH`, LF line endings (`.gitattributes`) and a pinned package manifest make this possible. **Limit:** both builds ran on the same machine and toolchain. Record: [`evidence/repro/repro-43eebaa.md`](evidence/repro/repro-43eebaa.md).
 
 ## Build on Windows
 Requirements: MiKTeX (LuaHBTeX, Biber), Python 3 with `requirements.txt`, PowerShell 7.
@@ -126,11 +129,13 @@ PRD.md  PLAN.md  TODO.md                     plan of record
 
 ## Status and limitations
 <!-- updated at the final gate -->
-- Independent detector verification of BIDI-001/002, ENV-001 and CLS-001/002, the remaining QA Skills and the final red-team review: **pending**.
+- All incidents are closed by the detector (AGENT-001/002, ENV-001, BIDI-001/002, CLS-001/002, CONTENT-001, REL-001). BIDI-003 (some tools lose the space at a Hebrew/English boundary in the BiDi PDF) is a documented WONTFIX limit.
+- Minor, non-blocking: one figure caption names only "internalising" for Panel B, and chart labels mix US and UK spelling.
 - The supplementary bilingual PDF demonstrates the class's BiDi capability. It does not by itself satisfy the lecturer's bilingual main-document excellence criterion. A right-to-left main document is untested.
-- Reproducibility was verified on one machine only.
+- Reproducibility was verified on one machine and toolchain only.
+- The second author's GitHub access is pending; their handle is not known to the project. Genuine agent screenshots were not captured; see [`docs/PUBLICATION_STEPS.md`](docs/PUBLICATION_STEPS.md).
 
 ## Human and AI contributions
 The project was carried out by four Claude Code sessions (Anthropic models) under human direction. The human project owner wrote the prompts (archived in `prompts/`), made the confirmations recorded in [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) (D-026), and visually inspected the work, which found AGENT-001. AI sessions did the research, writing, typesetting, code and QA, with real cross-session messages as evidence. **Authors:** Lishay Levi and Bar Aluma Savti (approved by the project owner, D-047). Git commits in this repository were made through the single confirmed git identity (D-026); they do not show which human did which part.
 
-**Pending human actions:** final human review; genuine agent screenshots (filenames and placement in [`docs/PUBLICATION_STEPS.md`](docs/PUBLICATION_STEPS.md)); GitHub publication, second-contributor access and lecturer access.
+**Remaining human actions:** add Bar Aluma Savti as a collaborator once their GitHub handle is known; optionally add genuine agent screenshots (filenames in [`docs/PUBLICATION_STEPS.md`](docs/PUBLICATION_STEPS.md)).
