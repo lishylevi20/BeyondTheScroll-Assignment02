@@ -1,0 +1,51 @@
+AGENT-001 independent verification by L05-detector, 2026-11-30 (run from L05-detector's own tool shell)
+
+== 1. Get-AgentSessions.ps1 -ProjectOnly ==
+
+Name           NameSrc   Pid Process Status Kind        Version Cwd               Updated
+----           -------   --- ------- ------ ----        ------- ---               -------
+L05-detector   user    15600 ALIVE   busy   interactive 2.1.332 C:\Users\user\L05 09:56:47
+L05-master     user     2792 ALIVE   idle   interactive 2.1.332 C:\Users\user\L05 09:52:51
+L05-production user    30512 ALIVE   idle   interactive 2.1.332 C:\Users\user\L05 09:52:27
+L05-research   user    25820 ALIVE   idle   interactive 2.1.332 C:\Users\user\L05 09:52:33
+
+
+ALIVE sessions: 4
+
+== 2. Marker variables present in THIS tool shell before the dry run (names only) ==
+AI_AGENT, CLAUDE_CODE_AGENT, CLAUDE_CODE_CHILD_NOTES_DIR, CLAUDE_CODE_CHILD_SESSION, CLAUDE_CODE_ENTRYPOINT, CLAUDE_CODE_MESSAGING_SOCKET, CLAUDE_CODE_MESSAGING_TOKEN, CLAUDE_CODE_SESSION_ATTENDED, CLAUDE_CODE_SESSION_ID, CLAUDE_PID, CLAUDECODE
+
+== 3. Invoke-PeerSession.ps1 -DryRun ==
+[L05-detector] independent launch: cwd=C:\Users\user\L05 agent=qa-detector model=opus (inherited markers cleared: OK)
+
+exit=0
+
+== 4. Registration -> transcript mapping ==
+L05-detector    pid=15600  session=c3d835f8-a75d-4944-bc20-bec40362afa4 transcript_exists=True bytes=898055
+L05-research    pid=25820  session=86a6f6aa-a836-422f-a191-266f0f1bb13b transcript_exists=True bytes=741829
+L05-master      pid=2792   session=07c1d436-3e24-4dfe-8cf8-b35ef69ce8d0 transcript_exists=True bytes=5646531
+L05-production  pid=30512  session=3e0edc9a-64f7-43e4-ae0a-d3c50e419a20 transcript_exists=True bytes=864515
+
+== 5. L05-detector launch chain ==
+15600: "C:\Users\user\.local\bin\claude.exe" --name L05-detector --agent qa-detector --model opus --permission-mode acceptEdits
+29836 (parent): pwsh -NoExit -NoProfile -File C:\Users\user\L05\scripts\agents\Invoke-PeerSession.ps1 -Name L05-detector -Agent qa-detector -Model opus
+
+== 6. Residual check: variables still set AFTER the wrapper's clearing step (script dot-sourced with -DryRun in a child pwsh) ==
+[L05-detector] independent launch: cwd=C:\Users\user\L05 agent=qa-detector model=opus (inherited markers cleared: OK)
+residual: CLAUDE_CODE_AGENT
+
+
+== 7. Own transcript: occurrences of 'Transcript saving is off' ==
+first record type: custom-title
+line 194: type=queue-operation content=text
+line 196: type=user content=text
+line 205: type=user content=tool_result
+line 211: type=api-request-blob content=tool_result,tool_result,tool_result,tool_result,tool_result
+line 248: type=user content=tool_result
+line 249: type=assistant content=tool_use
+line 259: type=api-request-blob content=thinking,tool_use,tool_use
+line 260: type=api-request-blob content=tool_result,tool_result
+line 264: type=assistant content=tool_use
+line 269: type=assistant content=tool_use
+line 289: type=assistant content=tool_use
+(all hits are at or after the T-206 task message, which quotes the warning; they are that message, tool results from reading AGENT-001.md/the wrapper, or this detector's own grep commands. No system/harness record contains the warning.)

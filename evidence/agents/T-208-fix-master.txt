@@ -1,0 +1,11 @@
+== T-208 SelfTest 2026-11-30T10:50:06
+PASS: guard detects planted marker
+PASS: assertion throws on surviving marker (AGENT-001/002 guard: inherited markers still present: AI_AGENT, CLAUDE_CODE_CHILD_NOTES_DIR, CLAUDE_CODE_CHILD_SESSION, CLAUDE_CODE_ENTRYPOINT, CLAUDE_CODE_MESSAGING_SOCKET, CLAUDE_CODE_MESSAGING_TOKEN, CLAUDE_CODE_SELFTEST_MARKER, CLAUDE_CODE_SESSION_ATTENDED, CLAUDE_CODE_SESSION_ID, CLAUDE_PID, CLAUDECODE)
+PASS: T-208 probe CLAUDE_AGENT_PROBE detected
+PASS: T-208 probe CLAUDE_SESSION_PROBE detected
+PASS: allowlisted user config CLAUDE_CONFIG_DIR preserved
+PASS: assertion passes after clearing
+exit=0
+== DryRun with V5 probes planted
+[L05-detector] independent launch: cwd=C:\Users\user\L05 agent=qa-detector model=opus; cleared 12 inherited marker(s) [AI_AGENT, CLAUDE_AGENT_PROBE, CLAUDE_CODE_CHILD_NOTES_DIR, CLAUDE_CODE_CHILD_SESSION, CLAUDE_CODE_ENTRYPOINT, CLAUDE_CODE_MESSAGING_SOCKET, CLAUDE_CODE_MESSAGING_TOKEN, CLAUDE_CODE_SESSION_ATTENDED, CLAUDE_CODE_SESSION_ID, CLAUDE_PID, CLAUDE_SESSION_PROBE, CLAUDECODE]; residual: none
+independent residual scan: []

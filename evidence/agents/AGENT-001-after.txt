@@ -1,0 +1,24 @@
+AGENT-001 AFTER state (fixed launcher), captured 2026-11-30T09:49:56.0622155+02:00 by L05-master
+== Registered sessions:
+
+Name           NameSrc   Pid Process Status Kind        Version Cwd               Updated
+----           -------   --- ------- ------ ----        ------- ---               -------
+L05-detector   user    15600 ALIVE   idle   interactive 2.1.332 C:\Users\user\L05 09:49:15
+L05-master     user     2792 ALIVE   busy   interactive 2.1.332 C:\Users\user\L05 09:46:57
+L05-production user    30512 ALIVE   idle   interactive 2.1.332 C:\Users\user\L05 09:49:12
+L05-research   user    25820 ALIVE   idle   interactive 2.1.332 C:\Users\user\L05 09:49:09
+
+
+ALIVE sessions: 4
+== claude.exe processes:
+
+ProcessId ParentProcessId Args
+--------- --------------- ----
+     2792           22772 
+    25820           21044 --name L05-research --agent research-specialist --model opus --permission-mode acceptEdits
+    30512            4684 --name L05-production --agent latex-production --model sonnet --permission-mode acceptEdits
+    15600           29836 --name L05-detector --agent qa-detector --model opus --permission-mode acceptEdits
+
+
+== ListAgents (L05-master), verbatim:
+Peer sessions (3): L05-detector [57e9c4] interactive idle; L05-research [d6859b] interactive idle; L05-production [e5347c] interactive idle

@@ -1,0 +1,41 @@
+AGENT-001 BEFORE state, captured 2026-11-30T09:48:22.1703501+02:00 by L05-master
+== Registered sessions (scripts/agents/Get-AgentSessions.ps1):
+
+Name       NameSrc  Pid Process Status Kind        Version Cwd               Updated
+----       -------  --- ------- ------ ----        ------- ---               -------
+L05-master user    2792 ALIVE   busy   interactive 2.1.332 C:\Users\user\L05 09:46:57
+
+
+ALIVE sessions: 1
+== claude.exe processes:
+
+ProcessId ParentProcessId Args
+--------- --------------- ----
+     2792           22772 
+    23600           28256 --name L05-research --agent research-specialist --model opus --permission-mode acceptEdits
+    22820           11480 --name L05-production --agent latex-production --model sonnet --permission-mode acceptEdits
+    14716           28824 --name L05-detector --agent qa-detector --model opus --permission-mode acceptEdits
+
+
+== Transcripts in ~/.claude/projects/C--Users-user-L05:
+
+Name                                        Length
+----                                        ------
+07c1d436-3e24-4dfe-8cf8-b35ef69ce8d0.jsonl 4966824
+
+
+== Harness-injected env in a shell spawned by the master session (values of tokens redacted):
+AI_AGENT=claude-code_2-1-332_agent
+CLAUDE_CODE_CHILD_NOTES_DIR=C:\Users\user\AppData\Local\Temp\claude\36c5de4e9136c6c5\07c1d436-3e24-4dfe-8cf8-b35ef69ce8d0\started
+CLAUDE_CODE_CHILD_SESSION=1
+CLAUDE_CODE_ENTRYPOINT=cli
+CLAUDE_CODE_MESSAGING_SOCKET=\\.\pipe\LOCAL\cc-msg-0a483707ef1362df072468b863a1e19b
+CLAUDE_CODE_MESSAGING_TOKEN=<redacted>
+CLAUDE_CODE_SESSION_ATTENDED=1
+CLAUDE_CODE_SESSION_ID=07c1d436-3e24-4dfe-8cf8-b35ef69ce8d0
+CLAUDE_PID=2792
+CLAUDECODE=1
+== Parent processes of peers:
+23600 <- parent 28256 pwsh.exe
+22820 <- parent 11480 pwsh.exe
+14716 <- parent 28824 pwsh.exe

@@ -1,0 +1,35 @@
+AGENT-002 independent verification by L05-detector, 2026-11-30 (run from L05-detector's tool shell, which holds CLAUDE_CODE_AGENT)
+
+== V1. Original reproduction (from qa/incidents/AGENT-002.md) ==
+[L05-detector] independent launch: cwd=C:\Users\user\L05 agent=qa-detector model=opus; cleared 11 inherited marker(s) [AI_AGENT, CLAUDE_CODE_AGENT, CLAUDE_CODE_CHILD_NOTES_DIR, CLAUDE_CODE_CHILD_SESSION, CLAUDE_CODE_ENTRYPOINT, CLAUDE_CODE_MESSAGING_SOCKET, CLAUDE_CODE_MESSAGING_TOKEN, CLAUDE_CODE_SESSION_ATTENDED, CLAUDE_CODE_SESSION_ID, CLAUDE_PID, CLAUDECODE]; residual: none
+residual: []
+
+exit=0
+
+== V2. -SelfTest as requested ==
+PASS: guard detects planted marker
+PASS: assertion throws on surviving marker (AGENT-001/002 guard: inherited markers still present: AI_AGENT, CLAUDE_CODE_AGENT, CLAUDE_CODE_CHILD_NOTES_DIR, CLAUDE_CODE_CHILD_SESSION, CLAUDE_CODE_ENTRYPOINT, CLAUDE_CODE_MESSAGING_SOCKET, CLAUDE_CODE_MESSAGING_TOKEN, CLAUDE_CODE_SELFTEST_MARKER, CLAUDE_CODE_SESSION_ATTENDED, CLAUDE_CODE_SESSION_ID, CLAUDE_PID, CLAUDECODE)
+PASS: assertion passes after clearing
+
+exit=0
+
+== V3. -SelfTest from a CLEAN shell (all real markers removed first), so only the planted marker can trigger the throw ==
+PASS: guard detects planted marker
+PASS: assertion throws on surviving marker (AGENT-001/002 guard: inherited markers still present: CLAUDE_CODE_SELFTEST_MARKER)
+PASS: assertion passes after clearing
+exit=0
+
+
+== V4. Detector-planted unknown marker CLAUDE_CODE_DETECTOR_PROBE + DryRun (independent of the fixer's planted name) ==
+[L05-detector] independent launch: cwd=C:\Users\user\L05 agent=qa-detector model=opus; cleared 12 inherited marker(s) [AI_AGENT, CLAUDE_CODE_AGENT, CLAUDE_CODE_CHILD_NOTES_DIR, CLAUDE_CODE_CHILD_SESSION, CLAUDE_CODE_DETECTOR_PROBE, CLAUDE_CODE_ENTRYPOINT, CLAUDE_CODE_MESSAGING_SOCKET, CLAUDE_CODE_MESSAGING_TOKEN, CLAUDE_CODE_SESSION_ATTENDED, CLAUDE_CODE_SESSION_ID, CLAUDE_PID, CLAUDECODE]; residual: none
+residual: []
+
+
+== V5. Pattern boundary probe: names outside the fixer's pattern (CLAUDE_AGENT_PROBE, CLAUDE_SESSION_PROBE) ==
+[L05-detector] independent launch: cwd=C:\Users\user\L05 agent=qa-detector model=opus; cleared 11 inherited marker(s) [AI_AGENT, CLAUDE_CODE_AGENT, CLAUDE_CODE_CHILD_NOTES_DIR, CLAUDE_CODE_CHILD_SESSION, CLAUDE_CODE_ENTRYPOINT, CLAUDE_CODE_MESSAGING_SOCKET, CLAUDE_CODE_MESSAGING_TOKEN, CLAUDE_CODE_SESSION_ATTENDED, CLAUDE_CODE_SESSION_ID, CLAUDE_PID, CLAUDECODE]; residual: none
+residual: [CLAUDE_AGENT_PROBE, CLAUDE_SESSION_PROBE]
+
+
+== V6. User/Machine-scope CLAUDE*/AI_AGENT/TRACEPARENT variables (the fix's only allowlist) ==
+User: []
+Machine: []

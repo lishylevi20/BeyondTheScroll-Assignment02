@@ -1,0 +1,51 @@
+% Phase 01 toolchain smoke test.
+% Purpose: prove that MiKTeX + LuaLaTeX + Biber + the key packages planned for
+% the report CLS work on this machine BEFORE the CLS is designed.
+% This is NOT the report template. It intentionally uses no custom class.
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\setmainfont{Georgia}
+\setsansfont{Calibri}
+\setmonofont{Consolas}
+\newfontfamily\hebrewfont[Script=Hebrew]{David}
+\newfontfamily\hebrewfontsf[Script=Hebrew]{Arial}
+\usepackage{xcolor}
+\definecolor{MidnightNavy}{HTML}{102135}
+\definecolor{DeepTeal}{HTML}{0D9488}
+\definecolor{WarmCoral}{HTML}{F5AE83}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+\usepackage[style=ieee,backend=biber]{biblatex}
+\addbibresource{smoke.bib}
+\usepackage{hyperref}
+
+\begin{document}
+\section*{Toolchain smoke test}
+English body text in Georgia, with a citation \cite{smoke-ref}.
+Inline Hebrew: \texthebrew{שלום עולם, גרסה 1.0} and back to English.
+
+\begin{hebrew}
+פסקה בעברית עם מילה באנגלית \textenglish{LuaLaTeX} ומספר \textenglish{10--20}.
+\end{hebrew}
+
+\begin{tcolorbox}[colback=WarmCoral!20,colframe=DeepTeal,title=Box test]
+A tcolorbox in Deep Teal.
+\end{tcolorbox}
+
+\begin{center}
+\begin{tabular}{lr}\toprule Item & Value\\\midrule A & 1.5\\\bottomrule\end{tabular}
+\end{center}
+
+\begin{tikzpicture}
+\begin{axis}[width=6cm,height=4cm]
+\addplot[color=MidnightNavy,mark=*] coordinates {(0,1)(1,2)(2,1.5)};
+\end{axis}
+\end{tikzpicture}
+
+\printbibliography
+\end{document}

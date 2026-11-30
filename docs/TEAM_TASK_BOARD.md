@@ -1,0 +1,16 @@
+# Team Task Board
+
+Status: TODO · IN PROGRESS · REVIEW · DONE · BLOCKED. Maintained by L05-master. Owners report through `[DONE]` messages. Evidence for every DONE is linked.
+
+| ID | Owner | Objective | Depends on | Deliverable | Acceptance criteria | Status | Reviewer |
+|---|---|---|---|---|---|---|---|
+| T-201 | master | Launch the 3 peer sessions without duplicates | — | 4 ALIVE registered sessions | `Get-AgentSessions.ps1` shows 4 unique L05-* names, ALIVE, cwd = project | DONE after AGENT-001 fix (`evidence/agents/AGENT-001-after.txt`) | detector |
+| T-202 | master | Full-mesh PING/PONG test | T-201 | `evidence/agents/PEER_DISCOVERY.md`, `PING_PONG_MATRIX.md` | 12 directed links each PASS/FAIL/UNTESTED, backed by receiver transcripts | DONE: 12/12 PASS (mesh-01 + mesh-01b) | detector |
+| T-203 | research, production, detector | Answer the mesh test and keep a verbatim log | T-202 | `evidence/agents/logs/<name>.md` | PONG + roster + MESH line sent; log written | DONE (messages verified in transcripts) | master |
+| T-204 | research | Research-integrity risk assessment | T-202 | `evidence/agents/collab/research-risks.md` | ≤ 8 risks with L, I, mitigation and requirement IDs | DONE (reviewed by detector; adjudicated in T-207) | detector |
+| T-205 | production | Publishing and BiDi engineering risk assessment | T-202 | `evidence/agents/collab/production-risks.md` | ≤ 8 risks with L, I, mitigation and requirement IDs; covers BIDI-001/002 | DONE (reviewed by detector; adjudicated in T-207) | detector |
+| T-206 | detector | Independent challenge of T-204 and T-205; VERIFY AGENT-001 | T-204, T-205 | `evidence/agents/collab/detector-challenge.md`; AGENT-001 verification section | Every risk AGREE/CHALLENGE/MISSING-MITIGATION; ≥ 1 missing risk per list; VERIFY verdict | DONE (16 verdicts, DR-1..4; AGENT-001 VERIFIED-PENDING-HUMAN; found AGENT-002, now CLOSED) | master |
+| T-207 | master | Consolidate; ADOPT/REJECT each recommendation | T-206 | `evidence/agents/COLLABORATION_DEMO.md` | Every recommendation has a decision and rationale | DONE (22 items: 20 adopted, 2 in part) | detector |
+| T-208 | master (fix) / detector (verify) | Widen the marker pattern to `^CLAUDE` (AGENT-002 residual V5) | — | `scripts/agents/Invoke-PeerSession.ps1` + SelfTest probe `CLAUDE_AGENT_PROBE` | Detector's V5 probes cleared; SelfTest PASS | TODO: **before next peer relaunch** | detector |
+| T-301 | production (fix) / detector (verify) | BIDI-001 permanent fix | CLS stage | CLS fix + `tests/bidi/regression-numerics.tex` | Per `qa/incidents/BIDI-001.md` §7 | TODO (Phase 03+) | detector |
+| T-302 | production / detector | BIDI-002 permanent fix | CLS stage | Font config + round-trip test | Per `qa/incidents/BIDI-002.md` | TODO (Phase 03+) | detector |

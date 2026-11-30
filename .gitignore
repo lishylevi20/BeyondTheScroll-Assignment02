@@ -1,0 +1,62 @@
+# ---- Copyrighted lecturer materials (Dr. Yoram Segal, all rights reserved) ----
+# Kept locally so agents can read them; never published.
+lecturer-docs/
+
+# ---- Credentials, tokens, personal data ----
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets/
+.claude/settings.local.json
+.claude/**/*.local.*
+.claude/projects/
+
+# ---- LaTeX build output and auxiliaries (regenerable) ----
+build/
+out/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.xdv
+_minted*/
+*.log
+*.pdf
+
+# ---- Deliverables and curated artefacts that MUST stay tracked ----
+!release/
+!release/**
+!figures/
+!figures/**
+!evidence/
+!evidence/**
+
+# ---- Python ----
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ---- Regenerable QA scratch output (curated evidence goes to evidence/) ----
+qa/out/
+qa/renders/
+
+# ---- OS / editor ----
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+*.swp
