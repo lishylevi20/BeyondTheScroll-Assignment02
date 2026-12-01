@@ -1,12 +1,12 @@
 # Project State
 
-**Status:** RELEASED, 2026-11-30 (D-049). Detector verdict RELEASABLE on RC5 (`bc43325` sources, CLS 1.0.0).
+**Status:** RELEASED, 2026-12-01 (CLS 1.1.0, Bar Aluma Savti color palette refinement; content unchanged from RC5 `bc43325`).
 
 | Item | Result |
 |---|---|
-| Final report | `release/Beyond_the_Scroll_Final_Report.pdf`, 25 pp, SHA-256 `34c6bbd49bd8598e5377edd4832fd4974ad58a2cfdb370c27ce3f414d0cc8149` |
-| BiDi validation | `release/bidi-validation.pdf`, 10 pp, SHA-256 `ced94a462f60146652355d15eb6f6fc9aac3e34a3dbe0cb8d10b00a72e47129c` |
-| QA | qa-super release run 23/0, all 8 Skills PASS (`evidence/qa/2026-11-30-qa-super-release-RC5.md`) |
+| Final report | `release/Beyond_the_Scroll_Final_Report.pdf`, 25 pp, SHA-256 `ab67e87a817e8da81cc0de54c432e514015cc9577234644e9accbf67c0a17ff1` |
+| BiDi validation | `release/bidi-validation.pdf`, 10 pp, SHA-256 `3c5857dcc325334755f28ec4a3139dda1404da8dfced502f994116bdc607ce50` |
+| QA | `qa-super` on CLS 1.1.0: `qa-cls-version`, `qa-typeset` (report + BiDi), `qa-bidi`, `qa-table`, `qa-code`, `qa-img`, and `N1–N7` PASS; baseline full release 23/0 (`evidence/qa/2026-11-30-qa-super-release-RC5.md`) |
 | Reproducibility | Two clean clones IDENTICAL (`evidence/repro/repro-bc43325.md`); same machine only |
 | Incidents | All closed; BIDI-003 WONTFIX (documented limit) |
 | Compliance | `qa/FINAL_COMPLIANCE_REPORT.md` |

@@ -1,7 +1,7 @@
 % bsc-code.sty: code listings ("pythonbox"). LTR, unbreakable, at most 30 lines (PRD 13).
-% All colours used for text keep at least 4.5:1 on the Ivory fill (Navy, Charcoal).
+% All colours used for text keep at least 4.5:1 on the Soft Lavender fill (Deep Indigo, Charcoal).
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bsc-code}[2026/11/30 v1.0.0 Beyond the Scroll code listings]
+\ProvidesPackage{bsc-code}[2026/12/01 v1.1.0 Beyond the Scroll code listings]
 \RequirePackage[most]{tcolorbox}
 \tcbuselibrary{listings}
 
@@ -9,15 +9,15 @@
 \renewcommand\thebslisting{\thechapter.\arabic{bslisting}}
 
 \lstdefinestyle{bspython}{language=Python,basicstyle=\ttfamily\footnotesize\color{bsCharcoal},
-  keywordstyle=\bfseries\color{bsNavy},commentstyle=\color{bsCharcoal},
-  stringstyle=\color{bsNavy},showstringspaces=false,columns=fullflexible,keepspaces=true,
-  breaklines=true,breakatwhitespace=false,postbreak=\mbox{\textcolor{bsNavy}{$\hookrightarrow$}\space},
+  keywordstyle=\bfseries\color{bsIndigo},commentstyle=\color{bsCharcoal},
+  stringstyle=\color{bsIndigo},showstringspaces=false,columns=fullflexible,keepspaces=true,
+  breaklines=true,breakatwhitespace=false,postbreak=\mbox{\textcolor{bsIndigo}{$\hookrightarrow$}\space},
   numbers=left,numberstyle=\sffamily\tiny\color{bsCharcoal},numbersep=6pt,
   upquote=true,extendedchars=true}
 
 \tcbset{bscodebox/.style={enhanced,listing only,listing options={style=bspython},sharp corners,
-  colback=bsIvory,colframe=bsIvory,boxrule=0pt,borderline west={2.5pt}{0pt}{bsNavy},
-  left=8mm,right=3mm,top=1mm,bottom=1mm,colbacktitle=bsNavy,coltitle=white,
+  colback=bsLavender,colframe=bsLavender,boxrule=0pt,borderline west={2.5pt}{0pt}{bsIndigo},
+  left=8mm,right=3mm,top=1mm,bottom=1mm,colbacktitle=bsIndigo,coltitle=white,
   fonttitle=\sffamily\bfseries\small,before skip=8pt plus 2pt,after skip=8pt plus 2pt}}
 
 % \begin{bscode}{<caption>}{<label>} code \end{bscode}   (pythonbox is the same environment)

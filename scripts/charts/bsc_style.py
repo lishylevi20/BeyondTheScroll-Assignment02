@@ -50,7 +50,7 @@ def apply() -> None:
         "font.size": 9.5, "axes.titlesize": 10, "axes.labelsize": 9.5,
         "xtick.labelsize": 9, "ytick.labelsize": 9, "legend.fontsize": 9,
         "text.color": C["bsCharcoal"], "axes.labelcolor": C["bsCharcoal"], "axes.edgecolor": C["bsCharcoal"],
-        "xtick.color": C["bsCharcoal"], "ytick.color": C["bsCharcoal"], "axes.titlecolor": C["bsNavy"],
+        "xtick.color": C["bsCharcoal"], "ytick.color": C["bsCharcoal"], "axes.titlecolor": C["bsIndigo"],
         "axes.titleweight": "bold", "axes.spines.top": False, "axes.spines.right": False,
         "axes.linewidth": 0.8, "legend.frameon": False, "pdf.fonttype": 42,
         "axes.unicode_minus": True, "savefig.bbox": None, "figure.constrained_layout.use": True,

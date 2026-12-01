@@ -1,7 +1,7 @@
 % bsc-layout.sty: geometry, furniture, headings, chapter banner, front matter, lists, bibliography,
 % hyperlinks, metadata and placeholders. All recurring presentation rules live in the class files.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bsc-layout}[2026/11/30 v1.0.0 Beyond the Scroll layout]
+\ProvidesPackage{bsc-layout}[2026/12/01 v1.1.0 Beyond the Scroll layout]
 \RequirePackage[a4paper,left=25mm,right=25mm,top=24mm,bottom=24mm,
   headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
 \RequirePackage[most]{tcolorbox}
@@ -35,11 +35,11 @@
   \par
   \sbox\bsc@phbox{\begin{minipage}[t]{\linewidth}%
     \sffamily\normalsize\leavevmode
-    {\bfseries\color{bsNavy}Placeholder: #1\ifnum#2>0\relax, about #2 words\fi}\strut\par
+    {\bfseries\color{bsIndigo}Placeholder: #1\ifnum#2>0\relax, about #2 words\fi}\strut\par
     #3\strut\par
   \end{minipage}}%
   \noindent
-  \llap{{\color{bsCoral}\vrule width 3pt height \ht\bsc@phbox depth \dp\bsc@phbox}\hspace{5pt}}%
+  \llap{{\color{bsMagenta}\vrule width 3pt height \ht\bsc@phbox depth \dp\bsc@phbox}\hspace{5pt}}%
   \usebox\bsc@phbox\par
   \prevdepth=\dp\strutbox}
 
@@ -59,8 +59,8 @@
   \fancyhead[L]{\bsc@furniturefont \bsReportTitle}%
   \fancyhead[R]{\bsc@furniturefont \nouppercase{\leftmark}}%
   \fancyfoot[L]{\bsc@furniturefont \bsReportSubtitle}%
-  \fancyfoot[R]{\sffamily\small\color{bsNavy}\thepage}%
-  \renewcommand\headrule{{\color{bsTeal}\hrule width\headwidth height 0.8pt}}%
+  \fancyfoot[R]{\sffamily\small\color{bsIndigo}\thepage}%
+  \renewcommand\headrule{{\color{bsViolet}\hrule width\headwidth height 0.8pt}}%
   \renewcommand\footrulewidth{0pt}}
 \fancypagestyle{plain}{\pagestyle{bsc}}
 \pagestyle{bsc}
@@ -69,20 +69,20 @@
 
 % ---------------------------------------------------------------- compact chapter opening (<= 22mm)
 \newcommand\bsc@banner[2]{% #1 kicker (may be empty), #2 title
-  \begin{tcolorbox}[enhanced,colback=bsNavy,colframe=bsNavy,sharp corners,boxrule=0pt,
+  \begin{tcolorbox}[enhanced,colback=bsIndigo,colframe=bsIndigo,sharp corners,boxrule=0pt,
     height=21mm,valign=center,left=7mm,right=4mm,top=1mm,bottom=1mm,before skip=0pt,after skip=0pt,
-    borderline west={2.5mm}{0pt}{bsBrightTeal}]
+    borderline west={2.5mm}{0pt}{bsViolet}]
     \sffamily\raggedright
-    \if\relax\detokenize{#1}\relax\else{\bfseries\small\color{bsBrightTeal}#1\par}\fi
+    \if\relax\detokenize{#1}\relax\else{\bfseries\small\color{bsLavender}#1\par}\fi
     {\bfseries\fontsize{19}{23}\selectfont\color{white}#2\par}%
   \end{tcolorbox}}
 \titleformat{\chapter}[block]{}{}{0pt}{\bsc@banner{Chapter \thechapter}{#1}}
 \titleformat{name=\chapter,numberless}[block]{}{}{0pt}{\bsc@banner{}{#1}}
 % titlesec leaves a 36pt gap above a boxed chapter title; cancel it so the banner starts at the text top.
 \titlespacing*{\chapter}{0pt}{-36pt}{6mm}
-\titleformat{\section}{\sffamily\bfseries\fontsize{13.5}{17}\selectfont\color{bsNavy}}
+\titleformat{\section}{\sffamily\bfseries\fontsize{13.5}{17}\selectfont\color{bsIndigo}}
   {\thesection}{0.7em}{#1}
-\titleformat{\subsection}{\sffamily\bfseries\fontsize{11.5}{15}\selectfont\color{bsNavy}}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{11.5}{15}\selectfont\color{bsIndigo}}
   {\thesubsection}{0.7em}{#1}
 \titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{3pt}
 \titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 2pt}{2pt}
@@ -91,9 +91,9 @@
 
 % ---------------------------------------------------------------- contents and lists (one page each)
 \contentsmargin{2em}
-\titlecontents{chapter}[0pt]{\addvspace{4pt}\sffamily\bfseries\color{bsNavy}\fontsize{10.5}{13.2}\selectfont}
+\titlecontents{chapter}[0pt]{\addvspace{4pt}\sffamily\bfseries\color{bsIndigo}\fontsize{10.5}{13.2}\selectfont}
   {\contentslabel[\thecontentslabel]{1.8em}\hspace*{0pt}}{}{\hfill\contentspage}
-\titlecontents{chapter}[1.8em]{\addvspace{4pt}\sffamily\bfseries\color{bsNavy}\fontsize{10.5}{13.2}\selectfont}
+\titlecontents{chapter}[1.8em]{\addvspace{4pt}\sffamily\bfseries\color{bsIndigo}\fontsize{10.5}{13.2}\selectfont}
   {\contentslabel{1.8em}}{\hspace*{-1.8em}}{\hfill\contentspage}
 \titlecontents{section}[4.2em]{\fontsize{10}{12.8}\selectfont}
   {\contentslabel{2.4em}}{}{\titlerule*[0.8em]{.}\contentspage}
@@ -124,7 +124,7 @@
 
 \newcommand\bsexecutivesummary[1]{%
   \clearpage\bsc@frontchapter{bsc.summary}{Executive summary}\input{#1}}
-\newcommand\bskeywords[1]{\par\medskip{\sffamily\bfseries\color{bsNavy}Keywords: }#1\par}
+\newcommand\bskeywords[1]{\par\medskip{\sffamily\bfseries\color{bsIndigo}Keywords: }#1\par}
 
 \newcommand\bsfrontmatter{\pagenumbering{roman}}
 \newcommand\bsmainmatter{\clearpage\pagenumbering{arabic}}
@@ -151,7 +151,7 @@
 % ---------------------------------------------------------------- links, bookmarks, metadata (A4, A5)
 \RequirePackage[unicode,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0,
   colorlinks=false,pdfborderstyle={/S/U/W 1},pdfdisplaydoctitle=true]{hyperref}
-\hypersetup{linkbordercolor=bsTeal,citebordercolor=bsTeal,urlbordercolor=bsTeal,
+\hypersetup{linkbordercolor=bsViolet,citebordercolor=bsViolet,urlbordercolor=bsViolet,
   pdftitle={Beyond the Scroll: The Impact of Social Media on Adolescent Well-Being},
   pdfsubject={Evidence, Risks, Opportunities, and Digital Resilience},
   pdflang={en-GB},pdfcreator={beyondscroll.cls},pdfproducer={LuaHBTeX}}

@@ -46,15 +46,17 @@ Chapter title (in banner) 19/23 · section 13.5/17 · subsection 11.5/15 · body
 ## Colour roles (`bsc-colors.sty`, single source)
 | Token | Hex | Use | Contrast on white |
 |---|---|---|---|
-| bsNavy | #102135 | banners, headings | 16.3 |
-| bsCharcoal | #253341 | body text, furniture | 12.9 |
-| bsTeal | #0D9488 | rules, link underlines, graphics; text only ≥ 18 pt or ≥ 14 pt bold | 3.7 |
-| bsBrightTeal | #45C9BC | accents; text only on Navy (8.0) | 2.0 |
-| bsCoral | #F5AE83 | sparing accent; text only on Navy (8.7) | 1.9 |
-| bsIvory | #F5F2EC | light fills | – |
+| bsMidnight | #19182F | cover dark field, deep graphic emphasis | 17.3 |
+| bsCharcoal | #252536 | body text, running furniture | 15.0 |
+| bsIndigo | #5145A6 | structural elements: banners, headings, table rules, page numbers, box headers | 7.6 |
+| bsMagenta | #B84D78 | restrained highlight: risk/limitation borders, milestones, focus rings | 4.8 |
+| bsViolet | #8661B8 | accents: header rule, link borders, chart series, banner edge | 4.8 |
+| bsCyan | #287F92 | analytical accent: insight/recommendation borders, point estimates | 4.6 |
+| bsLavender | #F5F3F9 | light fills: editorial boxes, table header, code listings, cover lower band | 1.1 |
+| bsWhite | #FFFFFF | primary reading surface | – |
 
 ## Page furniture
-A4; margins 25 mm sides, 24 mm top and bottom. Running head: report title left, chapter right, teal rule. Foot: subtitle left, page number right. Chapter and front-matter openings use a 21 mm Navy banner with a Bright Teal edge, at the top of the text block; no standalone opener pages. Cover unnumbered; front matter roman; arabic from Chapter 1.
+A4; margins 25 mm sides, 24 mm top and bottom. Running head: report title left, chapter right, muted violet rule. Foot: subtitle left, deep indigo page number right. Chapter and front-matter openings use a 21 mm Deep Indigo banner with a Soft Lavender kicker and a Muted Violet edge, at the top of the text block; no standalone opener pages. Cover unnumbered; front matter roman; arabic from Chapter 1.
 
 ## Pending (guarding QA Skill not yet available)
 Editorial components, tables, `pythonbox` and listings, cover art, BiDi layer, chart style.

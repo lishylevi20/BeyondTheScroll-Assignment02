@@ -2,6 +2,13 @@
 
 All of `beyondscroll.cls` and the `bsc-*.sty` modules carry one version and date.
 
+## [1.1.0] - 2026-12-01
+Unified digital editorial color palette (Bar Aluma Savti, contribution 01):
+- `bsc-colors.sty`: replaced previous palette with Digital Midnight (`#19182F`), Deep Indigo (`#5145A6`), Muted Violet (`#8661B8`), Sophisticated Magenta (`#B84D78`), Digital Cyan (`#287F92`), Soft Lavender (`#F5F3F9`), Pure White (`#FFFFFF`), and Body Text Charcoal (`#252536`).
+- `bsc-cover.sty` & `scripts/cover/make_cover.py`: applied Digital Midnight upper field, Soft Lavender lower band, Deep Indigo structural typography, Muted Violet network edges, Digital Cyan node accents, and restrained Sophisticated Magenta focus rings and title rule (composition unchanged).
+- `bsc-layout.sty`, `bsc-boxes.sty`, `bsc-floats.sty`, `bsc-code.sty`: updated chapter banners (Deep Indigo with Soft Lavender kicker and Muted Violet edge), section headings, page numbers, header rule, hyperlink borders, tables, editorial boxes, and code listings with WCAG AA/AAA text contrast.
+- `scripts/charts/bsc_style.py`, `chart_*.py`, `figures/dbf-*.tex`, `supplementary/bidi-validation.tex`: updated visualization palette and regenerated all vector figures from source.
+
 ## [1.0.0] - 2026-11-30
 Release freeze (REL-001, PRD 14). Version strings only; no feature or layout change from 0.6.1.
 

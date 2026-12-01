@@ -47,7 +47,7 @@ def build() -> str:
     # connections
     for i, j in edges(pts, rng):
         near = max(0.0, 1 - math.dist(pts[i], FOCUS) / 110)
-        out.append(f"\\draw[bsBrightTeal,line width={0.25 + 0.5 * near:.2f}pt,opacity={0.22 + 0.45 * near:.2f}] "
+        out.append(f"\\draw[bsViolet,line width={0.25 + 0.5 * near:.2f}pt,opacity={0.22 + 0.45 * near:.2f}] "
                    f"{xy(pts[i])}--{xy(pts[j])};")
     # attention: broken rings that fade outwards from the focus
     for k, radius in enumerate((9, 15, 23, 33, 45)):
@@ -55,29 +55,29 @@ def build() -> str:
         for part in range(3):
             a0 = start + part * 120
             span = rng.uniform(55, 95)
-            out.append(f"\\draw[bsCoral,line width={1.4 - 0.22 * k:.2f}pt,opacity={0.95 - 0.15 * k:.2f},"
+            out.append(f"\\draw[bsMagenta,line width={1.4 - 0.22 * k:.2f}pt,opacity={0.95 - 0.15 * k:.2f},"
                        f"line cap=round] ($({FOCUS[0]},{FOCUS[1]})+({a0:.1f}:{radius})$) "
                        f"arc[start angle={a0:.1f},delta angle={span:.1f},radius={radius}];")
     # people
     for i, p in enumerate(pts[1:], 1):
         r = rng.choice((0.8, 1.0, 1.0, 1.3, 1.7, 2.4))
-        style = rng.choice(("bsBrightTeal", "bsBrightTeal", "bsTeal", "bsIvory"))
+        style = rng.choice(("bsViolet", "bsViolet", "bsCyan", "bsLavender"))
         out.append(f"\\fill[{style}] {xy(p)} circle[radius={r}];")
         if r >= 2.4:
             out.append(f"\\draw[{style},line width=0.5pt,opacity=0.6] {xy(p)} circle[radius={r + 1.8}];")
-    out.append(f"\\fill[bsCoral] {xy(FOCUS)} circle[radius=4.2];")
-    out.append(f"\\fill[bsNavy] {xy(FOCUS)} circle[radius=1.6];")
+    out.append(f"\\fill[bsMagenta] {xy(FOCUS)} circle[radius=4.2];")
+    out.append(f"\\fill[bsMidnight] {xy(FOCUS)} circle[radius=1.6];")
     # the feed: cards that scroll down the left edge and dissolve into the network
     y = 6.0
     for k in range(7):
         x = 16 + 7 * math.sin(k * 0.9)
         fade = 0.9 - 0.11 * k
-        out.append(f"\\fill[bsNavy,rounded corners=1.5mm] ({x:.2f},{y:.2f}) rectangle ({x + 30:.2f},{y + 13:.2f});")
-        out.append(f"\\draw[bsIvory,rounded corners=1.5mm,line width=0.6pt,opacity={fade:.2f}] ({x:.2f},{y:.2f}) "
+        out.append(f"\\fill[bsMidnight,rounded corners=1.5mm] ({x:.2f},{y:.2f}) rectangle ({x + 30:.2f},{y + 13:.2f});")
+        out.append(f"\\draw[bsLavender,rounded corners=1.5mm,line width=0.6pt,opacity={fade:.2f}] ({x:.2f},{y:.2f}) "
                    f"rectangle ({x + 30:.2f},{y + 13:.2f});")
-        out.append(f"\\fill[bsTeal,opacity={fade:.2f}] ({x + 5.5:.2f},{y + 6.5:.2f}) circle[radius=2.6];")
+        out.append(f"\\fill[bsCyan,opacity={fade:.2f}] ({x + 5.5:.2f},{y + 6.5:.2f}) circle[radius=2.6];")
         for line, length in enumerate((rng.uniform(13, 18), rng.uniform(8, 15))):
-            out.append(f"\\draw[bsBrightTeal,line width=1.1pt,line cap=round,opacity={fade:.2f}] "
+            out.append(f"\\draw[bsViolet,line width=1.1pt,line cap=round,opacity={fade:.2f}] "
                        f"({x + 11:.2f},{y + 4.8 + 3.6 * line:.2f})--({x + 11 + length:.2f},{y + 4.8 + 3.6 * line:.2f});")
         y += 15.8
     return "\n".join(out) + "\n"

@@ -75,8 +75,6 @@ refcount 3.6 ead2a96790293deb6bc34734e746520d
 rerunfilecheck 1.11 c04eaf542f8605a5bb10aaee5b42648c
 siunitx 3.6.7 9f56a257fee17ff1f3834d2cd79716e7
 sourcecodepro 2.8 3f1ad0282d2c0c96eb47fbcf80d0c986
-sourcesans 3.2 cbbc19dc8eafada1bb8d9d5b46fcc54d
-sourceserif 2.0 3bff2d06ce1cfafdcb1fe98681985842
 stringenc 1.12 bba7301547c30c30f9bc8a12997c9f04
 tabularray 2025C 350308fb07e52d5b35b342177cbb2abe
 tcolorbox 6.9.0 d1383904f58aa655f8b999815cd4c043

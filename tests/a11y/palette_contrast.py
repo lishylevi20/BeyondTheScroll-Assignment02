@@ -1,7 +1,6 @@
 """WCAG 2.x contrast ratios for the Beyond the Scroll palette (detector-owned check, C-04).
 
-Palette is hard-coded from CLAUDE.md / prompts/03 §6 because the CLS does not exist yet.
-TODO (CLS stage 1): parse the colour tokens from the CLS so the CLS stays the single source.
+Reads colour tokens directly from bsc-colors.sty so the CLS stays the single source of truth.
 
 Thresholds: AA normal text 4.5:1, AA large text (>=18 pt or >=14 pt bold) 3:1,
 non-text UI/graphics (WCAG 1.4.11) 3:1.
@@ -10,17 +9,22 @@ the script exits 1 if its own maths does not reproduce that boundary.
 Usage: .venv\\Scripts\\python.exe -I tests/a11y/palette_contrast.py
 """
 import itertools
+import pathlib
+import re
 import sys
 
-PALETTE = {
-    "MidnightNavy": "#102135",
-    "DeepTeal": "#0D9488",
-    "BrightTeal": "#45C9BC",
-    "WarmCoral": "#F5AE83",
-    "Ivory": "#F5F2EC",
-    "Charcoal": "#253341",
-    "White": "#FFFFFF",
-}
+COLORS_STY = pathlib.Path(__file__).resolve().parents[2] / "bsc-colors.sty"
+
+
+def load_palette() -> dict[str, str]:
+    found = re.findall(r"\\definecolor\{(bs\w+)\}\{HTML\}\{([0-9A-Fa-f]{6})\}",
+                       COLORS_STY.read_text(encoding="utf-8"))
+    if len(found) < 6:
+        raise SystemExit("bsc-colors.sty: palette not found")
+    pal = {name: "#" + value.upper() for name, value in found}
+    if "#FFFFFF" not in pal.values():
+        pal["bsWhite"] = "#FFFFFF"
+    return pal
 
 
 def luminance(hex_colour: str) -> float:
@@ -46,6 +50,7 @@ def verdict(r: float) -> str:
 
 
 def main() -> int:
+    palette = load_palette()
     # Negative control on the known WCAG boundary.
     if not (ratio("#767676", "#FFFFFF") >= 4.5 > ratio("#777777", "#FFFFFF")):
         print("NEGATIVE CONTROL FAILED: contrast maths does not reproduce the 4.5:1 boundary")
@@ -53,8 +58,8 @@ def main() -> int:
     print("negative control: #767676/#FFFFFF = %.2f (pass), #777777/#FFFFFF = %.2f (fail): OK"
           % (ratio("#767676", "#FFFFFF"), ratio("#777777", "#FFFFFF")))
     print("%-13s %-13s %6s  %s" % ("colour A", "colour B", "ratio", "verdict"))
-    for a, b in itertools.combinations(PALETTE, 2):
-        r = ratio(PALETTE[a], PALETTE[b])
+    for a, b in itertools.combinations(palette, 2):
+        r = ratio(palette[a], palette[b])
         print("%-13s %-13s %6.2f  %s" % (a, b, r, verdict(r)))
     return 0
 
