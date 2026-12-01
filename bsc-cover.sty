@@ -15,19 +15,22 @@
   \null
   \begin{tikzpicture}[remember picture,overlay]
     \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
-      \fill[bsMidnight] (0,0) rectangle (210,204);
-      \fill[bsLavender] (0,204) rectangle (210,297);
+      \fill[bsMidnight] (0,0) rectangle (210,196);
+      \fill[bsLavender] (0,196) rectangle (210,297);
+      \fill[bsIndigo] (0,0) rectangle (6,297);
+      \draw[bsIndigo,line width=1pt] (6,196)--(210,196);
       \InputIfFileExists{figures/cover-art.tex}{}{\ClassError{beyondscroll}{figures/cover-art.tex missing}
         {Run scripts/charts/make_all.py.}}
-      \bsc@coverline{142}{\bfseries\fontsize{46}{52}}{white}{\bsCoverTitleA}
-      \bsc@coverline{161}{\bfseries\fontsize{46}{52}}{white}{\bsCoverTitleB}
-      \draw[bsMagenta,line width=2pt] (22,169)--(62,169);
-      \bsc@coverline{181}{\fontsize{16}{20}}{white}{\bsReportSubtitle}
-      \bsc@coverline{191}{\fontsize{12}{16}}{bsLavender}{\bsReportStrapline}
-      \bsc@coverline{221}{\bfseries\fontsize{13}{17}}{bsIndigo}{Professional research report}
-      \bsc@coverline{233}{\fontsize{11}{15}}{bsCharcoal}{\bsInstitution}
-      \bsc@coverline{240}{\fontsize{11}{15}}{bsCharcoal}{\bsCourse\ · \bsAssignment}
-      \bsc@coverline{258}{\bfseries\fontsize{13}{17}}{bsIndigo}{\bsContributors}
+      \draw[bsMagenta,line width=2pt] (22,109)--(48,109);
+      \bsc@coverline{132}{\bfseries\fontsize{48}{54}}{white}{\bsCoverTitleA}
+      \bsc@coverline{152}{\bfseries\fontsize{48}{54}}{white}{\bsCoverTitleB}
+      \bsc@coverline{171}{\fontsize{15}{20}}{white}{\bsReportSubtitle}
+      \bsc@coverline{182}{\fontsize{11.5}{15}}{bsLavender}{\bsReportStrapline}
+      \bsc@coverline{216}{\bfseries\fontsize{12.5}{16}}{bsIndigo}{Professional research report}
+      \bsc@coverline{228}{\fontsize{11}{15}}{bsCharcoal}{\bsInstitution}
+      \bsc@coverline{235}{\fontsize{11}{15}}{bsCharcoal}{\bsCourse\ · \bsAssignment}
+      \draw[bsViolet,line width=0.5pt,opacity=0.45] (22,246)--(188,246);
+      \bsc@coverline{259}{\bfseries\fontsize{13}{17}}{bsIndigo}{\bsContributors}
       \bsc@coverline{278}{\fontsize{10}{13}}{bsCharcoal}{\the\year\quad © the authors}
     \end{scope}
   \end{tikzpicture}%
