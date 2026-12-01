@@ -44,7 +44,7 @@ def banner(target: Path) -> None:
     ax.set_xlim(0, 1600)
     ax.set_ylim(400, 0)
     ax.axis("off")
-    fig.patch.set_facecolor(c["bsMidnight"])
+    fig.patch.set_facecolor(c["bsIce"])
     focus = (1290, 200)
     points = [focus]
     while len(points) < 70:  # network on the right half, clear of the title
@@ -54,23 +54,23 @@ def banner(target: Path) -> None:
     for i, p in enumerate(points):
         near = sorted((j for j in range(len(points)) if j != i), key=lambda j: math.dist(p, points[j]))
         for j in near[: 6 if i == 0 else rng.choice((1, 2, 2, 3))]:
-            ax.plot(*zip(p, points[j]), color=c["bsViolet"], linewidth=0.8, alpha=0.4)
+            ax.plot(*zip(p, points[j]), color=c["bsSky"], linewidth=0.9, alpha=0.55)
     for k, radius in enumerate((42, 70, 104, 146)):
         start = rng.uniform(0, 360)
         for part in range(3):
             a0 = start + 120 * part
             ax.add_patch(Arc(focus, 2 * radius, 2 * radius, theta1=a0, theta2=a0 + rng.uniform(55, 95),
-                             color=c["bsMagenta"], linewidth=2.6 - 0.45 * k, alpha=0.95 - 0.18 * k))
+                             color=c["bsTurquoise"], linewidth=2.6 - 0.45 * k, alpha=0.95 - 0.16 * k))
     for p in points[1:]:
         ax.add_patch(Circle(p, rng.choice((3.5, 4.5, 6, 8, 11)),
-                            color=c[rng.choice(("bsViolet", "bsViolet", "bsCyan", "bsLavender"))]))
-    ax.add_patch(Circle(focus, 20, color=c["bsMagenta"]))
-    ax.add_patch(Circle(focus, 8, color=c["bsMidnight"]))
+                            color=c[rng.choice(("bsSky", "bsTurquoise", "bsLavender", "bsOcean"))]))
+    ax.add_patch(Circle(focus, 20, color=c["bsOcean"]))
+    ax.add_patch(Circle(focus, 8, color=c["bsWhite"]))
     bold = font_manager.FontProperties(fname=str(bsc_style.FONT_FILES[1]), size=64)
-    ax.text(90, 185, "BEYOND", color="white", fontproperties=bold, va="baseline")
-    ax.text(90, 285, "THE SCROLL", color="white", fontproperties=bold, va="baseline")
-    ax.plot((94, 270), (325, 325), color=c["bsMagenta"], linewidth=4)
-    fig.savefig(target, dpi=100, facecolor=c["bsMidnight"], metadata={"Software": None})
+    ax.text(90, 185, "BEYOND", color=c["bsOcean"], fontproperties=bold, va="baseline")
+    ax.text(90, 285, "THE SCROLL", color=c["bsOcean"], fontproperties=bold, va="baseline")
+    ax.plot((94, 270), (325, 325), color=c["bsTurquoise"], linewidth=4)
+    fig.savefig(target, dpi=100, facecolor=c["bsIce"], metadata={"Software": None})
     plt.close(fig)
 
 
@@ -79,7 +79,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     page(REPORT, 1).save(OUT / "01-cover-report-p01.png")
     left, right = page(REPORT, 3), page(REPORT, 7)
-    pair = Image.new("RGB", (left.width + right.width + 24, left.height), bsc_style.C["bsViolet"])
+    pair = Image.new("RGB", (left.width + right.width + 24, left.height), bsc_style.C["bsSky"])
     pair.paste(left, (0, 0))
     pair.paste(right, (left.width + 24, 0))
     pair.save(OUT / "02-contents-p03-and-literature-p07.png")

@@ -20,14 +20,14 @@ def draw():
         for y in range(1, 6):
             product = x * y
             # three bands; the number in the corner carries the meaning, the fill only supports it
-            fill = C["bsLavender"] if product <= 6 else (C["bsMagenta"] if product >= 15 else "white")
-            ax.add_patch(Rectangle((x - 0.5, y - 0.5), 1, 1, facecolor=fill, edgecolor=C["bsIndigo"], linewidth=0.6))
+            fill = C["bsIce"] if product <= 6 else (C["bsLavender"] if product >= 15 else "white")
+            ax.add_patch(Rectangle((x - 0.5, y - 0.5), 1, 1, facecolor=fill, edgecolor=C["bsOcean"], linewidth=0.6))
             ax.text(x + 0.45, y - 0.45, str(product), ha="right", va="bottom", fontsize=8.5,
-                    color="white" if product >= 15 else C["bsCharcoal"])
+                    color=C["bsCharcoal"])
     for (x, y), ids in cells.items():
         ax.text(x, y + 0.08, "\n".join(", ".join(ids[i:i + 2]) for i in range(0, len(ids), 2)),
                 ha="center", va="center", weight="bold",
-                color="white" if x * y >= 15 else C["bsIndigo"], fontsize=9.5)
+                color=C["bsCharcoal"] if x * y >= 15 else C["bsOcean"], fontsize=9.5)
     ax.set_xlim(0.5, 5.5)
     ax.set_ylim(0.5, 5.5)
     ax.set_xticks(range(1, 6))

@@ -1,30 +1,23 @@
 negative control: #767676/#FFFFFF = 4.54 (pass), #777777/#FFFFFF = 4.48 (fail): OK
 colour A      colour B       ratio  verdict
-bsMidnight    bsIndigo        2.27  FAIL
-bsMidnight    bsViolet        3.64  AA-large/graphics only
-bsMidnight    bsMagenta       3.60  AA-large/graphics only
-bsMidnight    bsCyan          3.74  AA-large/graphics only
-bsMidnight    bsLavender     15.72  AAA
-bsMidnight    bsWhite        17.31  AAA
-bsMidnight    bsCharcoal      1.15  FAIL
-bsIndigo      bsViolet        1.60  FAIL
-bsIndigo      bsMagenta       1.59  FAIL
-bsIndigo      bsCyan          1.65  FAIL
-bsIndigo      bsLavender      6.93  AA
-bsIndigo      bsWhite         7.63  AAA
-bsIndigo      bsCharcoal      1.97  FAIL
-bsViolet      bsMagenta       1.01  FAIL
-bsViolet      bsCyan          1.03  FAIL
-bsViolet      bsLavender      4.32  AA-large/graphics only
-bsViolet      bsWhite         4.76  AA
-bsViolet      bsCharcoal      3.16  AA-large/graphics only
-bsMagenta     bsCyan          1.04  FAIL
-bsMagenta     bsLavender      4.36  AA-large/graphics only
-bsMagenta     bsWhite         4.80  AA
-bsMagenta     bsCharcoal      3.13  AA-large/graphics only
-bsCyan        bsLavender      4.20  AA-large/graphics only
-bsCyan        bsWhite         4.62  AA
-bsCyan        bsCharcoal      3.25  AA-large/graphics only
-bsLavender    bsWhite         1.10  FAIL
-bsLavender    bsCharcoal     13.66  AAA
-bsWhite       bsCharcoal     15.04  AAA
+bsOcean       bsSky           2.65  FAIL
+bsOcean       bsTurquoise     3.28  AA-large/graphics only
+bsOcean       bsLavender      2.89  FAIL
+bsOcean       bsIce           6.04  AA
+bsOcean       bsWhite         6.69  AA
+bsOcean       bsCharcoal      2.07  FAIL
+bsSky         bsTurquoise     1.24  FAIL
+bsSky         bsLavender      1.09  FAIL
+bsSky         bsIce           2.28  FAIL
+bsSky         bsWhite         2.53  FAIL
+bsSky         bsCharcoal      5.48  AA
+bsTurquoise   bsLavender      1.14  FAIL
+bsTurquoise   bsIce           1.84  FAIL
+bsTurquoise   bsWhite         2.04  FAIL
+bsTurquoise   bsCharcoal      6.80  AA
+bsLavender    bsIce           2.09  FAIL
+bsLavender    bsWhite         2.32  FAIL
+bsLavender    bsCharcoal      5.98  AA
+bsIce         bsWhite         1.11  FAIL
+bsIce         bsCharcoal     12.50  AAA
+bsWhite       bsCharcoal     13.85  AAA

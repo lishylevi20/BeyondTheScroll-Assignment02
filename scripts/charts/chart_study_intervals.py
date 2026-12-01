@@ -24,12 +24,12 @@ def draw():
             digits = 3 if key == "A" and r["ci_low"] else 2
             if r["ci_low"] and r["ci_high"]:
                 low, high = float(r["ci_low"]), float(r["ci_high"])
-                ax.hlines(y, low, high, color=C["bsIndigo"], linewidth=1.6)
-                ax.vlines([low, high], y - 0.14, y + 0.14, color=C["bsIndigo"], linewidth=1.2)
-                ax.plot(estimate, y, "s", color=C["bsCyan"], mec=C["bsMidnight"], ms=6)
+                ax.hlines(y, low, high, color=C["bsOcean"], linewidth=1.6)
+                ax.vlines([low, high], y - 0.14, y + 0.14, color=C["bsOcean"], linewidth=1.2)
+                ax.plot(estimate, y, "s", color=C["bsTurquoise"], mec=C["bsOcean"], ms=6)
                 value = f"{estimate:.{digits}f} [{low:.{digits}f}, {high:.{digits}f}]"
             else:
-                ax.plot(estimate, y, "o", mfc="white", mec=C["bsIndigo"], mew=1.4, ms=6.5)
+                ax.plot(estimate, y, "o", mfc="white", mec=C["bsOcean"], mew=1.4, ms=6.5)
                 value = f"{estimate:.{digits}f} (no CI reported)"
             ax.text(1.01, y, value, transform=ax.get_yaxis_transform(), va="center", fontsize=8.5)
             if key == "A":

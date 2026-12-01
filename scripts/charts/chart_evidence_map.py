@@ -26,11 +26,11 @@ def draw():
         for x, design in enumerate(designs):
             n = counts[(topic, design)]
             # fill darkness repeats the printed number, so nothing depends on colour
-            fill = "white" if n == 0 else (C["bsLavender"] if n == 1 else (C["bsViolet"] if n == 2 else C["bsMidnight"]))
+            fill = "white" if n == 0 else (C["bsIce"] if n == 1 else (C["bsSky"] if n == 2 else C["bsOcean"]))
             ax.add_patch(Rectangle((x - 0.5, y - 0.5), 1, 1, facecolor=fill, edgecolor=C["bsCharcoal"], linewidth=0.5))
             if n:
                 ax.text(x, y, str(n), ha="center", va="center", fontsize=9.5, weight="bold",
-                        color="white" if n >= 2 else C["bsIndigo"])
+                        color="white" if n >= 3 else (C["bsCharcoal"] if n == 2 else C["bsOcean"]))
         total = sum(counts[(topic, d)] for d in designs)
         ax.text(len(designs) - 0.3, y, str(total), ha="center", va="center", fontsize=9.5)
     ax.text(len(designs) - 0.3, -0.75, "All", ha="center", va="bottom", fontsize=9, weight="bold")

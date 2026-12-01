@@ -4,27 +4,27 @@
       "data/decision_matrix.csv": "240e915fe8b63eaee1b8d0a36e5c5bdd87d15c5e19a09d3d9ec01728b5bb8fb0",
       "miktex-font:LibertinusSans-Bold.otf": "6d321e921ae278afb3e81f7a1df4b65816b92928e838f3d11fc1abfe4c15715f",
       "miktex-font:LibertinusSans-Regular.otf": "41b60a752ab3b0eb1b1a689272b1502f165b2ed95d097194c2f56bc2009fa66e",
-      "palette": "f7da2d70393cb0d5e2b6f885b84bb94aae7b5390f910bfab611f52cb1c4f37b1",
+      "palette": "7a37a2ee1405522f8de3de12f89d91e3979087f4b77eddbab4d559879ffeae9e",
       "scripts/analysis/decision_matrix.py": "c578862793dfe71a37edda92f603284631dac3c2fb8bf87748d5c0b76b52afab",
-      "scripts/charts/bsc_style.py": "e4a19456680d3096231f9fd26d13a68659f6a22a24a7ce37074fa1e3c9de8f91",
-      "scripts/charts/chart_sensitivity.py": "f6b82af1f53b8bb3cb443a533cfb1c03fad68fc3f64c20883015161db0b4998a"
+      "scripts/charts/bsc_style.py": "642a0b88516c7457f153b0464b14da7d67db1176b4141e0ac77f6c5453a0bf71",
+      "scripts/charts/chart_sensitivity.py": "9593ff55c6bf8ee1c9928eade14f89acd3b64c2f59882da8b48f5141f68bd875"
     },
     "output": "figures/decision-sensitivity.pdf",
     "provenance": "author_assessment",
-    "sha256": "c8c27010a2b64d1df39d47d781b9c36e2dcab7143727b80cb114501befbdcda4",
+    "sha256": "7ff0522167372590dd567dfaa10c008e0ab3b3d3a72514d9a240bac26786b638",
     "source": "data/decision_matrix.csv via scripts/analysis/decision_matrix.py: author scores and weights"
   },
   "demo-synthetic": {
     "depends": {
       "miktex-font:LibertinusSans-Bold.otf": "6d321e921ae278afb3e81f7a1df4b65816b92928e838f3d11fc1abfe4c15715f",
       "miktex-font:LibertinusSans-Regular.otf": "41b60a752ab3b0eb1b1a689272b1502f165b2ed95d097194c2f56bc2009fa66e",
-      "palette": "f7da2d70393cb0d5e2b6f885b84bb94aae7b5390f910bfab611f52cb1c4f37b1",
-      "scripts/charts/bsc_style.py": "e4a19456680d3096231f9fd26d13a68659f6a22a24a7ce37074fa1e3c9de8f91",
-      "scripts/charts/chart_demo.py": "b3300935ebe9f07fc01bf785b83b5fcb4de0c333ef7cf5cf1799609e0e052cad"
+      "palette": "7a37a2ee1405522f8de3de12f89d91e3979087f4b77eddbab4d559879ffeae9e",
+      "scripts/charts/bsc_style.py": "642a0b88516c7457f153b0464b14da7d67db1176b4141e0ac77f6c5453a0bf71",
+      "scripts/charts/chart_demo.py": "98507e868af75e2719cadd53c4b86365e4a14d98972439a011540bf8433ae778"
     },
     "output": "figures/demo-synthetic.pdf",
     "provenance": "illustrative",
-    "sha256": "bf96b25394e82050803d0981dd915853f18fd4dc12679c9a42b22f53ff020d20",
+    "sha256": "edce4d23c08a94be5f263e4849628f75a7db0b1c519609c601829c5f80b37a2a",
     "source": "synthetic numbers written in this script; used only in tests/template-demo.tex"
   },
   "evidence-map": {
@@ -32,13 +32,13 @@
       "data/evidence_map.csv": "b4e8a1eff594041c778132bfbfe2642a6f251c5c5c0315991c810f99a2005c72",
       "miktex-font:LibertinusSans-Bold.otf": "6d321e921ae278afb3e81f7a1df4b65816b92928e838f3d11fc1abfe4c15715f",
       "miktex-font:LibertinusSans-Regular.otf": "41b60a752ab3b0eb1b1a689272b1502f165b2ed95d097194c2f56bc2009fa66e",
-      "palette": "f7da2d70393cb0d5e2b6f885b84bb94aae7b5390f910bfab611f52cb1c4f37b1",
-      "scripts/charts/bsc_style.py": "e4a19456680d3096231f9fd26d13a68659f6a22a24a7ce37074fa1e3c9de8f91",
-      "scripts/charts/chart_evidence_map.py": "0d88be54acec83bbaea83d0cc81bef5f4f1d111418c7ef00951fcf9f70b85d98"
+      "palette": "7a37a2ee1405522f8de3de12f89d91e3979087f4b77eddbab4d559879ffeae9e",
+      "scripts/charts/bsc_style.py": "642a0b88516c7457f153b0464b14da7d67db1176b4141e0ac77f6c5453a0bf71",
+      "scripts/charts/chart_evidence_map.py": "86a173abe0acfab01f0f6371197acf12ce9a7293c86c81e072c66c8038f524d2"
     },
     "output": "figures/evidence-map.pdf",
     "provenance": "data",
-    "sha256": "2de94d69e5294f866c87010c17787b2483aa53d52ba261b2c23f7c756bcd3bc1",
+    "sha256": "314ec88a2a00120107514b57b269130b01712ebc49d40ace3f75d42c60fe2bc0",
     "source": "data/evidence_map.csv: one row per cited source; topic assigned by the authors"
   },
   "fp1-windows": {
@@ -46,13 +46,13 @@
       "data/fp1_crosslagged.csv": "006379f6386d609e9b6ddb3bbf3c842b8986495752f59a9c9601ef2af4ab49a4",
       "miktex-font:LibertinusSans-Bold.otf": "6d321e921ae278afb3e81f7a1df4b65816b92928e838f3d11fc1abfe4c15715f",
       "miktex-font:LibertinusSans-Regular.otf": "41b60a752ab3b0eb1b1a689272b1502f165b2ed95d097194c2f56bc2009fa66e",
-      "palette": "f7da2d70393cb0d5e2b6f885b84bb94aae7b5390f910bfab611f52cb1c4f37b1",
-      "scripts/charts/bsc_style.py": "e4a19456680d3096231f9fd26d13a68659f6a22a24a7ce37074fa1e3c9de8f91",
-      "scripts/charts/chart_fp1_windows.py": "4d3f86cbd94200e9b56e60c5853d6fa2b60d81271324ffaa99c7cc125777f66d"
+      "palette": "7a37a2ee1405522f8de3de12f89d91e3979087f4b77eddbab4d559879ffeae9e",
+      "scripts/charts/bsc_style.py": "642a0b88516c7457f153b0464b14da7d67db1176b4141e0ac77f6c5453a0bf71",
+      "scripts/charts/chart_fp1_windows.py": "f31bf328952f08aa4e1fed7b439a2dee850c92f583656086376d24c8a8b3afec"
     },
     "output": "figures/fp1-windows.pdf",
     "provenance": "data",
-    "sha256": "9bbbc3abf9bc196f21c0dcbd89d70a47d8efb7d55517ca10244a4163836f0e79",
+    "sha256": "9c4561b0d7b6eec242d41d30169fb1d6bb1d9dd849198fe6407ee32bec7184e5",
     "source": "data/fp1_crosslagged.csv: Orben et al. 2022, Table 1, values as printed"
   },
   "gantt": {
@@ -60,13 +60,13 @@
       "data/wbs.csv": "7ecbf9db8ce21a10569491126e75e37af04c514f09edb6d7f8cfacdde1ca0143",
       "miktex-font:LibertinusSans-Bold.otf": "6d321e921ae278afb3e81f7a1df4b65816b92928e838f3d11fc1abfe4c15715f",
       "miktex-font:LibertinusSans-Regular.otf": "41b60a752ab3b0eb1b1a689272b1502f165b2ed95d097194c2f56bc2009fa66e",
-      "palette": "f7da2d70393cb0d5e2b6f885b84bb94aae7b5390f910bfab611f52cb1c4f37b1",
-      "scripts/charts/bsc_style.py": "e4a19456680d3096231f9fd26d13a68659f6a22a24a7ce37074fa1e3c9de8f91",
-      "scripts/charts/chart_gantt.py": "091adb1899d37fd9b58ebe9919d50faed5c97d7a877fe4d3c890a9e3dcce9cb3"
+      "palette": "7a37a2ee1405522f8de3de12f89d91e3979087f4b77eddbab4d559879ffeae9e",
+      "scripts/charts/bsc_style.py": "642a0b88516c7457f153b0464b14da7d67db1176b4141e0ac77f6c5453a0bf71",
+      "scripts/charts/chart_gantt.py": "2f169011f31f3ee679af119687c42daf04fd8d9d3a4e5d581a9ed815df4a46e2"
     },
     "output": "figures/gantt.pdf",
     "provenance": "author_assessment",
-    "sha256": "9d09aee5fdba3dc320a853ebc6d27d96f4a4defc1eaf54c80bf7cb907d936ebe",
+    "sha256": "0ba5411792e92edc0d60c844b4a8857b85eddfcb23f6e06af885f92970371f92",
     "source": "data/wbs.csv: planned schedule proposed by the authors"
   },
   "risk-matrix": {
@@ -74,13 +74,13 @@
       "data/risks.csv": "4a3d1a42ee545e8a36e9a96e9b110aadc4554f302934537383105439489330a0",
       "miktex-font:LibertinusSans-Bold.otf": "6d321e921ae278afb3e81f7a1df4b65816b92928e838f3d11fc1abfe4c15715f",
       "miktex-font:LibertinusSans-Regular.otf": "41b60a752ab3b0eb1b1a689272b1502f165b2ed95d097194c2f56bc2009fa66e",
-      "palette": "f7da2d70393cb0d5e2b6f885b84bb94aae7b5390f910bfab611f52cb1c4f37b1",
-      "scripts/charts/bsc_style.py": "e4a19456680d3096231f9fd26d13a68659f6a22a24a7ce37074fa1e3c9de8f91",
-      "scripts/charts/chart_risk.py": "19b462e35fcb1a2ac5637ca00689d16f8e0f12e39ec56f52af536304e7554ca9"
+      "palette": "7a37a2ee1405522f8de3de12f89d91e3979087f4b77eddbab4d559879ffeae9e",
+      "scripts/charts/bsc_style.py": "642a0b88516c7457f153b0464b14da7d67db1176b4141e0ac77f6c5453a0bf71",
+      "scripts/charts/chart_risk.py": "35a75e8d6e7afbf3cbe8eaa9ff0a48173ff938310f952dd424b56ec6525cf236"
     },
     "output": "figures/risk-matrix.pdf",
     "provenance": "author_assessment",
-    "sha256": "f14a4d4c9469448fc34dfa774662aad536506052a9c64eb50e072a7945ea3bf0",
+    "sha256": "541b76f6cc103b757bbc3a70d9ee17be3eae9efa3fccf143d0f7999be48b7aa9",
     "source": "data/risks.csv: likelihood and impact (1-5) assessed by the authors"
   },
   "study-intervals": {
@@ -88,13 +88,13 @@
       "data/study_estimates.csv": "28a4114e50a7586d55c73d5c2e9a32f5f155601f255ecf5f70929ccfc88eeb87",
       "miktex-font:LibertinusSans-Bold.otf": "6d321e921ae278afb3e81f7a1df4b65816b92928e838f3d11fc1abfe4c15715f",
       "miktex-font:LibertinusSans-Regular.otf": "41b60a752ab3b0eb1b1a689272b1502f165b2ed95d097194c2f56bc2009fa66e",
-      "palette": "f7da2d70393cb0d5e2b6f885b84bb94aae7b5390f910bfab611f52cb1c4f37b1",
-      "scripts/charts/bsc_style.py": "e4a19456680d3096231f9fd26d13a68659f6a22a24a7ce37074fa1e3c9de8f91",
-      "scripts/charts/chart_study_intervals.py": "35e47b97138eb589ab26250319f0821e8970c725fa78743ad4f33c290a407282"
+      "palette": "7a37a2ee1405522f8de3de12f89d91e3979087f4b77eddbab4d559879ffeae9e",
+      "scripts/charts/bsc_style.py": "642a0b88516c7457f153b0464b14da7d67db1176b4141e0ac77f6c5453a0bf71",
+      "scripts/charts/chart_study_intervals.py": "fe0ff30a25ea2b12b2ce0bf97616edd9002a9045c22cb0f32893e278e7eff988"
     },
     "output": "figures/study-intervals.pdf",
     "provenance": "data",
-    "sha256": "ccc3fe80b05fbba1384c41f8798489cf3806bbe822b78e136662766b5a076d42",
+    "sha256": "7c2cd37e56c4d610a1be4e3f2e1cacd889af1a7716fcf72c4e5e62461e8c5ca4",
     "source": "data/study_estimates.csv: values as stated in each study's abstract, untransformed"
   }
 }

@@ -29,14 +29,14 @@ def draw():
     for y, name in enumerate(order):
         for rank in range(1, n_ranks + 1):
             count = sum(r[name] == rank for r in all_ranks)
-            fill = "white" if count == 0 else (C["bsIndigo"] if count > len(all_ranks) / 2 else C["bsLavender"])
+            fill = "white" if count == 0 else (C["bsOcean"] if count > len(all_ranks) / 2 else C["bsIce"])
             ax.add_patch(Rectangle((rank - 0.5, y - 0.5), 1, 1, facecolor=fill, edgecolor=C["bsCharcoal"],
                                    linewidth=0.5))
             if count:
                 ax.text(rank, y, str(count), ha="center", va="center", fontsize=9.5, weight="bold",
-                        color="white" if fill == C["bsIndigo"] else C["bsIndigo"])
+                        color="white" if fill == C["bsOcean"] else C["bsOcean"])
         ax.text(1.02, y, f"{base[name]:.2f}", transform=ax.get_yaxis_transform(), va="center", fontsize=9)
-    ax.text(1.02, 1.02, "Score", transform=ax.transAxes, fontsize=9, weight="bold", color=C["bsIndigo"], va="bottom")
+    ax.text(1.02, 1.02, "Score", transform=ax.transAxes, fontsize=9, weight="bold", color=C["bsOcean"], va="bottom")
     ax.set_xlim(0.5, n_ranks + 0.5)
     ax.set_ylim(len(order) - 0.5, -0.5)
     ax.set_xticks(range(1, n_ranks + 1), [f"Rank {i}" for i in range(1, n_ranks + 1)])

@@ -12,10 +12,10 @@ A 25-page English research and design report on how social media relates to the 
 
 | Deliverable | File | Pages | SHA-256 |
 |---|---|---|---|
-| Final report | [`release/Beyond_the_Scroll_Final_Report.pdf`](release/Beyond_the_Scroll_Final_Report.pdf) | 25 | `c1555aa0…c38e` |
-| Supplementary BiDi validation | [`release/bidi-validation.pdf`](release/bidi-validation.pdf) | 10 (not part of the 25) | `3c5857dc…ce50` |
+| Final report | [`release/Beyond_the_Scroll_Final_Report.pdf`](release/Beyond_the_Scroll_Final_Report.pdf) | 25 | `ac9e2733…927f` |
+| Supplementary BiDi validation | [`release/bidi-validation.pdf`](release/bidi-validation.pdf) | 10 (not part of the 25) | `9bcef683…d635` |
 
-> **Status:** CLS 1.1.1 (unified digital editorial colour palette, redesigned cover, and enforced bold headings by Bar Aluma Savti; content unchanged from RC5 `bc43325`). Prior full release audit: [`qa/FINAL_COMPLIANCE_REPORT.md`](qa/FINAL_COMPLIANCE_REPORT.md).
+> **Status:** CLS 1.2.0 (Social Connect visual identity, light cover, and selective thematic TikZ outline icons by Bar Aluma Savti; content unchanged from RC5 `bc43325`). Prior full release audit: [`qa/FINAL_COMPLIANCE_REPORT.md`](qa/FINAL_COMPLIANCE_REPORT.md).
 
 ## Preview
 

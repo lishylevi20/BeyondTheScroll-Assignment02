@@ -1,9 +1,9 @@
 % Digital Balance Framework: privacy-by-design data flow (PRD 9, F1-F3). Original diagram, no numbers.
 \begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\footnotesize,
-  flowstep/.style={draw=bsIndigo,line width=0.6pt,fill=white,align=center,inner sep=1.2mm,text width=24mm,minimum height=15mm},
-  gate/.style={draw=bsIndigo,line width=0.9pt,fill=bsLavender,align=center,inner sep=1.2mm,text width=24mm,minimum height=15mm},
-  stop/.style={draw=bsMagenta,line width=0.6pt,dashed,align=center,inner sep=1.2mm,text width=34mm,minimum height=11mm},
-  flow/.style={-{Stealth[length=2mm]},draw=bsIndigo,line width=0.7pt}]
+  flowstep/.style={draw=bsOcean,line width=0.6pt,fill=white,align=center,inner sep=1.2mm,text width=24mm,minimum height=15mm},
+  gate/.style={draw=bsOcean,line width=0.9pt,fill=bsIce,align=center,inner sep=1.2mm,text width=24mm,minimum height=15mm},
+  stop/.style={draw=bsLavender,line width=0.8pt,dashed,align=center,inner sep=1.2mm,text width=34mm,minimum height=11mm},
+  flow/.style={-{Stealth[length=2mm]},draw=bsOcean,line width=0.7pt}]
   \node[gate] (consent) at (13,0) {\textbf{1 Consent}\\opt in per layer};
   \node[flowstep] (collect) at (44,0) {\textbf{2 Collect}\\app category, time of day, user notes};
   \node[flowstep] (process) at (75,0) {\textbf{3 Process}\\summaries computed on the device};
@@ -14,5 +14,5 @@
   \node[stop] (n1) at (44,19) {Not collected: message or post content, contacts, location};
   \node[stop] (n2) at (84,19) {Not inferred: mood, diagnosis or risk level};
   \node[stop] (n3) at (124,19) {Not sent: raw data to a server, a parent or an advertiser};
-  \draw[dashed,draw=bsMagenta] (n1)--(collect) (n2)--(process.north) (n3)--(show);
+  \draw[dashed,draw=bsLavender,line width=0.7pt] (n1)--(collect) (n2)--(process.north) (n3)--(show);
 \end{tikzpicture}

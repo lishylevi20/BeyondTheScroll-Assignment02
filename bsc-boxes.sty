@@ -2,7 +2,7 @@
 % meaning never depends on colour (PRD 13). Boxes are unbreakable, numbered per chapter and limited
 % to one third of the text height (a taller box is a class error).
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bsc-boxes}[2026/12/01 v1.1.1 Beyond the Scroll editorial boxes]
+\ProvidesPackage{bsc-boxes}[2026/12/01 v1.2.0 Beyond the Scroll editorial boxes]
 \RequirePackage[most]{tcolorbox}
 \RequirePackage{tikz}
 
@@ -10,8 +10,8 @@
 \renewcommand\thebsbox{\thechapter.\arabic{bsbox}}
 \newsavebox\bsc@boxbox
 
-% Original 12pt icons, drawn in Deep Indigo on the Soft Lavender fill.
-\newcommand\bsc@icon[1]{\tikz[baseline=1.5pt,x=1pt,y=1pt,line width=1pt,draw=bsIndigo,fill=bsIndigo,
+% Original 12pt icons, drawn in Ocean Blue on the Ice Blue fill.
+\newcommand\bsc@icon[1]{\tikz[baseline=1.5pt,x=1pt,y=1pt,line width=1pt,draw=bsOcean,fill=bsOcean,
   line cap=round,line join=round]{\useasboundingbox (0,0) rectangle (12,12);\csname bsc@icon@#1\endcsname}}
 \def\bsc@icon@insight{\draw (6,7) circle (3.6); \draw (4.4,2.6)--(7.6,2.6) (5,0.6)--(7,0.6);}
 \def\bsc@icon@finding{\fill (6,12)--(8,7.8)--(12,6)--(8,4.2)--(6,0)--(4,4.2)--(0,6)--(4,7.8)--cycle;}
@@ -27,11 +27,11 @@
   \refstepcounter{bsbox}%
   \begin{lrbox}{\bsc@boxbox}%
     \begin{minipage}{\linewidth}%
-    \begin{tcolorbox}[enhanced,sharp corners,colback=bsLavender,colframe=bsLavender,boxrule=0pt,
+    \begin{tcolorbox}[enhanced,sharp corners,colback=bsIce,colframe=bsIce,boxrule=0pt,
       left=5mm,right=4mm,top=2.5mm,bottom=2.5mm,before skip=0pt,after skip=0pt,
       borderline west={2.5pt}{0pt}{#3},before upper={\setlength\parskip{4pt}}]
       \color{bsCharcoal}%
-      {\sffamily\bfseries\color{bsIndigo}\raggedright\bsc@icon{#1}\hspace{5pt}\textbf{#2\ \thebsbox: #4}\par}%
+      {\sffamily\bfseries\color{bsOcean}\raggedright\bsc@icon{#1}\hspace{5pt}\textbf{#2\ \thebsbox: #4}\par}%
       \vspace{3pt}#5%
     \end{tcolorbox}%
     \end{minipage}%
@@ -43,10 +43,10 @@
   \noindent\usebox\bsc@boxbox\par
   \addvspace{8pt plus 2pt minus 2pt}}
 
-\NewDocumentEnvironment{bsinsight}{m +b}{\bsc@box{insight}{Insight}{bsCyan}{#1}{#2}}{}
-\NewDocumentEnvironment{bskeyfinding}{m +b}{\bsc@box{finding}{Key finding}{bsIndigo}{#1}{#2}}{}
-\NewDocumentEnvironment{bsmethod}{m +b}{\bsc@box{method}{Method note}{bsViolet}{#1}{#2}}{}
-\NewDocumentEnvironment{bsrisk}{m +b}{\bsc@box{risk}{Risk}{bsMagenta}{#1}{#2}}{}
-\NewDocumentEnvironment{bslimitation}{m +b}{\bsc@box{limitation}{Limitation}{bsMagenta}{#1}{#2}}{}
-\NewDocumentEnvironment{bsrecommend}{m +b}{\bsc@box{recommend}{Recommendation}{bsCyan}{#1}{#2}}{}
+\NewDocumentEnvironment{bsinsight}{m +b}{\bsc@box{insight}{Insight}{bsTurquoise}{#1}{#2}}{}
+\NewDocumentEnvironment{bskeyfinding}{m +b}{\bsc@box{finding}{Key finding}{bsOcean}{#1}{#2}}{}
+\NewDocumentEnvironment{bsmethod}{m +b}{\bsc@box{method}{Method note}{bsSky}{#1}{#2}}{}
+\NewDocumentEnvironment{bsrisk}{m +b}{\bsc@box{risk}{Risk}{bsLavender}{#1}{#2}}{}
+\NewDocumentEnvironment{bslimitation}{m +b}{\bsc@box{limitation}{Limitation}{bsLavender}{#1}{#2}}{}
+\NewDocumentEnvironment{bsrecommend}{m +b}{\bsc@box{recommend}{Recommendation}{bsTurquoise}{#1}{#2}}{}
 \endinput

@@ -2,6 +2,13 @@
 
 All of `beyondscroll.cls` and the `bsc-*.sty` modules carry one version and date.
 
+## [1.2.0] - 2026-12-01
+Bright "Social Connect" identity and selective thematic TikZ outline icons (Bar Aluma Savti, final design contribution):
+- `bsc-colors.sty`: applied Ocean Blue (`#365B9D`), Sky Blue (`#6DA8DE`), Turquoise (`#65C5C1`), Lavender (`#B3A0E4`), Ice Blue (`#EAF5FB`), and White (`#FFFFFF`), paired with Deep Ocean Ink (`#1E2D45`) for body text and high-contrast labels.
+- `bsc-cover.sty` & `scripts/cover/make_cover.py`: redesigned into a light White and Ice Blue cover with generous whitespace, bold Ocean Blue title, Turquoise accent bar, and subtle Sky Blue / Turquoise / Lavender network patterns.
+- `bsc-layout.sty`: added selective vector TikZ outline icons (`smartphone`, `messages`, `connections`, `mentalhealth`, `sleep`, `privacy`, `research`, `analysis`, `roadmap`, `insight`) inside chapter banners (`bsIce` on `bsOcean`) and thematic content headers without altering prose or page breaks.
+- `bsc-boxes.sty`, `bsc-floats.sty`, `bsc-code.sty`, `scripts/charts/`, `figures/dbf-*.tex`, `supplementary/bidi-validation.tex`: updated all UI components, diagrams, and charts to the Social Connect palette and regenerated figures from source.
+
 ## [1.1.1] - 2026-12-01
 Consistent bold heading enforcement (Bar Aluma Savti, contribution 03):
 - `bsc-layout.sty`: added explicit `\sffamily\bfseries` `numberless` rules for `\section*` and `\subsection*` plus `\subsubsection` (numbered and numberless), matching chapter banners, numbered headings, and list headings.

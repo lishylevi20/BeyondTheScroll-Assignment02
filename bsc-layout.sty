@@ -1,10 +1,11 @@
-% bsc-layout.sty: geometry, furniture, headings, chapter banner, front matter, lists, bibliography,
-% hyperlinks, metadata and placeholders. All recurring presentation rules live in the class files.
+% bsc-layout.sty: geometry, furniture, headings, chapter banner, thematic outline icons, front matter,
+% lists, bibliography, hyperlinks, metadata and placeholders. All recurring rules live in the class files.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bsc-layout}[2026/12/01 v1.1.1 Beyond the Scroll layout]
+\ProvidesPackage{bsc-layout}[2026/12/01 v1.2.0 Beyond the Scroll layout]
 \RequirePackage[a4paper,left=25mm,right=25mm,top=24mm,bottom=24mm,
   headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
 \RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
 \RequirePackage[explicit,nobottomtitles*]{titlesec}
 \RequirePackage{titletoc}
 \RequirePackage{fancyhdr}
@@ -26,7 +27,7 @@
   \wlog{bsc-placeholder: metadata}%
   {\sffamily\bfseries[#1]}}
 % \bsplaceholder[<kind>]{<planned words>}{<intent>}  (content skeleton; fails a -Final build)
-% The block is boxed first so that the coral rule can take its height and depth (CLS-001).
+% The block is boxed first so that the accent rule can take its height and depth (CLS-001).
 % \leavevmode keeps the colour whatsit out of the vertical list, so the [t] box aligns on its first
 % baseline; resetting \prevdepth makes the following heading space itself as after prose (CLS-002).
 \newsavebox\bsc@phbox
@@ -35,11 +36,11 @@
   \par
   \sbox\bsc@phbox{\begin{minipage}[t]{\linewidth}%
     \sffamily\normalsize\leavevmode
-    {\bfseries\color{bsIndigo}Placeholder: #1\ifnum#2>0\relax, about #2 words\fi}\strut\par
+    {\bfseries\color{bsOcean}Placeholder: #1\ifnum#2>0\relax, about #2 words\fi}\strut\par
     #3\strut\par
   \end{minipage}}%
   \noindent
-  \llap{{\color{bsMagenta}\vrule width 3pt height \ht\bsc@phbox depth \dp\bsc@phbox}\hspace{5pt}}%
+  \llap{{\color{bsTurquoise}\vrule width 3pt height \ht\bsc@phbox depth \dp\bsc@phbox}\hspace{5pt}}%
   \usebox\bsc@phbox\par
   \prevdepth=\dp\strutbox}
 
@@ -52,15 +53,105 @@
 \providecommand\bsContributors{}
 \InputIfFileExists{config/metadata.tex}{}{\ClassWarning{beyondscroll}{config/metadata.tex not found}}
 
+% ---------------------------------------------------------------- thematic outline icons (vector TikZ)
+\newcommand\bsc@drawicon[4]{% #1 size mm, #2 color, #3 line width, #4 key
+  \if\relax\detokenize{#4}\relax\else
+  \begin{tikzpicture}[x=#1/16,y=#1/16,draw=#2,line width=#3,line cap=round,line join=round]
+    \useasboundingbox (0,0) rectangle (16,16);
+    \csname bsc@picon@#4\endcsname
+  \end{tikzpicture}%
+  \fi}
+\def\bsc@picon@smartphone{%
+  \draw[rounded corners=1.2pt] (4,1.2) rectangle (12,14.8);
+  \draw (5.2,3.4) rectangle (10.8,12.4);
+  \draw (7.2,2.2)--(8.8,2.2) (7.1,13.6)--(8.9,13.6);}
+\def\bsc@picon@messages{%
+  \draw[rounded corners=1.2pt] (1.8,6.8) rectangle (10.4,14.0);
+  \draw (3.6,11.2)--(8.6,11.2) (3.6,9.4)--(7.0,9.4);
+  \draw[rounded corners=1.2pt,fill=none] (5.6,2.0) rectangle (14.2,8.4);
+  \draw (7.4,5.8)--(12.4,5.8) (7.4,4.0)--(10.8,4.0);}
+\def\bsc@picon@connections{%
+  \draw (5.0,5.2)--(7.1,11.0) (11.0,5.2)--(8.9,11.0) (5.4,4.2)--(10.6,4.2);
+  \draw (8.0,12.6) circle (1.7);
+  \draw (3.8,4.2) circle (1.7);
+  \draw (12.2,4.2) circle (1.7);}
+\def\bsc@picon@mentalhealth{%
+  \draw (8.0,2.4) .. controls (2.2,6.0) and (2.2,11.8) .. (5.4,13.3)
+    .. controls (7.0,14.0) and (8.0,12.2) .. (8.0,11.5)
+    .. controls (8.0,12.2) and (9.0,14.0) .. (10.6,13.3)
+    .. controls (13.8,11.8) and (13.8,6.0) .. (8.0,2.4) -- cycle;
+  \draw (5.0,7.8)--(6.6,7.8)--(7.5,9.8)--(8.7,6.0)--(9.5,7.8)--(11.0,7.8);}
+\def\bsc@picon@sleep{%
+  \draw (10.2,13.6) arc[start angle=68,end angle=292,radius=5.6]
+    arc[start angle=260,end angle=98,radius=4.1];
+  \draw (11.4,11.5)--(12.8,11.5) (12.1,10.8)--(12.1,12.2);
+  \draw (13.0,7.8)--(14.0,7.8) (13.5,7.3)--(13.5,8.3);}
+\def\bsc@picon@privacy{%
+  \draw (8.0,14.4)--(13.4,12.2)--(13.4,7.4) .. controls (13.4,4.2) and (10.6,2.1) .. (8.0,1.3)
+    .. controls (5.4,2.1) and (2.6,4.2) .. (2.6,7.4)--(2.6,12.2)--cycle;
+  \draw (8.0,9.4) circle (1.4);
+  \draw (8.0,8.0)--(8.0,5.2);}
+\def\bsc@picon@research{%
+  \draw (2.6,1.6)--(10.4,1.6)--(10.4,11.4)--(8.0,14.0)--(2.6,14.0)--cycle;
+  \draw (8.0,14.0)--(8.0,11.4)--(10.4,11.4);
+  \draw (4.4,9.2)--(8.4,9.2) (4.4,7.2)--(7.0,7.2);
+  \draw (10.8,5.2) circle (2.4);
+  \draw (12.5,3.5)--(14.4,1.6);}
+\def\bsc@picon@analysis{%
+  \draw (2.2,2.4)--(2.2,13.6) (2.2,2.4)--(13.8,2.4);
+  \draw (4.4,2.4) rectangle (6.2,7.6);
+  \draw (7.6,2.4) rectangle (9.4,11.6);
+  \draw (10.8,2.4) rectangle (12.6,9.6);}
+\def\bsc@picon@roadmap{%
+  \draw (2.2,3.4)--(13.8,3.4);
+  \draw (4.0,3.4) circle (1.1) (8.0,7.8) circle (1.1) (12.0,12.2) circle (1.1);
+  \draw (4.8,4.3)--(7.2,6.9) (8.8,8.7)--(11.2,11.3);}
+\def\bsc@picon@insight{%
+  \draw (8.0,9.4) circle (3.5);
+  \draw (6.2,5.6)--(9.8,5.6) (6.6,3.8)--(9.4,3.8) (7.2,2.2)--(8.8,2.2);
+  \draw (8.0,14.0)--(8.0,15.0) (3.4,12.4)--(4.2,11.6) (12.6,12.4)--(11.8,11.6);}
+
+\newcommand\bsc@bannericonkey{}
+\newcommand\bsc@selectbannericon{%
+  \gdef\bsc@bannericonkey{}%
+  \ifnum\value{chapter}=1\gdef\bsc@bannericonkey{smartphone}\fi
+  \ifnum\value{chapter}=2\gdef\bsc@bannericonkey{research}\fi
+  \ifnum\value{chapter}=3\gdef\bsc@bannericonkey{mentalhealth}\fi
+  \ifnum\value{chapter}=4\gdef\bsc@bannericonkey{messages}\fi
+  \ifnum\value{chapter}=5\gdef\bsc@bannericonkey{analysis}\fi
+  \ifnum\value{chapter}=6\gdef\bsc@bannericonkey{privacy}\fi
+  \ifnum\value{chapter}=7\gdef\bsc@bannericonkey{roadmap}\fi
+  \ifnum\value{chapter}=8\gdef\bsc@bannericonkey{insight}\fi}
+
+\newif\ifbsc@inmain
+\bsc@inmainfalse
+\newcommand\bsc@headericon{%
+  \ifbsc@inmain\ifbsc@bidi\else
+    \ifcase\value{page}%
+      \or\or \raisebox{-1.2pt}{\bsc@drawicon{4.0mm}{bsOcean}{0.7pt}{connections}}\hspace{3.5pt}%
+      \or\or \raisebox{-1.2pt}{\bsc@drawicon{4.0mm}{bsOcean}{0.7pt}{research}}\hspace{3.5pt}%
+      \or \raisebox{-1.2pt}{\bsc@drawicon{4.0mm}{bsOcean}{0.7pt}{analysis}}\hspace{3.5pt}%
+      \or \raisebox{-1.2pt}{\bsc@drawicon{4.0mm}{bsOcean}{0.7pt}{insight}}\hspace{3.5pt}%
+      \or\or \raisebox{-1.2pt}{\bsc@drawicon{4.0mm}{bsOcean}{0.7pt}{mentalhealth}}\hspace{3.5pt}%
+      \or \raisebox{-1.2pt}{\bsc@drawicon{4.0mm}{bsOcean}{0.7pt}{sleep}}\hspace{3.5pt}%
+      \or \raisebox{-1.2pt}{\bsc@drawicon{4.0mm}{bsOcean}{0.7pt}{messages}}\hspace{3.5pt}%
+      \or \raisebox{-1.2pt}{\bsc@drawicon{4.0mm}{bsOcean}{0.7pt}{connections}}\hspace{3.5pt}%
+      \or\or \raisebox{-1.2pt}{\bsc@drawicon{4.0mm}{bsOcean}{0.7pt}{smartphone}}\hspace{3.5pt}%
+      \or\or \raisebox{-1.2pt}{\bsc@drawicon{4.0mm}{bsOcean}{0.7pt}{analysis}}\hspace{3.5pt}%
+      \or\or \raisebox{-1.2pt}{\bsc@drawicon{4.0mm}{bsOcean}{0.7pt}{privacy}}\hspace{3.5pt}%
+      \or\or \raisebox{-1.2pt}{\bsc@drawicon{4.0mm}{bsOcean}{0.7pt}{roadmap}}\hspace{3.5pt}%
+    \fi
+  \fi\fi}
+
 % ---------------------------------------------------------------- running furniture (DOC-05)
 \newcommand\bsc@furniturefont{\sffamily\scriptsize\color{bsCharcoal}}
 \fancypagestyle{bsc}{%
   \fancyhf{}%
   \fancyhead[L]{\bsc@furniturefont \bsReportTitle}%
-  \fancyhead[R]{\bsc@furniturefont \nouppercase{\leftmark}}%
+  \fancyhead[R]{\bsc@headericon\bsc@furniturefont \nouppercase{\leftmark}}%
   \fancyfoot[L]{\bsc@furniturefont \bsReportSubtitle}%
-  \fancyfoot[R]{\sffamily\small\color{bsIndigo}\thepage}%
-  \renewcommand\headrule{{\color{bsViolet}\hrule width\headwidth height 0.8pt}}%
+  \fancyfoot[R]{\sffamily\small\color{bsOcean}\thepage}%
+  \renewcommand\headrule{{\color{bsSky}\hrule width\headwidth height 0.8pt}}%
   \renewcommand\footrulewidth{0pt}}
 \fancypagestyle{plain}{\pagestyle{bsc}}
 \pagestyle{bsc}
@@ -69,28 +160,32 @@
 
 % ---------------------------------------------------------------- compact chapter opening (<= 22mm)
 \newcommand\bsc@banner[2]{% #1 kicker (may be empty), #2 title
-  \begin{tcolorbox}[enhanced,colback=bsIndigo,colframe=bsIndigo,sharp corners,boxrule=0pt,
-    height=21mm,valign=center,left=7mm,right=4mm,top=1mm,bottom=1mm,before skip=0pt,after skip=0pt,
-    borderline west={2.5mm}{0pt}{bsViolet}]
+  \begin{tcolorbox}[enhanced,colback=bsOcean,colframe=bsOcean,sharp corners,boxrule=0pt,
+    height=21mm,valign=center,left=7mm,right=18mm,top=1mm,bottom=1mm,before skip=0pt,after skip=0pt,
+    borderline west={2.5mm}{0pt}{bsTurquoise},
+    overlay={\ifx\bsc@bannericonkey\empty\else
+      \node[anchor=east,inner sep=0pt,opacity=0.9] at ([xshift=-6mm]frame.east)
+        {\bsc@drawicon{10.5mm}{bsIce}{0.95pt}{\bsc@bannericonkey}};
+    \fi}]
     \sffamily\raggedright
-    \if\relax\detokenize{#1}\relax\else{\bfseries\small\color{bsLavender}#1\par}\fi
+    \if\relax\detokenize{#1}\relax\else{\bfseries\small\color{bsIce}#1\par}\fi
     {\bfseries\fontsize{19}{23}\selectfont\color{white}#2\par}%
-  \end{tcolorbox}}
-\titleformat{\chapter}[block]{}{}{0pt}{\bsc@banner{Chapter \thechapter}{#1}}
+  \end{tcolorbox}\gdef\bsc@bannericonkey{}}
+\titleformat{\chapter}[block]{}{}{0pt}{\bsc@selectbannericon\bsc@banner{Chapter \thechapter}{#1}}
 \titleformat{name=\chapter,numberless}[block]{}{}{0pt}{\bsc@banner{}{#1}}
 % titlesec leaves a 36pt gap above a boxed chapter title; cancel it so the banner starts at the text top.
 \titlespacing*{\chapter}{0pt}{-36pt}{6mm}
-\titleformat{\section}{\sffamily\bfseries\fontsize{13.5}{17}\selectfont\color{bsIndigo}}
+\titleformat{\section}{\sffamily\bfseries\fontsize{13.5}{17}\selectfont\color{bsOcean}}
   {\thesection}{0.7em}{#1}
-\titleformat{name=\section,numberless}{\sffamily\bfseries\fontsize{13.5}{17}\selectfont\color{bsIndigo}}
+\titleformat{name=\section,numberless}{\sffamily\bfseries\fontsize{13.5}{17}\selectfont\color{bsOcean}}
   {}{0pt}{#1}
-\titleformat{\subsection}{\sffamily\bfseries\fontsize{11.5}{15}\selectfont\color{bsIndigo}}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{11.5}{15}\selectfont\color{bsOcean}}
   {\thesubsection}{0.7em}{#1}
-\titleformat{name=\subsection,numberless}{\sffamily\bfseries\fontsize{11.5}{15}\selectfont\color{bsIndigo}}
+\titleformat{name=\subsection,numberless}{\sffamily\bfseries\fontsize{11.5}{15}\selectfont\color{bsOcean}}
   {}{0pt}{#1}
-\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\selectfont\color{bsIndigo}}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\selectfont\color{bsOcean}}
   {\thesubsubsection}{0.7em}{#1}
-\titleformat{name=\subsubsection,numberless}{\sffamily\bfseries\normalsize\selectfont\color{bsIndigo}}
+\titleformat{name=\subsubsection,numberless}{\sffamily\bfseries\normalsize\selectfont\color{bsOcean}}
   {}{0pt}{#1}
 \titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{3pt}
 \titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 2pt}{2pt}
@@ -100,9 +195,9 @@
 
 % ---------------------------------------------------------------- contents and lists (one page each)
 \contentsmargin{2em}
-\titlecontents{chapter}[0pt]{\addvspace{4pt}\sffamily\bfseries\color{bsIndigo}\fontsize{10.5}{13.2}\selectfont}
+\titlecontents{chapter}[0pt]{\addvspace{4pt}\sffamily\bfseries\color{bsOcean}\fontsize{10.5}{13.2}\selectfont}
   {\contentslabel[\thecontentslabel]{1.8em}\hspace*{0pt}}{}{\hfill\contentspage}
-\titlecontents{chapter}[1.8em]{\addvspace{4pt}\sffamily\bfseries\color{bsIndigo}\fontsize{10.5}{13.2}\selectfont}
+\titlecontents{chapter}[1.8em]{\addvspace{4pt}\sffamily\bfseries\color{bsOcean}\fontsize{10.5}{13.2}\selectfont}
   {\contentslabel{1.8em}}{\hspace*{-1.8em}}{\hfill\contentspage}
 \titlecontents{section}[4.2em]{\fontsize{10}{12.8}\selectfont}
   {\contentslabel{2.4em}}{}{\titlerule*[0.8em]{.}\contentspage}
@@ -114,10 +209,12 @@
 \newcommand\bsc@frontchapter[2]{% #1 bookmark key, #2 title
   \chapter*{#2}\pdfbookmark[0]{#2}{#1}\markboth{#2}{}}
 \newcommand\bscontents{%
+  \gdef\bsc@bannericonkey{}%
   \clearpage\bsc@frontchapter{bsc.toc}{Contents}%
   {\parskip0pt\hypersetup{pdfborder={0 0 0}}\@starttoc{toc}}}  % contents entries: no link boxes
 % \bslists{<abbreviation file>}: list of figures, list of tables, abbreviations on one page.
 \newcommand\bslists[1]{%
+  \gdef\bsc@bannericonkey{}%
   \clearpage\bsc@frontchapter{bsc.lists}{Lists of figures, tables and abbreviations}%
   {\parskip0pt
    \renewcommand\bottomtitlespace{0pt}% this page is a list, not prose: keep it on one page
@@ -132,11 +229,12 @@
 \newcommand\bsabbreviation[2]{\item[#1] #2}
 
 \newcommand\bsexecutivesummary[1]{%
-  \clearpage\bsc@frontchapter{bsc.summary}{Executive summary}\input{#1}}
-\newcommand\bskeywords[1]{\par\medskip{\sffamily\bfseries\color{bsIndigo}Keywords: }#1\par}
+  \gdef\bsc@bannericonkey{research}%
+  \clearpage\bsc@frontchapter{bsc.summary}{Executive summary}\gdef\bsc@bannericonkey{}\input{#1}}
+\newcommand\bskeywords[1]{\par\medskip{\sffamily\bfseries\color{bsOcean}Keywords: }#1\par}
 
-\newcommand\bsfrontmatter{\pagenumbering{roman}}
-\newcommand\bsmainmatter{\clearpage\pagenumbering{arabic}}
+\newcommand\bsfrontmatter{\bsc@inmainfalse\pagenumbering{roman}}
+\newcommand\bsmainmatter{\clearpage\bsc@inmaintrue\pagenumbering{arabic}}
 
 % ---------------------------------------------------------------- bibliography (IEEE, BIB-FIT bounds)
 \newcommand\bsc@bibsize{\small}          % bounds: 8.5-10.5pt
@@ -155,12 +253,14 @@
   \renewcommand\bsc@bibsize{\fontsize{#1}{#2}\selectfont}%
   \setlength\bibitemsep{#3pt}}
 \newcommand\bsbibliography{%
-  \clearpage\markboth{Bibliography}{}\printbibliography[heading=bibintoc,title=Bibliography]}
+  \gdef\bsc@bannericonkey{research}%
+  \clearpage\markboth{Bibliography}{}\printbibliography[heading=bibintoc,title=Bibliography]%
+  \gdef\bsc@bannericonkey{}}
 
 % ---------------------------------------------------------------- links, bookmarks, metadata (A4, A5)
 \RequirePackage[unicode,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0,
   colorlinks=false,pdfborderstyle={/S/U/W 1},pdfdisplaydoctitle=true]{hyperref}
-\hypersetup{linkbordercolor=bsViolet,citebordercolor=bsViolet,urlbordercolor=bsViolet,
+\hypersetup{linkbordercolor=bsSky,citebordercolor=bsSky,urlbordercolor=bsSky,
   pdftitle={Beyond the Scroll: The Impact of Social Media on Adolescent Well-Being},
   pdfsubject={Evidence, Risks, Opportunities, and Digital Resilience},
   pdflang={en-GB},pdfcreator={beyondscroll.cls},pdfproducer={LuaHBTeX}}

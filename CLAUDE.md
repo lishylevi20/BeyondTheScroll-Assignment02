@@ -48,7 +48,7 @@ Persistent rules for **every** Claude Code session in this project. Read this fi
 
 ## Writing and design rules
 - Third person, professional, evidence-based. Every figure and table is referenced and interpreted in the text. Numbers that appear in images are repeated in text or tables.
-- Palette (single source of truth: the CLS): Digital Midnight #19182F · Deep Indigo #5145A6 · Muted Violet #8661B8 · Sophisticated Magenta #B84D78 · Digital Cyan #287F92 · Soft Lavender #F5F3F9 · Pure White #FFFFFF · Body Text Charcoal #252536. No hard-coded colours outside the CLS and chart style module.
+- Palette (single source of truth: the CLS): Ocean Blue #365B9D · Sky Blue #6DA8DE · Turquoise #65C5C1 · Lavender #B3A0E4 · Ice Blue #EAF5FB · White #FFFFFF · Deep Ocean Ink #1E2D45. No hard-coded colours outside the CLS and chart style module.
 - Pagination: each chapter on a new page; no heading stranded in the bottom quarter; no split boxes, tables or figures; no near-empty pages.
 
 ## QA Skills (lecturer Table 2; our directory names are lowercase)

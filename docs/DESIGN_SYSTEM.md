@@ -46,17 +46,16 @@ Chapter title (in banner) 19/23 · section 13.5/17 · subsection 11.5/15 · body
 ## Colour roles (`bsc-colors.sty`, single source)
 | Token | Hex | Use | Contrast on white |
 |---|---|---|---|
-| bsMidnight | #19182F | cover dark field, deep graphic emphasis | 17.3 |
-| bsCharcoal | #252536 | body text, running furniture | 15.0 |
-| bsIndigo | #5145A6 | structural elements: banners, headings, table rules, page numbers, box headers | 7.6 |
-| bsMagenta | #B84D78 | restrained highlight: risk/limitation borders, milestones, focus rings | 4.8 |
-| bsViolet | #8661B8 | accents: header rule, link borders, chart series, banner edge | 4.8 |
-| bsCyan | #287F92 | analytical accent: insight/recommendation borders, point estimates | 4.6 |
-| bsLavender | #F5F3F9 | light fills: editorial boxes, table header, code listings, cover lower band | 1.1 |
-| bsWhite | #FFFFFF | primary reading surface | – |
+| bsCharcoal | #1E2D45 | body text, running furniture, dark chart labels on light accents | 13.6 |
+| bsOcean | #365B9D | structural elements: banners, headings, table rules, page numbers, cover title | 6.7 |
+| bsSky | #6DA8DE | bright graphic accents, header rule, link borders, network edges | 2.5 |
+| bsLavender | #B3A0E4 | accent fills, risk/limitation borders, milestones | 2.3 |
+| bsTurquoise | #65C5C1 | cheerful highlights, insight/recommend borders, point estimates | 2.0 |
+| bsIce | #EAF5FB | light tinted fills: boxes, table headers, code listings, cover colophon | 1.1 |
+| bsWhite | #FFFFFF | primary reading surface and light cover field | – |
 
 ## Page furniture
-A4; margins 25 mm sides, 24 mm top and bottom. Running head: report title left, chapter right, muted violet rule. Foot: subtitle left, deep indigo page number right. Chapter and front-matter openings use a 21 mm Deep Indigo banner with a Soft Lavender kicker and a Muted Violet edge, at the top of the text block; no standalone opener pages. Cover unnumbered; front matter roman; arabic from Chapter 1.
+A4; margins 25 mm sides, 24 mm top and bottom. Running head: report title left, thematic outline icon + chapter right, Sky Blue rule. Foot: subtitle left, Ocean Blue page number right. Chapter and front-matter openings use a 21 mm Ocean Blue banner with an Ice Blue kicker, Turquoise edge, and subtle thematic outline icon, at the top of the text block; no standalone opener pages. Cover unnumbered; front matter roman; arabic from Chapter 1.
 
 ## Pending (guarding QA Skill not yet available)
 Editorial components, tables, `pythonbox` and listings, cover art, BiDi layer, chart style.

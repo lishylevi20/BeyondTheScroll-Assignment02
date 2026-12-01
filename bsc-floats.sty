@@ -1,7 +1,7 @@
 % bsc-floats.sty: figures, tables, captions and source notes. Chapters never set widths, rules,
 % fonts or colours for floats.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bsc-floats}[2026/12/01 v1.1.1 Beyond the Scroll floats]
+\ProvidesPackage{bsc-floats}[2026/12/01 v1.2.0 Beyond the Scroll floats]
 \RequirePackage{graphicx}
 \RequirePackage{tabularray}
 \RequirePackage{caption}
@@ -11,7 +11,7 @@
 \usetikzlibrary{positioning,arrows.meta,calc}
 \graphicspath{{figures/}}
 
-\captionsetup{font={small,sf},labelfont={bf,color=bsIndigo},labelsep=period,
+\captionsetup{font={small,sf},labelfont={bf,color=bsOcean},labelsep=period,
   justification=raggedright,singlelinecheck=false,skip=5pt}
 \captionsetup[table]{position=above}
 \def\fps@figure{htbp}
@@ -43,10 +43,10 @@
       {
         colspec = {#1},
         rows = {font = \sffamily\footnotesize},
-        row{1} = {font = \sffamily\footnotesize\bfseries, bg = bsLavender, fg = bsIndigo},
-        hline{1,Z} = {0.8pt, bsIndigo},
-        hline{2} = {0.5pt, bsViolet},
-        hline{3-Y} = {0.3pt, bsLavender},
+        row{1} = {font = \sffamily\footnotesize\bfseries, bg = bsIce, fg = bsOcean},
+        hline{1,Z} = {0.8pt, bsOcean},
+        hline{2} = {0.5pt, bsTurquoise},
+        hline{3-Y} = {0.3pt, bsIce},
         rowsep = 2pt, colsep = 4pt,
       }
       #2

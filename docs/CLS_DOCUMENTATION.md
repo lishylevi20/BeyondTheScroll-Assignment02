@@ -1,4 +1,4 @@
-# beyondscroll.cls: command reference (v1.1.1)
+# beyondscroll.cls: command reference (v1.2.0)
 
 `\documentclass[english]{beyondscroll}` for the report; `[bidi]` adds Hebrew and mixed-direction support (`bsc-bidi.sty`).
 Files: `beyondscroll.cls`, `bsc-repro.sty`, `bsc-colors.sty`, `bsc-fonts.sty`, `bsc-layout.sty`, `bsc-floats.sty`, `bsc-boxes.sty`, `bsc-code.sty`, `bsc-cover.sty`, `config/metadata.tex`. Build with `scripts/build.ps1`.
