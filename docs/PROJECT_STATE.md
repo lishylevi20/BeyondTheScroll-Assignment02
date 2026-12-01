@@ -4,7 +4,7 @@
 
 | Item | Result |
 |---|---|
-| Final report | `release/Beyond_the_Scroll_Final_Report.pdf`, 25 pp, SHA-256 `ac9e2733fb13c592bf21c2a29c6c961b15f1c13d6f6b086c16662587da48927f` |
+| Final report | `release/Beyond_the_Scroll_Final_Report.pdf`, 25 pp, SHA-256 `13ce1ffe194336bccf1f15fedf8592a92cfabe29e1951b684c6f03512c3fe598` |
 | BiDi validation | `release/bidi-validation.pdf`, 10 pp, SHA-256 `9bcef683d8ff2c8d21796cf37385c17aee7f792a9554ac4533d965f0c681d635` |
 | QA | `qa-super` on CLS 1.1.0: `qa-cls-version`, `qa-typeset` (report + BiDi), `qa-bidi`, `qa-table`, `qa-code`, `qa-img`, and `N1–N7` PASS; baseline full release 23/0 (`evidence/qa/2026-11-30-qa-super-release-RC5.md`) |
 | Reproducibility | Two clean clones IDENTICAL (`evidence/repro/repro-bc43325.md`); same machine only |

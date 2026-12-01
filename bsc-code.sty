@@ -8,16 +8,17 @@
 \newcounter{bslisting}[chapter]
 \renewcommand\thebslisting{\thechapter.\arabic{bslisting}}
 
-\lstdefinestyle{bspython}{language=Python,basicstyle=\ttfamily\footnotesize\color{bsCharcoal},
+\lstdefinestyle{bspython}{language=Python,basicstyle=\ttfamily\fontsize{8.6}{10.8}\selectfont\color{bsCharcoal},
   keywordstyle=\bfseries\color{bsOcean},commentstyle=\color{bsCharcoal},
   stringstyle=\color{bsOcean},showstringspaces=false,columns=fullflexible,keepspaces=true,
   breaklines=true,breakatwhitespace=false,postbreak=\mbox{\textcolor{bsOcean}{$\hookrightarrow$}\space},
-  numbers=left,numberstyle=\sffamily\tiny\color{bsCharcoal},numbersep=6pt,
+  numbers=left,numberstyle=\sffamily\tiny\color{bsCharcoal},numbersep=5pt,
   upquote=true,extendedchars=true}
 
 \tcbset{bscodebox/.style={enhanced,listing only,listing options={style=bspython},sharp corners,
   colback=bsIce,colframe=bsIce,boxrule=0pt,borderline west={2.5pt}{0pt}{bsOcean},
-  left=8mm,right=3mm,top=1mm,bottom=1mm,colbacktitle=bsOcean,coltitle=white,
+  left=7mm,right=2.5mm,top=1mm,bottom=1mm,lefttitle=4mm,righttitle=3mm,toptitle=1.5mm,bottomtitle=1.5mm,
+  colbacktitle=bsOcean,coltitle=white,
   fonttitle=\sffamily\bfseries\small,before skip=8pt plus 2pt,after skip=8pt plus 2pt}}
 
 % \begin{bscode}{<caption>}{<label>} code \end{bscode}   (pythonbox is the same environment)

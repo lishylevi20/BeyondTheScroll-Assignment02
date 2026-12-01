@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "figures" / "cover-art.tex"
 SEED = 20261130
-X_MIN, X_MAX, Y_MIN, Y_MAX = 82.0, 194.0, 18.0, 102.0
+X_MIN, X_MAX, Y_MIN, Y_MAX = 103.0, 193.0, 19.0, 103.0
 FOCUS = (156.0, 56.0)
 
 
