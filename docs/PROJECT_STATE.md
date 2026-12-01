@@ -1,10 +1,10 @@
 # Project State
 
-**Status:** RELEASED, 2026-12-01 (CLS 1.1.0, Bar Aluma Savti color palette refinement & cover redesign; content unchanged from RC5 `bc43325`).
+**Status:** RELEASED, 2026-12-01 (CLS 1.1.1, Bar Aluma Savti color palette, cover redesign, and bold headings; content unchanged from RC5 `bc43325`).
 
 | Item | Result |
 |---|---|
-| Final report | `release/Beyond_the_Scroll_Final_Report.pdf`, 25 pp, SHA-256 `2ff4de1a1c369e8d8a1c43aadbc646a582712268ecb571b2f761b2873df8a67e` |
+| Final report | `release/Beyond_the_Scroll_Final_Report.pdf`, 25 pp, SHA-256 `c1555aa03556314de9db5daf9f571f3b704b0acdad064837461589b032c1c38e` |
 | BiDi validation | `release/bidi-validation.pdf`, 10 pp, SHA-256 `3c5857dcc325334755f28ec4a3139dda1404da8dfced502f994116bdc607ce50` |
 | QA | `qa-super` on CLS 1.1.0: `qa-cls-version`, `qa-typeset` (report + BiDi), `qa-bidi`, `qa-table`, `qa-code`, `qa-img`, and `N1–N7` PASS; baseline full release 23/0 (`evidence/qa/2026-11-30-qa-super-release-RC5.md`) |
 | Reproducibility | Two clean clones IDENTICAL (`evidence/repro/repro-bc43325.md`); same machine only |

@@ -2,7 +2,7 @@
 % meaning never depends on colour (PRD 13). Boxes are unbreakable, numbered per chapter and limited
 % to one third of the text height (a taller box is a class error).
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bsc-boxes}[2026/12/01 v1.1.0 Beyond the Scroll editorial boxes]
+\ProvidesPackage{bsc-boxes}[2026/12/01 v1.1.1 Beyond the Scroll editorial boxes]
 \RequirePackage[most]{tcolorbox}
 \RequirePackage{tikz}
 
@@ -31,7 +31,7 @@
       left=5mm,right=4mm,top=2.5mm,bottom=2.5mm,before skip=0pt,after skip=0pt,
       borderline west={2.5pt}{0pt}{#3},before upper={\setlength\parskip{4pt}}]
       \color{bsCharcoal}%
-      {\sffamily\bfseries\color{bsIndigo}\raggedright\bsc@icon{#1}\hspace{5pt}#2\ \thebsbox: #4\par}%
+      {\sffamily\bfseries\color{bsIndigo}\raggedright\bsc@icon{#1}\hspace{5pt}\textbf{#2\ \thebsbox: #4}\par}%
       \vspace{3pt}#5%
     \end{tcolorbox}%
     \end{minipage}%

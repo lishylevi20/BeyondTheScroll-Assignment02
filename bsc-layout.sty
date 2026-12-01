@@ -1,7 +1,7 @@
 % bsc-layout.sty: geometry, furniture, headings, chapter banner, front matter, lists, bibliography,
 % hyperlinks, metadata and placeholders. All recurring presentation rules live in the class files.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bsc-layout}[2026/12/01 v1.1.0 Beyond the Scroll layout]
+\ProvidesPackage{bsc-layout}[2026/12/01 v1.1.1 Beyond the Scroll layout]
 \RequirePackage[a4paper,left=25mm,right=25mm,top=24mm,bottom=24mm,
   headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
 \RequirePackage[most]{tcolorbox}
@@ -82,10 +82,19 @@
 \titlespacing*{\chapter}{0pt}{-36pt}{6mm}
 \titleformat{\section}{\sffamily\bfseries\fontsize{13.5}{17}\selectfont\color{bsIndigo}}
   {\thesection}{0.7em}{#1}
+\titleformat{name=\section,numberless}{\sffamily\bfseries\fontsize{13.5}{17}\selectfont\color{bsIndigo}}
+  {}{0pt}{#1}
 \titleformat{\subsection}{\sffamily\bfseries\fontsize{11.5}{15}\selectfont\color{bsIndigo}}
   {\thesubsection}{0.7em}{#1}
+\titleformat{name=\subsection,numberless}{\sffamily\bfseries\fontsize{11.5}{15}\selectfont\color{bsIndigo}}
+  {}{0pt}{#1}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\selectfont\color{bsIndigo}}
+  {\thesubsubsection}{0.7em}{#1}
+\titleformat{name=\subsubsection,numberless}{\sffamily\bfseries\normalsize\selectfont\color{bsIndigo}}
+  {}{0pt}{#1}
 \titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{3pt}
 \titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt plus 2pt minus 1pt}{2pt}
 \setcounter{secnumdepth}{2}
 \setcounter{tocdepth}{2}   % chapter, section, subsection = three levels
 

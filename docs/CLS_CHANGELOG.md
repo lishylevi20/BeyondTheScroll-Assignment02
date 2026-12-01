@@ -2,6 +2,12 @@
 
 All of `beyondscroll.cls` and the `bsc-*.sty` modules carry one version and date.
 
+## [1.1.1] - 2026-12-01
+Consistent bold heading enforcement (Bar Aluma Savti, contribution 03):
+- `bsc-layout.sty`: added explicit `\sffamily\bfseries` `numberless` rules for `\section*` and `\subsection*` plus `\subsubsection` (numbered and numberless), matching chapter banners, numbered headings, and list headings.
+- `bsc-boxes.sty`: explicitly wrapped box header title (`#2 \thebsbox: #4`) in `\textbf` alongside `\sffamily\bfseries` so box titles remain consistently bold in every context.
+- `bsc-floats.sty`: verified `row{1}` table headers remain `\sffamily\footnotesize\bfseries` across all tables.
+
 ## [1.1.0] - 2026-12-01
 Unified digital editorial color palette (Bar Aluma Savti, contribution 01):
 - `bsc-colors.sty`: replaced previous palette with Digital Midnight (`#19182F`), Deep Indigo (`#5145A6`), Muted Violet (`#8661B8`), Sophisticated Magenta (`#B84D78`), Digital Cyan (`#287F92`), Soft Lavender (`#F5F3F9`), Pure White (`#FFFFFF`), and Body Text Charcoal (`#252536`).
